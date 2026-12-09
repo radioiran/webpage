@@ -93,6 +93,24 @@
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
+
+    /* Synchronized Dabire Caption Bar highlight */
+    .caption-cue-active {
+      background-color: #FEF2F2;
+      border-left: 3px solid #B80000;
+      color: #1A1A1A;
+    }
+
+    /* Nano Banana image generation shimmer */
+    @keyframes nb-shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .nb-loading {
+      background: linear-gradient(90deg, #1f1f1f 25%, #323232 50%, #1f1f1f 75%);
+      background-size: 200% 100%;
+      animation: nb-shimmer 1.6s infinite linear;
+    }
   </style>
 </head>
 <body class="bg-white text-charcoal min-h-screen flex flex-col overflow-x-hidden">
@@ -101,7 +119,7 @@
   <div class="bg-surface border-b border-hairline text-xs text-muted">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[2.75rem] py-1.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <span class="font-medium text-charcoal truncate">Cahârŝanbe, 9 desâmbr 2026</span>
+        <span class="font-medium text-charcoal truncate">Panjŝanbe, 10 desâmbr 2026</span>
         <span class="hidden sm:inline text-hairline">|</span>
         <span class="hidden sm:inline font-semibold tracking-wide text-muted">WWW.RADIOIRAN.COM</span>
         <span class="hidden md:inline text-hairline">|</span>
@@ -170,9 +188,21 @@
         </button>
       </div>
 
-      <!-- Live Search Input -->
-      <div class="w-full md:w-auto flex items-center gap-2.5">
-        <div class="relative w-full md:w-72 lg:w-80">
+      <!-- Live Search Input & Nano Banana Topic Image Generator -->
+      <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <button
+          id="btn-nano-batch"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-charcoal hover:bg-crimson text-white text-xs font-bold transition-colors shadow-sm whitespace-nowrap"
+          title="Sâxt e tasâvir e sâde o mortabet bâ har mowzu bâ Nano Banana (gemini-3.1-flash-image)"
+        >
+          <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l2.39 7.26L22 12l-7.61 2.74L12 22l-2.39-7.26L2 12l7.61-2.74L12 2z" />
+          </svg>
+          <span id="btn-nano-batch-label">Tasâvir bâ Nano Banana</span>
+        </button>
+
+        <div class="relative w-full md:w-64 lg:w-72">
           <input
             id="search-input"
             type="text"
@@ -448,6 +478,118 @@
     </div>
   </div>
 
+  <!-- ==================== 7B. YOUTUBE VIDEO + SYNCHRONIZED DABIRE CAPTION MODAL ==================== -->
+  <div
+    id="video-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-[2px] p-2 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+  >
+    <div class="bg-white w-full max-w-4xl rounded-md shadow-2xl border border-hairline overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      <!-- Video Modal Top Bar -->
+      <div class="px-4 sm:px-5 py-3 bg-charcoal text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-5 h-5 text-crimson shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          <span id="video-modal-category" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 shrink-0"></span>
+          <span class="text-neutral-600 hidden sm:inline">|</span>
+          <span id="video-modal-channel" class="text-xs text-neutral-300 truncate hidden sm:inline"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="video-modal-yt-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-[11px] font-semibold text-neutral-200 transition-colors"
+          >
+            YouTube ↗
+          </a>
+          <button
+            id="video-modal-close"
+            type="button"
+            aria-label="Close video player"
+            class="p-1.5 rounded hover:bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Modal Scrollable Content -->
+      <div class="overflow-y-auto flex-1 bg-white">
+        <!-- Responsive 16:9 YouTube Privacy-Enhanced Player Container -->
+        <div class="relative w-full aspect-video bg-black">
+          <div id="yt-player-mount" class="w-full h-full"></div>
+        </div>
+
+        <!-- LIVE SYNCHRONIZED DABIRE CAPTION BAR -->
+        <div class="bg-neutral-950 text-white border-t-2 border-crimson px-4 sm:px-6 py-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-crimson text-white font-extrabold uppercase tracking-wider text-[10px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>
+                ZIRNEVIS E DABIRE
+              </span>
+              <span id="caption-sync-time" class="font-mono text-neutral-400">00:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="btn-toggle-gloss"
+                type="button"
+                class="px-2 py-0.5 rounded border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
+              >
+                Tarjome: Roshan
+              </button>
+              <button
+                id="btn-caption-size"
+                type="button"
+                class="px-2 py-0.5 rounded border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
+              >
+                Andâze: A+
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Dabire Subtitle Line -->
+          <div class="min-h-[3.75rem] flex flex-col justify-center text-center px-2 py-1 rounded bg-neutral-900/90 border border-neutral-800">
+            <p id="live-dabire-caption" class="font-editorial font-bold text-base sm:text-xl text-white leading-relaxed">
+              Barâye didan e zirnevis e hamzamân e Dabire, video râ paxŝ konid...
+            </p>
+            <p id="live-english-gloss" class="text-xs text-amber-300/90 mt-1">
+              Press Play on the video to follow synchronized Dabire captions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Info + Clickable Dabire Transcript -->
+        <div class="p-4 sm:p-6 space-y-5">
+          <div class="space-y-1.5">
+            <h2 id="video-modal-title" class="font-editorial font-bold text-lg sm:text-xl text-charcoal"></h2>
+            <p id="video-modal-summary" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+          </div>
+
+          <!-- Clickable Timestamped Dabire Transcript -->
+          <div class="border border-hairline rounded-md overflow-hidden">
+            <div class="px-4 py-2.5 bg-surface border-b border-hairline flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+                Matn e Hamzamân be Dabire (barâye pareŝ kelik konid)
+              </h3>
+              <span class="text-[11px] text-muted">YouTube No-Cookie (GDPR)</span>
+            </div>
+            <div id="video-transcript-list" class="divide-y divide-hairline max-h-56 overflow-y-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 8. FOOTER ==================== -->
   <footer class="bg-footerBg text-neutral-300 mt-12 border-t-4 border-crimson">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -560,6 +702,272 @@
       },
     ];
 
+    // Curated Real YouTube Videos (1-3 per topic) with Synchronized Dabire Captions
+    const YOUTUBE_VIDEOS = [
+      {
+        id: 'yt-musiqi-1',
+        videoId: 'cFSQGoL5Ko8',
+        category: 'Musiqi',
+        featured: true,
+        duration: '09:23',
+        channel: 'KayhanKalhor',
+        title: 'Ejrâ ye zende ye kamânce o setâr — Keyhân Kalhor o Kiâ Tabassiân',
+        summary: 'Hamnavâzi e zende ye do sâz e asil e Irâni, kamânce o setâr, bâ keyfiyat e bâlâ barâye dustdârân e musiqi e sonnati.',
+        captions: [
+          { start: 0, end: 12, dabire: 'Xoŝ âmadid be ejrâ ye zende ye kamânce o setâr dar Râdio Irân.', gloss: 'Welcome to the live kamancheh and setar session on Radio Iran.' },
+          { start: 12, end: 28, dabire: 'Dar in qet\'e, Keyhân Kalhor bâ kamânce va Kiâ Tabassiân bâ setâr hamnavâzi mikonand.', gloss: 'In this piece, Kayhan Kalhor (kamancheh) and Kiya Tabassian (setar) perform together.' },
+          { start: 28, end: 50, dabire: 'Sedâ ye garm e kamânce dar kenâr e zaxmehâ ye zarif e setâr fazâi ârâm misâzad.', gloss: 'The warm voice of the kamancheh alongside delicate setar plucks creates a serene mood.' },
+          { start: 50, end: 85, dabire: 'In goftogu ye musiqâi neŝân midahad ke musiqi e sonnati e Irâni hamcenân zende o puyâ ast.', gloss: 'This musical dialogue shows how vibrant and alive classical Persian music remains.' },
+          { start: 85, end: 140, dabire: 'Ritm be ârâmi tondtar miŝavad va har do navâzande be surat e bedâhe pasox e ham râ midahand.', gloss: 'The tempo gradually builds as both musicians improvise in call-and-response.' },
+        ],
+      },
+      {
+        id: 'yt-musiqi-2',
+        videoId: 'SDWgY3ZFOZo',
+        category: 'Musiqi',
+        featured: false,
+        duration: '04:32',
+        channel: 'Rhythmitica',
+        title: 'Taknavâzi e kamânce bâ Negâr Xârkân',
+        summary: 'Ejrâi kutâh o ŝenidani az sâz e kamânce barâye âŝnâi bâ rang e sedâ o hâl-o-havâ ye musiqi e Irâni.',
+        captions: [
+          { start: 0, end: 18, dabire: 'Negâr Xârkân qet\'ei bar ruye kamânce ejrâ mikonad.', gloss: 'Negar Kharkan performs a solo piece on the kamancheh.' },
+          { start: 18, end: 45, dabire: 'Kamânce yeki az qadimitarin sâzhâ ye zehi-ârŝei dar farhang e Irân ast.', gloss: 'The kamancheh is one of the oldest bowed string instruments in Persian culture.' },
+          { start: 45, end: 90, dabire: 'Be tajârob e ârŝe o larzeŝ e angoshthâ bar ruye simhâ tavajjoh konid.', gloss: 'Notice the bow phrasing and subtle vibrato along the strings.' },
+        ],
+      },
+      {
+        id: 'yt-musiqi-3',
+        videoId: '3udvx08pOfc',
+        category: 'Musiqi',
+        featured: false,
+        duration: '42:25',
+        channel: 'Anchor Art Productions',
+        title: 'Talfiq e musiqi e kelâsik e Irâni o jâz — Ejrâ ye zende',
+        summary: 'Peyvand e dastgâhhâ ye musiqi e Irâni bâ jâz e mo\'âser dar yek konsert e estudiyoi.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Dar in barnâme, musiqi e sonnati e Irâni bâ jâz e emruzi tarkib miŝavad.', gloss: 'In this session, classical Persian music blends with contemporary jazz.' },
+          { start: 25, end: 60, dabire: 'Musiqi e talfiqi poli miân e naslhâ o farhanghâ ye moxtalef misâzad.', gloss: 'Fusion music builds a bridge between different generations and cultures.' },
+        ],
+      },
+      {
+        id: 'yt-aspazi-1',
+        videoId: 'H6t0THecoG4',
+        category: 'Âŝpazi',
+        featured: true,
+        duration: '10:45',
+        channel: 'Cooking With Yousef',
+        title: 'Âmuzeŝ e poxt e Âŝ e Reŝte ye asil e Irâni',
+        summary: 'Marâhel e sâde o qadam-be-qadam barâye tahiye ye yek âŝ e reŝte ye garm bâ hobubât, sabzi e tâze, kaŝk o na\'nâ-dâq.',
+        captions: [
+          { start: 0, end: 15, dabire: 'Salâm! Emruz yâd migirim cegune Âŝ e Reŝte ye xoŝ-ta\'m o xânegi bepazim.', gloss: 'Hello! Today we learn how to cook delicious homemade Ash Reshteh.' },
+          { start: 15, end: 35, dabire: 'Mavâdd e asli: noxod, lubiâ, adas, sabzi e âŝ, reŝte, piâz-dâq, sir-dâq o kaŝk.', gloss: 'Core ingredients: chickpeas, beans, lentils, herbs, noodles, fried onion/garlic, and kashk.' },
+          { start: 35, end: 65, dabire: 'Avval hobubât râ az ŝab e qabl xis mikonim va bâ harârat e molâyem mipazim.', gloss: 'First soak the legumes overnight and simmer gently until tender.' },
+          { start: 65, end: 105, dabire: 'Vaqti sabzi poxt, reŝte râ ezâfe mikonim tâ âŝ jâ bioftad va qaliz ŝavad.', gloss: 'Once the herbs cook, add the noodles so the soup thickens nicely.' },
+          { start: 105, end: 150, dabire: 'Dar pâyân bâ kaŝk, na\'nâ-dâq o piâz-dâq tazyin mikonim. Nuŝ e jân!', gloss: 'Garnish with kashk, mint oil, and crispy onions. Enjoy!' },
+        ],
+      },
+      {
+        id: 'yt-aspazi-2',
+        videoId: 'NNNqWrsbSLM',
+        category: 'Âŝpazi',
+        featured: false,
+        duration: '12:32',
+        channel: 'Country Life Diary',
+        title: 'Poxt e Qorme Sabzi dar fazâ ye rustâi',
+        summary: 'Negâhi didani be tahiye ye maŝhurtarin xoreŝ e Irâni bâ sabzihâ ye tâze o âtaŝ e hizomi.',
+        captions: [
+          { start: 0, end: 22, dabire: 'Qorme Sabzi yeki az mahbubtarin qazâhâ ye sonnati e Irân ast.', gloss: 'Ghormeh Sabzi is one of Iran\'s most beloved traditional dishes.' },
+          { start: 22, end: 55, dabire: 'Sabzihâ ye xord-ŝode (ja\'fari, tarre, geŝniz o ŝanbalile) be ârâmi sorx miŝavand.', gloss: 'Finely chopped herbs (parsley, chives, cilantro, fenugreek) are sautéed slowly.' },
+          { start: 55, end: 95, dabire: 'Limu-amâni o lubiâ qermez ta\'m e viĵe o xosh-bu be xoreŝ midahand.', gloss: 'Dried limes and kidney beans give the stew its signature aroma.' },
+        ],
+      },
+      {
+        id: 'yt-xabar-1',
+        videoId: 'IEu7QeNMubw',
+        category: 'Xabarhâ',
+        featured: true,
+        duration: '01:57',
+        channel: 'BBC Persian',
+        title: 'Xabarhâ ye fanâvari: tasâvir e tâze ye teleskop e NASA o robâthâ ye novin',
+        summary: 'Gozâreŝ e kutâh e Fârsi darbâre ye tâzetarin tasâvir e fazâi e NASA az ŝafaqhâ ye qotbi va piŝrafthâ ye robâtik.',
+        captions: [
+          { start: 0, end: 16, dabire: 'Dar in gozâreŝ e kutâh, negâhi dârim be tâzetarin xabarhâ ye dâneŝ o fanâvari.', gloss: 'In this brief report, we look at the latest science and tech news.' },
+          { start: 16, end: 38, dabire: 'Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.', gloss: 'NASA\'s space telescope has captured fresh images of planetary auroras.' },
+          { start: 38, end: 68, dabire: 'Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo\'di piŝraft karde-and.', gloss: 'Meanwhile, researchers have made strides in 3D-printed lightweight robots.' },
+          { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeshki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' },
+        ],
+      },
+      {
+        id: 'yt-danesh-1',
+        videoId: 'sboKbs3dhCU',
+        category: 'Dâneŝ',
+        featured: false,
+        duration: '00:59',
+        channel: 'OnTen',
+        title: 'Poroĵe ye DART e NASA: cegune masir e yek sayyârak taqyir dâde ŝod?',
+        summary: 'Towzih e sâde o Fârsi darbâre ye ma\'muriyat e NASA barâye defâ\' az zamin dar barâbar e sayyârak-hâ.',
+        captions: [
+          { start: 0, end: 15, dabire: 'Poroĵe ye DART avvalin âzmâyeŝ e vâqei barâye taqyir e masir e yek sayyârak bud.', gloss: 'The DART mission was the first real test of deflecting an asteroid.' },
+          { start: 15, end: 35, dabire: 'Fazâpeymâ bâ sor\'at e bâlâ be sayyârak barxord kard tâ madâr e ân râ andaki taqyir dahad.', gloss: 'The spacecraft struck the asteroid at high speed to nudge its orbit.' },
+          { start: 35, end: 59, dabire: 'Natije movaffaqiyat-âmiz bud va râh râ barâye hefâzat az zamin hamvâr kard.', gloss: 'The result succeeded, paving the way for planetary defense.' },
+        ],
+      },
+      {
+        id: 'yt-danesh-2',
+        videoId: '7odTB3nlN6U',
+        category: 'Dâneŝ',
+        featured: false,
+        duration: '1:20:13',
+        channel: 'Actual Space',
+        title: 'Andâze ye vâqei e jahân e hasti — Mostanad e fazâi',
+        summary: 'Safari didani az manzume ye ŝamsi tâ kahkeŝânhâ ye durdast barâye dark e bozorgi e kâenât.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Jahân e hasti ceqadr bozorg ast? Dar in mostanad az zamin tâ marzhâ ye kahkeŝânhâ safar mikonim.', gloss: 'How big is the universe? We journey from Earth to distant galaxies.' },
+          { start: 25, end: 60, dabire: 'Har kahkeŝân milyârdhâ setâre o sayyâre râ dar xod jây dâde ast.', gloss: 'Each galaxy holds billions of stars and planets.' },
+        ],
+      },
+      {
+        id: 'yt-sabk-1',
+        videoId: 'jdpmOxtUBqE',
+        category: 'Sabk e Zendegi',
+        featured: false,
+        duration: '31:02',
+        channel: 'PersianPod101',
+        title: 'Yâdgiri e goftogu ye ruzmarre ye Fârsi dar 30 daqiqe',
+        summary: 'Tamrin e ŝenidâri o goftâri barâye Fârsi-zabânân o alâqemandâni ke mixâhand bedun e niyâz be xatt e PersoArabic Fârsi râ tamrin konand.',
+        captions: [
+          { start: 0, end: 20, dabire: 'Salâm! Hâl e ŝomâ cetowr ast? — Mamnun, man xubam.', gloss: 'Hello! How are you? — Thank you, I am well.' },
+          { start: 20, end: 45, dabire: 'Esm e man ... ast. Az âŝnâi bâ ŝomâ xoŝvaqtam.', gloss: 'My name is ... Pleased to meet you.' },
+          { start: 45, end: 80, dabire: 'Bâ xândan e Dabire o guŝ dâdan be sedâ ye Fârsi, yâdgiri besyâr âsântar miŝavad.', gloss: 'Reading Dabire while listening to spoken Persian makes learning much easier.' },
+        ],
+      },
+      {
+        id: 'yt-mod-1',
+        videoId: 'Qgp6ermIdXI',
+        category: 'Mod',
+        featured: false,
+        duration: '58:13',
+        channel: 'Smithsonian National Museum of Asian Art',
+        title: 'Elhâm az tarrâhi o puŝâk e târixi e Irân dar mod e emruz',
+        summary: 'Barresi e naqŝ e pârcehâ, rangbandi o honar e dastduzi e Irâni bar tarrâhi e puŝâk e jahâni.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Pârcehâ ye abriŝami o naqŝhâ ye Irâni sadhâ sâl ast ke elhâm-baxŝ e tarrâhân e jahân bude-and.', gloss: 'Persian silk textiles and motifs have inspired global designers for centuries.' },
+          { start: 25, end: 60, dabire: 'Tarrâhân e emruzi in honar e dirine râ bâ borreŝhâ ye sâde o modern tarkib mikonand.', gloss: 'Modern designers pair this heritage craft with clean, contemporary silhouettes.' },
+        ],
+      },
+      {
+        id: 'yt-mod-2',
+        videoId: 'N9DiuNdLRBU',
+        category: 'Mod',
+        featured: false,
+        duration: '03:09',
+        channel: 'Crane.tv',
+        title: 'Negâhi be nasl e javân e tarrâhân e mod e Irâni',
+        summary: 'Gozâreŝi kutâh az xallâqiyat e tarrâhân e javân dar tarkib e sonnat o mod e ŝahri.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Tarrâhân e javân e Irâni bâ ranghâ ye zende o tarrâhihâ ye xallâq sabk e xod râ miâfarinand.', gloss: 'Young Iranian designers craft their own voice with vivid colors and creative tailoring.' },
+        ],
+      },
+      {
+        id: 'yt-xarid-1',
+        videoId: 'XNOAOQktG6U',
+        category: 'Xarid',
+        featured: false,
+        duration: '06:14',
+        channel: 'All Things Secured',
+        title: '12 abzâr e diĵitâl e kârbordi barâye amniyat o xarid e amen e onlâyn',
+        summary: 'Moarrefi e abzârhâ ye mo\'tabar barâye modiriyat e gozarvâĵe o pardâxt e amen dar internet.',
+        captions: [
+          { start: 0, end: 22, dabire: 'Qabl az xarid e onlâyn, estefâde az abzârhâ ye amniyati az hesâb e ŝomâ mohâfezat mikonad.', gloss: 'Before shopping online, basic security tools protect your accounts.' },
+          { start: 22, end: 50, dabire: 'Modir e gozarvâĵe o ta\'yid e do-marhalei do qadam e sâde ammâ hayâti hastand.', gloss: 'A password manager and two-factor authentication are simple yet vital steps.' },
+        ],
+      },
+      {
+        id: 'yt-varzesh-1',
+        videoId: 'Mt405VM8Tfg',
+        category: 'Varzeŝ',
+        featured: false,
+        duration: '00:52',
+        channel: 'FootBall Diaries',
+        title: 'Xolâse ye bâzi e Irân o Bosni dar Jâm e Jahâni e Futbâl',
+        summary: 'Moruri kutâh bar lahazât e hassâs o golhâ ye didâr e tim e melli e futbâl e Irân dar Jâm e Jahâni.',
+        captions: [
+          { start: 0, end: 18, dabire: 'Lahazât e bargozide az didâr e tim e melli e futbâl e Irân dar Jâm e Jahâni.', gloss: 'Highlights from Iran\'s national football team match at the World Cup.' },
+          { start: 18, end: 52, dabire: 'Hamlehâ ye sor\'ati o gol e zibâ ye in didâr râ dobâre bebinid.', gloss: 'Watch the fast breaks and memorable goal from this clash.' },
+        ],
+      },
+      {
+        id: 'yt-internet-1',
+        videoId: 'Uy60wy20ADE',
+        category: 'Internet',
+        featured: false,
+        duration: '13:49',
+        channel: 'All Things Secured',
+        title: '7 nokte ye sâde o hayâti barâye amniyat e sâyberi dar fazâ ye majâzi',
+        summary: 'Râhkârhâ ye amali ke har kârbar mitavânad dar kamtar az 10 daqiqe barâye mohâfezat az harim e xosusi anjâm dahad.',
+        captions: [
+          { start: 0, end: 22, dabire: 'Amniyat e internet niyâz be dâneŝ e picide nadârad; cand âdat e sâde kâfi ast.', gloss: 'Online security does not require complex knowledge; a few simple habits go far.' },
+          { start: 22, end: 55, dabire: 'Gozarvâĵehâ ye xod râ tekrâr nakonid va be-ruz-resâni e narmafzârhâ râ jeddi begirid.', gloss: 'Never reuse passwords and keep your software updated.' },
+        ],
+      },
+      {
+        id: 'yt-honar-1',
+        videoId: 'sREEwz0vfV4',
+        category: 'Honar o Sinemâ',
+        featured: false,
+        duration: '37:46',
+        channel: 'kubricklynch - Film History',
+        title: 'Râhnamâ ye âŝnâi bâ Mowj e Now e Sinemâ ye Irân',
+        summary: 'Barresi e sabk e ŝâerâne, vâqe\'garâi o ta\'sir e sinemâ ye Irân bar film-sâzân e sarâsar e jahân.',
+        captions: [
+          { start: 0, end: 24, dabire: 'Sinemâ ye Irân be xâter e dâstângui e ensâni o negâh e ŝâerâne dar jahân ŝenâxte miŝavad.', gloss: 'Iranian cinema is renowned worldwide for its human storytelling and poetic vision.' },
+          { start: 24, end: 60, dabire: 'Kârgardânân e Mowj e Now bâ emkânât e sâde âsâr e mândegâri xalq kardand.', gloss: 'New Wave directors created enduring masterpieces with minimal means.' },
+        ],
+      },
+      {
+        id: 'yt-honar-2',
+        videoId: 'CHuwcm0P0TA',
+        category: 'Honar o Sinemâ',
+        featured: false,
+        duration: '19:58',
+        channel: 'Behind the Masterpiece',
+        title: 'Târixce ye kutâh e honar e Irân: az me\'mâri tâ negârgari',
+        summary: 'Safar dar ŝâhkârhâ ye honari e Irân az kâŝikâri o qâlibâfi tâ miniâtur.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Honar e Irân peyvandi miân e hendese, rang o ŝe\'r dar tul e hezârân sâl ast.', gloss: 'Persian art weaves together geometry, color, and poetry across millennia.' },
+        ],
+      },
+      {
+        id: 'yt-mohandesi-1',
+        videoId: 'aARLB7C0Les',
+        category: 'Mohandesi',
+        featured: false,
+        duration: '02:39',
+        channel: 'Archi notes',
+        title: 'Mohandesi e Bâdgir: cegune me\'mâri e Irâni bedun e barq xânehâ râ xonak mikard?',
+        summary: 'Barresi e sâzokâr e fizik o jarayân e havâ dar bâdgirhâ ye Yazd o kavir e Irân — darsi barâye me\'mâri e pâydâr e emruz.',
+        captions: [
+          { start: 0, end: 20, dabire: 'Bâdgir yeki az ŝâhkârhâ ye mohandesi e pâydâr dar târix e me\'mâri e Irân ast.', gloss: 'The windcatcher (badgir) is a masterpiece of sustainable Persian engineering.' },
+          { start: 20, end: 48, dabire: 'In borjhâ bâd e biron râ be dâxel hedâyat mikonand va havâ ye garm râ xârej mikonand.', gloss: 'These towers channel outside breezes downward while exhausting warm indoor air.' },
+          { start: 48, end: 85, dabire: 'Dar tarkib bâ qanât e zirzamini, bâdgir bedun e masraf e enerĵi sarmâyeŝ e tabii misâzad.', gloss: 'Paired with an underground qanat, a windcatcher provides zero-energy natural cooling.' },
+        ],
+      },
+      {
+        id: 'yt-mohandesi-2',
+        videoId: '_P4Qn_Ulrok',
+        category: 'Mohandesi',
+        featured: false,
+        duration: '13:11',
+        channel: 'Engineering the Ancients',
+        title: 'Cerâ me\'mâri e kohan e Irâni hanuz az kolerhâ ye modern huŝmandtar ast?',
+        summary: 'Tahlil e mohandesi e yaxcâlhâ, qanâthâ va bâdgirhâ ye Irân barâye sâxt-o-sâz e kam-masraf dar qarn e 21.',
+        captions: [
+          { start: 0, end: 25, dabire: 'Mohandesân e emruz barâye kâheŝ e masraf e barq dobâre be sorâq e râhhalhâ ye kohan e Irâni miravand.', gloss: 'Modern engineers are revisiting ancient Persian cooling methods to cut energy use.' },
+        ],
+      },
+    ];
+
     const ARTICLES = [
       {
         id: 1,
@@ -572,6 +980,7 @@
         views: 1480,
         visualTheme: 'broadcast',
         initialStatus: 'approved',
+        imagePrompt: 'Simple minimalist editorial illustration of a classic broadcast studio microphone with clean crimson sound waves on a warm charcoal background, Reuters BBC magazine style, crisp flat vector-inspired art, no text, no letters',
         body: [
           'Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa\'âliyat e xod, sâxtâr e xabari o farhangi e jâme\'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e\'temâd dar zaminehâ ye xabarhâ ye ruz, musiqi, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.',
           'Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân ke bâ xatt e PersoArabic âŝnâ nistand — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.',
@@ -589,6 +998,7 @@
         views: 1120,
         visualTheme: 'science',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a sleek glowing solar energy cell and clean sun rays in teal and amber on a dark slate background, modern science magazine cover art, uncluttered, no text, no letters',
         body: [
           'Paĵuheŝgarân e dâneŝgâhi dar Stockholm o Gothenburg dar gozâreŝi tâze e\'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.',
           'In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya\'ni ta\'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad.',
@@ -606,6 +1016,7 @@
         views: 980,
         visualTheme: 'music',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a traditional Persian setar string instrument silhouette with warm golden musical waves on a deep indigo background, clean modern cultural magazine art, no text, no letters',
         body: [
           'Dar mâhhâ ye axir, guruhhâ ye javân e musiqi e Irâni dar dâxel o xârej az keŝvar bâ tarkib e sâzhâ ye asil mânand e setâr, târ o kamânce bâ ritmhâ ye emruzi o elektronik, tavajjoh e hezârân ŝenavande râ dar YouTube be xod jalb karde-and.',
           'Dar baxŝ e Musiqi e Râdio Irân, har hafte 1 tâ 3 video ye tâze o porbinande ye YouTube râ bâ moarrefi e kutâh o ravân be xatt e Dabire entexâb mikonim tâ Fârsi-zabânâni ke bâ xatt e PersoArabic âŝnâ nistand niz betavânand be râhati bâ donyâ ye musiqi e Irâni hamrâh ŝavand.',
@@ -623,6 +1034,7 @@
         views: 895,
         visualTheme: 'fashion',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist fashion editorial illustration of a tailored Scandinavian wool coat draped with a subtle Persian saffron and lapis lazuli silk scarf, clean neutral studio backdrop, elegant and uncluttered, no text, no letters',
         body: [
           'Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye tolidât e kûtâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi\'i tamarkoz karde-and.',
           'Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za\'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and.',
@@ -639,6 +1051,7 @@
         views: 1040,
         visualTheme: 'cooking',
         initialStatus: 'approved',
+        imagePrompt: 'Simple warm editorial illustration of a ceramic Persian turquoise bowl of steaming Ash Reshteh noodle soup topped with white kashk swirls and fresh green mint leaves on a clean wooden table, minimalist culinary magazine style, no text',
         body: [
           'Dar ruzhâ ye sard e desâmbr, hich qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na\'nâ-dâq o piâz-dâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.',
           'Tarkib e esfenâj e tâze, ja\'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâ citi o adas, natijei besyâr nazdik be ta\'m e asil ijad mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast.',
@@ -655,6 +1068,7 @@
         views: 760,
         visualTheme: 'shopping',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a clean geometric shopping bag, wireless headphones, and a green eco-energy leaf icon on a soft slate background, modern consumer guide style, uncluttered, no text, no letters',
         body: [
           'Dar âstâne ye ta\'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e\'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsie mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.',
           'Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta\'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju\'i e qâbel e tavajjohi ijad konad.',
@@ -671,6 +1085,7 @@
         views: 925,
         visualTheme: 'sports',
         initialStatus: 'approved',
+        imagePrompt: 'Simple minimalist sports editorial illustration of a classic football on crisp emerald stadium pitch lines under bright floodlights, clean graphic poster aesthetic, bold simple shapes, no text, no letters',
         body: [
           'Hafte ye gozaŝte dar lig-hâ ye mo\'tabar e futbâl e Orupâ bâ bâzihâ ye por-gol o ŝegeftisâz hamrâh bud. Timhâ ye sadr-neŝin barâye hefz e fâsele qabl az ta\'tilât e zemestâni bâ tamâm e tavân be meydân raftand.',
           'Dar kenâr e futbâl, toronoment e beynolmelali e ŝatranj e zemestâni dar Stockholm niz bâ hozur e ostâdân e javân az keŝvarhâ ye moxtalef bargozâr ŝod ke candin bâzi e tâktiki e didani râ raqam zad.',
@@ -687,6 +1102,7 @@
         views: 870,
         visualTheme: 'internet',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a glowing blue digital shield and padlock connected to clean geometric network nodes on a navy background, modern tech magazine style, uncluttered, no text, no letters',
         body: [
           'Estefâde az gozarvâĵehâ ye yektâ, fa\'âl kardan e ta\'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo\'assertarin râh barâye jelowgiri az nofuz be hesâbhâ ye kârbari ast.',
           'Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.',
@@ -703,6 +1119,7 @@
         views: 740,
         visualTheme: 'lifestyle',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a peaceful winter morning walking path lined with Nordic pine trees and golden low sunlight, calm Scandinavian wellness magazine art, clean shapes, no text, no letters',
         body: [
           'Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar saat e bioloĵiki e badan asar bogozârad. Motaxassesân towsie mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxt e âqâzin e ruz anjâm ŝavad.',
           'Tarkib e piâderavi e sabok, taghziye ye mota\'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast.',
@@ -719,6 +1136,7 @@
         views: 810,
         visualTheme: 'cinema',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist editorial illustration of a vintage cinema projector beam casting warm amber light across a deep crimson theater silhouette, clean arts festival poster style, uncluttered, no text, no letters',
         body: [
           'Sinemâ ye mostaqell dar sâlhâ ye axir bâ bahre-giri az durbinhâ ye sabok o râhhâ ye tâze ye paxŝ e onlâyn, sedâhâ ye tâzei râ be moxâtabân e jahâni moarrefi karde ast.',
           'Dar baxŝ e Honar o Sinemâ ye Râdio Irân, har hafte treylerhâ ye rasmi o goftoguhâ ye film-sâzân râ bâ yâddâŝthâ ye kutâh be Dabire barresi mikonim.',
@@ -735,6 +1153,7 @@
         views: 685,
         visualTheme: 'engineering',
         initialStatus: 'pending',
+        imagePrompt: 'Simple minimalist architectural engineering illustration of a sleek modern cable-stayed bridge arch drawn with crisp blueprint lines in cyan and orange on a deep blue background, clean graphic style, no text, no letters',
         body: [
           'San\'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bazyafti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.',
           'Âzmâyeŝhâ ye meydâni neŝân midahad ke in masâleh az nazar e estehkâm o tul e omr bâ nomunehâ ye sonnati barâbari mikonand.',
@@ -764,6 +1183,18 @@
       chessSolved: false,
       sudokuChecked: false,
       riddleRevealed: false,
+      // Video + Synchronized Dabire Caption state
+      activeVideoObj: null,
+      ytPlayer: null,
+      ytApiReady: false,
+      ytSyncTimer: null,
+      captionShowGloss: true,
+      captionLarge: false,
+      activeCueIndex: -1,
+      // Nano Banana (gemini-3.1-flash-image) state
+      generatedImages: {},
+      generatingIds: new Set(),
+      batchGenerating: false,
     };
 
     // Initialize statuses from article defaults
@@ -773,26 +1204,261 @@
     });
 
     // =========================================================================
-    // 3. EDITORIAL SVG ARTWORK GENERATOR (ZERO EXTERNAL IMAGE DEPENDENCIES)
+    // 3. NANO BANANA (gemini-3.1-flash-image) + TOPIC-RELEVANT SVG FALLBACKS
     // =========================================================================
 
-    function getEditorialVisual(theme, isHero = false) {
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+        if (response.ok) return response;
+        if (attempt === maxRetries) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        await new Promise((res) => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+
+    async function generateNanoBananaImage(articleId, silent = false) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      if (!art || state.generatingIds.has(articleId)) return;
+
+      state.generatingIds.add(articleId);
+      renderMainContent();
+      if (state.activeArticleId === articleId) {
+        document.getElementById('modal-visual').innerHTML = getEditorialVisual(art, true);
+        bindNanoButtons(document.getElementById('modal-visual'));
+      }
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [{ text: art.imagePrompt }],
+          }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: '16:9' },
+          },
+        };
+
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json();
+        const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+
+        if (part && part.inlineData?.data) {
+          const mime = part.inlineData.mimeType || 'image/png';
+          state.generatedImages[articleId] = `data:${mime};base64,${part.inlineData.data}`;
+          if (!silent) showToast(`Tasvir e "${art.category}" bâ Nano Banana sâxte ŝod.`);
+        } else if (!silent) {
+          showToast('Towlid e tasvir anjâm naŝod (dar mohit e Canvas emtehân konid).');
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast('Ertabât bâ Nano Banana momken nabud — nemâyeŝ e tasvir e SVG.');
+        }
+      } finally {
+        state.generatingIds.delete(articleId);
+        renderMainContent();
+        if (state.activeArticleId === articleId) {
+          document.getElementById('modal-visual').innerHTML = getEditorialVisual(art, true);
+          bindNanoButtons(document.getElementById('modal-visual'));
+        }
+      }
+    }
+
+    async function generateBatchTopicImages() {
+      if (state.batchGenerating) return;
+      state.batchGenerating = true;
+      const btnLabel = document.getElementById('btn-nano-batch-label');
+      const targets = getFilteredArticles().filter((a) => !state.generatedImages[a.id]).slice(0, 6);
+
+      if (targets.length === 0) {
+        state.batchGenerating = false;
+        showToast('Tamâm e tasâvir e in safhe âmâde hastand.');
+        return;
+      }
+
+      btnLabel.textContent = `Dar hâl e sâxt (0/${targets.length})...`;
+      let done = 0;
+      for (const art of targets) {
+        await generateNanoBananaImage(art.id, true);
+        done += 1;
+        btnLabel.textContent = `Dar hâl e sâxt (${done}/${targets.length})...`;
+      }
+
+      btnLabel.textContent = 'Tasâvir bâ Nano Banana';
+      state.batchGenerating = false;
+      showToast(`${done} tasvir e mowzui bâ Nano Banana sâxte ŝod.`);
+    }
+
+    function downloadGeneratedImage(articleId) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      const dataUrl = state.generatedImages[articleId];
+      if (!art || !dataUrl) return;
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = `radioiran-${art.visualTheme}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Tasvir dânlod ŝod: radioiran-${art.visualTheme}.png`);
+    }
+
+    function bindNanoButtons(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('.nb-gen-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          generateNanoBananaImage(Number(btn.getAttribute('data-art-id')));
+        });
+      });
+      rootEl.querySelectorAll('.nb-dl-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          downloadGeneratedImage(Number(btn.getAttribute('data-art-id')));
+        });
+      });
+    }
+
+    function getTopicIconSvg(theme, accent, accent2) {
+      const icons = {
+        broadcast: `
+          <rect x="372" y="105" width="56" height="96" rx="28" fill="none" stroke="${accent2}" stroke-width="6" />
+          <path d="M350 175 A50 50 0 0 0 450 175" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          <line x1="400" y1="225" x2="400" y2="265" stroke="#FFFFFF" stroke-width="5" />
+          <line x1="365" y1="265" x2="435" y2="265" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          <path d="M315 125 A95 95 0 0 0 315 215 M485 125 A95 95 0 0 1 485 215" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+        `,
+        science: `
+          <circle cx="400" cy="185" r="24" fill="${accent2}" />
+          <ellipse cx="400" cy="185" rx="110" ry="38" fill="none" stroke="${accent}" stroke-width="4" transform="rotate(30 400 185)" />
+          <ellipse cx="400" cy="185" rx="110" ry="38" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7" transform="rotate(-30 400 185)" />
+          <ellipse cx="400" cy="185" rx="110" ry="38" fill="none" stroke="${accent2}" stroke-width="3" opacity="0.6" transform="rotate(90 400 185)" />
+        `,
+        music: `
+          <circle cx="350" cy="235" r="30" fill="none" stroke="${accent2}" stroke-width="6" />
+          <line x1="378" y1="230" x2="378" y2="115" stroke="${accent2}" stroke-width="6" />
+          <circle cx="445" cy="215" r="26" fill="none" stroke="#FFFFFF" stroke-width="6" />
+          <line x1="470" y1="210" x2="470" y2="100" stroke="#FFFFFF" stroke-width="6" />
+          <line x1="378" y1="115" x2="470" y2="100" stroke="${accent}" stroke-width="8" />
+        `,
+        fashion: `
+          <path d="M400 100 C400 85 422 85 422 102 C422 114 400 120 400 132" fill="none" stroke="${accent2}" stroke-width="5" stroke-linecap="round" />
+          <path d="M400 132 L295 215 L505 215 Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+          <path d="M340 215 L355 270 L445 270 L460 215" fill="${accent}" opacity="0.35" stroke="${accent}" stroke-width="4" />
+        `,
+        cooking: `
+          <path d="M310 190 A90 80 0 0 0 490 190 Z" fill="${accent}" opacity="0.45" stroke="#FFFFFF" stroke-width="6" />
+          <path d="M355 162 Q345 135 360 115 M400 158 Q390 125 405 102 M445 162 Q435 135 450 115" fill="none" stroke="${accent2}" stroke-width="5" stroke-linecap="round" />
+          <line x1="295" y1="190" x2="505" y2="190" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+        `,
+        shopping: `
+          <rect x="330" y="145" width="140" height="125" rx="12" fill="${accent}" opacity="0.25" stroke="#FFFFFF" stroke-width="6" />
+          <path d="M365 145 A35 35 0 0 1 435 145" fill="none" stroke="${accent2}" stroke-width="6" stroke-linecap="round" />
+          <circle cx="372" cy="182" r="6" fill="#FFFFFF" />
+          <circle cx="428" cy="182" r="6" fill="#FFFFFF" />
+        `,
+        sports: `
+          <circle cx="400" cy="185" r="78" fill="none" stroke="#FFFFFF" stroke-width="6" />
+          <polygon points="400,145 436,172 422,216 378,216 364,172" fill="${accent2}" opacity="0.85" />
+          <line x1="400" y1="107" x2="400" y2="145" stroke="#FFFFFF" stroke-width="4" />
+          <line x1="436" y1="172" x2="474" y2="160" stroke="#FFFFFF" stroke-width="4" />
+          <line x1="364" y1="172" x2="326" y2="160" stroke="#FFFFFF" stroke-width="4" />
+        `,
+        internet: `
+          <path d="M400 105 L475 135 L475 198 C475 245 400 278 400 278 C400 278 325 245 325 198 L325 135 Z" fill="${accent}" opacity="0.28" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" />
+          <path d="M372 190 L392 210 L432 166" fill="none" stroke="${accent2}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        `,
+        lifestyle: `
+          <circle cx="400" cy="140" r="34" fill="${accent}" opacity="0.9" />
+          <path d="M270 255 Q350 200 400 225 T530 245" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          <polygon points="325,240 348,185 371,240" fill="${accent2}" opacity="0.65" />
+          <polygon points="440,248 460,198 480,248" fill="${accent2}" opacity="0.5" />
+        `,
+        cinema: `
+          <rect x="315" y="130" width="170" height="120" rx="10" fill="none" stroke="#FFFFFF" stroke-width="6" />
+          <line x1="315" y1="162" x2="485" y2="162" stroke="${accent2}" stroke-width="5" />
+          <polygon points="385,182 385,230 428,206" fill="${accent}" />
+        `,
+        engineering: `
+          <path d="M270 245 Q400 105 530 245" fill="none" stroke="${accent}" stroke-width="7" />
+          <line x1="255" y1="245" x2="545" y2="245" stroke="#FFFFFF" stroke-width="6" />
+          <line x1="335" y1="190" x2="335" y2="245" stroke="${accent2}" stroke-width="4" />
+          <line x1="400" y1="175" x2="400" y2="245" stroke="${accent2}" stroke-width="4" />
+          <line x1="465" y1="190" x2="465" y2="245" stroke="${accent2}" stroke-width="4" />
+        `,
+      };
+      return icons[theme] || icons.broadcast;
+    }
+
+    function getEditorialVisual(art, isHero = false) {
+      const theme = art.visualTheme;
       const heightClass = isHero ? 'h-56 sm:h-72' : 'h-40 sm:h-44';
+
+      // 1. Loading shimmer while Nano Banana generates
+      if (state.generatingIds.has(art.id)) {
+        return `
+          <div class="relative w-full ${heightClass} nb-loading flex flex-col items-center justify-center gap-2 text-white px-4 text-center select-none">
+            <svg class="w-6 h-6 text-amber-400 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span class="text-xs font-bold tracking-wide">Nano Banana dar hâl e sâxt e tasvir (${art.category})...</span>
+          </div>
+        `;
+      }
+
+      // 2. Generated Nano Banana image with Save/Download PNG action
+      if (state.generatedImages[art.id]) {
+        return `
+          <div class="relative w-full ${heightClass} overflow-hidden bg-neutral-900 select-none">
+            <img
+              src="${state.generatedImages[art.id]}"
+              alt="${art.title}"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute bottom-2 right-2 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-black/70 text-amber-300 text-[10px] font-bold tracking-wide backdrop-blur-sm">
+                ✦ Nano Banana
+              </span>
+              <button
+                type="button"
+                data-art-id="${art.id}"
+                title="Dânlod e PNG barâye GitHub"
+                class="nb-dl-btn px-2 py-0.5 rounded bg-white/90 hover:bg-white text-charcoal text-[10px] font-bold shadow-sm transition-colors"
+              >
+                ↓ PNG
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. Topic-relevant SVG illustration fallback + on-demand Nano Banana button
       const palettes = {
-        broadcast: { bg1: '#1A1A1A', bg2: '#3B0A0A', accent: '#B80000', accent2: '#F59E0B', label: 'RÂDIO IRÂN' },
-        science:   { bg1: '#0F172A', bg2: '#134E4A', accent: '#14B8A6', accent2: '#F59E0B', label: 'DÂNEŜ' },
-        music:     { bg1: '#1E1B4B', bg2: '#581C87', accent: '#E11D48', accent2: '#FBBF24', label: 'MUSIQI' },
-        fashion:   { bg1: '#27272A', bg2: '#52525B', accent: '#D97706', accent2: '#E4E4E7', label: 'MOD' },
-        cooking:   { bg1: '#3B1D0A', bg2: '#7C2D12', accent: '#EA580C', accent2: '#FDE047', label: 'ÂŜPAZI' },
-        shopping:  { bg1: '#1E293B', bg2: '#334155', accent: '#38BDF8', accent2: '#F43F5E', label: 'XARID' },
-        sports:    { bg1: '#052E16', bg2: '#14532D', accent: '#22C55E', accent2: '#FACC15', label: 'VARZEŜ' },
-        internet:  { bg1: '#0C1425', bg2: '#1E3A8A', accent: '#3B82F6', accent2: '#34D399', label: 'INTERNET' },
-        lifestyle: { bg1: '#1F2937', bg2: '#374151', accent: '#F59E0B', accent2: '#60A5FA', label: 'SABK E ZENDEGI' },
-        cinema:    { bg1: '#18181B', bg2: '#450A0A', accent: '#EF4444', accent2: '#FDE047', label: 'HONAR O SINEMÂ' },
+        broadcast:   { bg1: '#1A1A1A', bg2: '#3B0A0A', accent: '#B80000', accent2: '#F59E0B', label: 'XABARHÂ' },
+        science:     { bg1: '#0F172A', bg2: '#134E4A', accent: '#14B8A6', accent2: '#F59E0B', label: 'DÂNEŜ' },
+        music:       { bg1: '#1E1B4B', bg2: '#581C87', accent: '#E11D48', accent2: '#FBBF24', label: 'MUSIQI' },
+        fashion:     { bg1: '#27272A', bg2: '#52525B', accent: '#D97706', accent2: '#FDE68A', label: 'MOD' },
+        cooking:     { bg1: '#3B1D0A', bg2: '#7C2D12', accent: '#EA580C', accent2: '#FDE047', label: 'ÂŜPAZI' },
+        shopping:    { bg1: '#1E293B', bg2: '#334155', accent: '#38BDF8', accent2: '#F43F5E', label: 'XARID' },
+        sports:      { bg1: '#052E16', bg2: '#14532D', accent: '#22C55E', accent2: '#FACC15', label: 'VARZEŜ' },
+        internet:    { bg1: '#0C1425', bg2: '#1E3A8A', accent: '#3B82F6', accent2: '#34D399', label: 'INTERNET' },
+        lifestyle:   { bg1: '#1F2937', bg2: '#374151', accent: '#F59E0B', accent2: '#60A5FA', label: 'SABK E ZENDEGI' },
+        cinema:      { bg1: '#18181B', bg2: '#450A0A', accent: '#EF4444', accent2: '#FDE047', label: 'HONAR O SINEMÂ' },
         engineering: { bg1: '#172554', bg2: '#1E293B', accent: '#0EA5E9', accent2: '#F97316', label: 'MOHANDESI' },
       };
       const p = palettes[theme] || palettes.broadcast;
-      const gradId = `grad-${theme}-${Math.random().toString(36).slice(2, 7)}`;
+      const gradId = `grad-${theme}-${art.id}-${isHero ? 'h' : 'c'}`;
 
       return `
         <div class="relative w-full ${heightClass} overflow-hidden bg-neutral-900 select-none">
@@ -804,21 +1470,21 @@
               </linearGradient>
             </defs>
             <rect width="800" height="420" fill="url(#${gradId})" />
-            <!-- Editorial geometric motif -->
-            <circle cx="650" cy="90" r="170" fill="${p.accent}" opacity="0.16" />
-            <circle cx="150" cy="360" r="140" fill="${p.accent2}" opacity="0.12" />
-            <path d="M0 320 Q 200 250 400 310 T 800 260 L 800 420 L 0 420 Z" fill="#000000" opacity="0.28" />
-            <line x1="48" y1="348" x2="210" y2="348" stroke="${p.accent}" stroke-width="4" />
-            <g opacity="0.22" stroke="#FFFFFF" stroke-width="1">
-              <line x1="0" y1="70" x2="800" y2="70" />
-              <line x1="0" y1="140" x2="800" y2="140" />
-              <line x1="0" y1="210" x2="800" y2="210" />
-              <line x1="200" y1="0" x2="200" y2="420" />
-              <line x1="400" y1="0" x2="400" y2="420" />
-              <line x1="600" y1="0" x2="600" y2="420" />
-            </g>
+            <circle cx="650" cy="90" r="160" fill="${p.accent}" opacity="0.14" />
+            <circle cx="140" cy="350" r="130" fill="${p.accent2}" opacity="0.10" />
+            ${getTopicIconSvg(theme, p.accent, p.accent2)}
+            <line x1="48" y1="348" x2="180" y2="348" stroke="${p.accent}" stroke-width="4" />
             <text x="48" y="382" fill="#FFFFFF" opacity="0.88" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="3">${p.label}</text>
           </svg>
+          <button
+            type="button"
+            data-art-id="${art.id}"
+            title="Sâxt e tasvir e mowzui bâ Nano Banana"
+            class="nb-gen-btn absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-black/75 hover:bg-crimson text-white text-[10px] font-bold tracking-wide transition-colors backdrop-blur-sm border border-white/15"
+          >
+            <span class="text-amber-400">✦</span>
+            <span>Nano Banana</span>
+          </button>
         </div>
       `;
     }
@@ -1272,6 +1938,90 @@
     // 10. MAIN EDITORIAL FEED RENDERING
     // =========================================================================
 
+    function getCategoryVideos() {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        return YOUTUBE_VIDEOS.filter((v) =>
+          v.title.toLowerCase().includes(q) ||
+          v.summary.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q) ||
+          v.channel.toLowerCase().includes(q)
+        ).slice(0, 3);
+      }
+      if (state.activeCategory === 'Hame') {
+        return YOUTUBE_VIDEOS.filter((v) => v.featured).slice(0, 3);
+      }
+      return YOUTUBE_VIDEOS.filter((v) => v.category === state.activeCategory).slice(0, 3);
+    }
+
+    function renderVideoSectionHtml(videos) {
+      if (!videos || videos.length === 0) return '';
+      const heading = state.activeCategory === 'Hame'
+        ? 'Videohâ ye Bargozide ye YouTube (bâ Zirnevis e Dabire)'
+        : `Videohâ ye YouTube — ${state.activeCategory}`;
+
+      return `
+        <section class="bg-surface border border-hairline rounded-md p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2.5">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-crimson shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">${heading}</h3>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-hairline text-muted">
+              Click-to-Load • GDPR
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 ${videos.length >= 3 ? 'md:grid-cols-3' : ''} gap-4">
+            ${videos.map((v) => `
+              <article
+                data-video-id="${v.id}"
+                class="video-trigger group cursor-pointer bg-white border border-hairline rounded overflow-hidden flex flex-col hover:border-crimson transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              >
+                <div class="relative aspect-video bg-neutral-900 overflow-hidden">
+                  <img
+                    src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg"
+                    alt="${v.title}"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <!-- Play overlay -->
+                  <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-crimson/95 group-hover:bg-crimson text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                      <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-charcoal/90 text-amber-300 text-[10px] font-bold tracking-wide">
+                    CC Dabire
+                  </span>
+                  <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-white font-mono text-[10px] font-semibold">
+                    ${v.duration}
+                  </span>
+                </div>
+                <div class="p-3 flex-1 flex flex-col space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-[10px]">
+                    <span class="font-extrabold uppercase tracking-wider text-crimson">${v.category}</span>
+                    <span class="text-muted truncate">${v.channel}</span>
+                  </div>
+                  <h4 class="font-editorial font-bold text-xs sm:text-[13px] leading-snug text-charcoal group-hover:text-crimson transition-colors">
+                    ${v.title}
+                  </h4>
+                  <p class="text-[11px] text-muted leading-relaxed line-clamp-2">
+                    ${v.summary}
+                  </p>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
     function getFilteredArticles() {
       const q = state.searchQuery.trim().toLowerCase();
       return ARTICLES.filter((art) => {
@@ -1294,6 +2044,7 @@
 
       const main = document.getElementById('main-content');
       const filtered = getFilteredArticles();
+      const categoryVideos = getCategoryVideos();
 
       const approvedCount = ARTICLES.filter((a) => state.statuses[a.id] === 'approved').length;
       const pendingCount = ARTICLES.filter((a) => state.statuses[a.id] === 'pending').length;
@@ -1316,8 +2067,11 @@
           <div class="lg:col-span-8 space-y-8">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-charcoal pb-2.5">
               <h2 class="text-sm font-extrabold uppercase tracking-wider text-charcoal">${sectionTitle}</h2>
-              <span class="text-xs text-muted">${filtered.length} mataleb</span>
+              <span class="text-xs text-muted">${categoryVideos.length} video • ${filtered.length} mataleb</span>
             </div>
+
+            <!-- VIDEO-FIRST DEFAULT YOUTUBE SHOWCASE (1-3 CURATED VIDEOS) -->
+            ${renderVideoSectionHtml(categoryVideos)}
 
             ${
               filtered.length === 0
@@ -1331,7 +2085,7 @@
                   <!-- HERO / LEAD STORY -->
                   <article data-article-id="${lead.id}" class="article-trigger editorial-link cursor-pointer group border-b border-hairline pb-7 space-y-4">
                     <div class="rounded overflow-hidden border border-hairline">
-                      ${getEditorialVisual(lead.visualTheme, true)}
+                      ${getEditorialVisual(lead, true)}
                     </div>
                     <div class="space-y-2.5">
                       <div class="flex flex-wrap items-center gap-2.5">
@@ -1357,7 +2111,7 @@
                     ${rest.map((art) => `
                       <article data-article-id="${art.id}" class="article-trigger editorial-link cursor-pointer flex flex-col border-b border-hairline pb-5 space-y-3">
                         <div class="rounded overflow-hidden border border-hairline">
-                          ${getEditorialVisual(art.visualTheme, false)}
+                          ${getEditorialVisual(art, false)}
                         </div>
                         <div class="flex-1 flex flex-col space-y-2">
                           <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1515,6 +2269,14 @@
         });
       });
 
+      // Bind YouTube video card clicks
+      main.querySelectorAll('.video-trigger').forEach((el) => {
+        el.addEventListener('click', () => {
+          const vidKey = el.getAttribute('data-video-id');
+          openVideoModal(vidKey);
+        });
+      });
+
       // Bind puzzles button
       const puzzlesBtn = document.getElementById('sidebar-puzzles-btn');
       if (puzzlesBtn) {
@@ -1533,6 +2295,9 @@
           renderMainContent();
         });
       });
+
+      // Bind Nano Banana generate & download PNG buttons
+      bindNanoButtons(main);
     }
 
     // =========================================================================
@@ -1577,7 +2342,9 @@
       document.getElementById('modal-deck').textContent = art.deck;
       document.getElementById('modal-author').textContent = art.author;
       document.getElementById('modal-time').textContent = art.time;
-      document.getElementById('modal-visual').innerHTML = getEditorialVisual(art.visualTheme, true);
+      const modalVisual = document.getElementById('modal-visual');
+      modalVisual.innerHTML = getEditorialVisual(art, true);
+      bindNanoButtons(modalVisual);
       document.getElementById('modal-body').innerHTML = art.body.map((p) => `<p>${p}</p>`).join('');
 
       document.getElementById('revision-box').classList.add('hidden');
@@ -1596,6 +2363,191 @@
       modal.classList.remove('flex');
       document.body.classList.remove('overflow-hidden');
       state.activeArticleId = null;
+    }
+
+    // =========================================================================
+    // 11B. YOUTUBE IFRAME API + SYNCHRONIZED DABIRE CAPTION BAR
+    // =========================================================================
+
+    function loadYouTubeIframeAPI() {
+      if (window.YT && window.YT.Player) {
+        state.ytApiReady = true;
+        return;
+      }
+      if (document.getElementById('yt-iframe-api-script')) return;
+      const tag = document.createElement('script');
+      tag.id = 'yt-iframe-api-script';
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      state.ytApiReady = true;
+      if (state.activeVideoObj) {
+        mountYouTubePlayer(state.activeVideoObj.videoId);
+      }
+    };
+
+    function mountYouTubePlayer(ytVideoId) {
+      const mount = document.getElementById('yt-player-mount');
+      if (!mount) return;
+
+      if (state.ytPlayer && typeof state.ytPlayer.destroy === 'function') {
+        try { state.ytPlayer.destroy(); } catch (e) {}
+        state.ytPlayer = null;
+      }
+      mount.innerHTML = '<div id="yt-player-inner" class="w-full h-full"></div>';
+
+      if (window.YT && window.YT.Player) {
+        state.ytPlayer = new window.YT.Player('yt-player-inner', {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: ytVideoId,
+          width: '100%',
+          height: '100%',
+          playerVars: {
+            autoplay: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+          },
+          events: {
+            onReady: () => startCaptionSyncLoop(),
+            onStateChange: () => syncDabireCaptionNow(),
+          },
+        });
+      } else {
+        // Fallback privacy-enhanced iframe while API script initializes
+        mount.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/${ytVideoId}?autoplay=1&rel=0&enablejsapi=1"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      }
+    }
+
+    function renderVideoTranscript(videoObj) {
+      const list = document.getElementById('video-transcript-list');
+      list.innerHTML = videoObj.captions.map((cue, idx) => `
+        <button
+          type="button"
+          data-cue-idx="${idx}"
+          data-cue-start="${cue.start}"
+          class="transcript-cue-btn w-full text-left px-4 py-2.5 hover:bg-surface transition-colors flex items-start gap-3"
+        >
+          <span class="font-mono text-[11px] font-bold text-crimson shrink-0 mt-0.5">${formatTime(cue.start)}</span>
+          <div class="space-y-0.5 min-w-0">
+            <p class="font-editorial text-xs sm:text-sm font-bold text-charcoal leading-snug">${cue.dabire}</p>
+            ${state.captionShowGloss ? `<p class="text-[11px] text-muted">${cue.gloss}</p>` : ''}
+          </div>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.transcript-cue-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const startSec = Number(btn.getAttribute('data-cue-start'));
+          const idx = Number(btn.getAttribute('data-cue-idx'));
+          if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
+            state.ytPlayer.seekTo(startSec, true);
+            state.ytPlayer.playVideo();
+          }
+          displayCaptionCue(idx, startSec);
+        });
+      });
+    }
+
+    function displayCaptionCue(idx, currentSec) {
+      const videoObj = state.activeVideoObj;
+      if (!videoObj) return;
+
+      document.getElementById('caption-sync-time').textContent = formatTime(Math.floor(currentSec || 0));
+
+      const dabireEl = document.getElementById('live-dabire-caption');
+      const glossEl = document.getElementById('live-english-gloss');
+      dabireEl.className = `font-editorial font-bold ${
+        state.captionLarge ? 'text-xl sm:text-2xl' : 'text-base sm:text-xl'
+      } text-white leading-relaxed`;
+
+      if (idx >= 0 && videoObj.captions[idx]) {
+        const cue = videoObj.captions[idx];
+        dabireEl.textContent = cue.dabire;
+        glossEl.textContent = cue.gloss;
+        glossEl.classList.toggle('hidden', !state.captionShowGloss);
+      }
+
+      if (state.activeCueIndex !== idx) {
+        state.activeCueIndex = idx;
+        document.querySelectorAll('.transcript-cue-btn').forEach((btn) => {
+          const bIdx = Number(btn.getAttribute('data-cue-idx'));
+          btn.classList.toggle('caption-cue-active', bIdx === idx);
+        });
+      }
+    }
+
+    function syncDabireCaptionNow() {
+      if (!state.activeVideoObj || !state.ytPlayer || typeof state.ytPlayer.getCurrentTime !== 'function') return;
+      const t = state.ytPlayer.getCurrentTime() || 0;
+      const captions = state.activeVideoObj.captions;
+      const idx = captions.findIndex((c) => t >= c.start && t < c.end);
+      if (idx !== -1) {
+        displayCaptionCue(idx, t);
+      } else {
+        document.getElementById('caption-sync-time').textContent = formatTime(Math.floor(t));
+      }
+    }
+
+    function startCaptionSyncLoop() {
+      clearInterval(state.ytSyncTimer);
+      state.ytSyncTimer = setInterval(syncDabireCaptionNow, 250);
+    }
+
+    function openVideoModal(vidKey) {
+      const videoObj = YOUTUBE_VIDEOS.find((v) => v.id === vidKey);
+      if (!videoObj) return;
+
+      // Pause radio player if playing
+      if (state.audioPlaying) toggleAudioPlayback();
+
+      state.activeVideoObj = videoObj;
+      state.activeCueIndex = -1;
+
+      document.getElementById('video-modal-category').textContent = videoObj.category;
+      document.getElementById('video-modal-channel').textContent = videoObj.channel;
+      document.getElementById('video-modal-title').textContent = videoObj.title;
+      document.getElementById('video-modal-summary').textContent = videoObj.summary;
+      document.getElementById('video-modal-yt-link').href = `https://www.youtube.com/watch?v=${videoObj.videoId}`;
+
+      renderVideoTranscript(videoObj);
+      displayCaptionCue(0, 0);
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      // Load YouTube IFrame API only on user click (EU/Swedish GDPR compliant)
+      loadYouTubeIframeAPI();
+      mountYouTubePlayer(videoObj.videoId);
+    }
+
+    function closeVideoModal() {
+      clearInterval(state.ytSyncTimer);
+      if (state.ytPlayer && typeof state.ytPlayer.destroy === 'function') {
+        try { state.ytPlayer.destroy(); } catch (e) {}
+        state.ytPlayer = null;
+      }
+      const mount = document.getElementById('yt-player-mount');
+      if (mount) mount.innerHTML = '';
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      state.activeVideoObj = null;
     }
 
     // =========================================================================
@@ -1621,9 +2573,15 @@
       });
 
       // Mobile menu toggle
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('mobile-nav').classList.toggle('hidden');
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('mobile-nav')?.classList.toggle('hidden');
       });
+
+      // Nano Banana batch topic image generator
+      document.getElementById('btn-nano-batch')?.addEventListener('click', generateBatchTopicImages);
+
+      // Auto-generate the Lead Story's topic visual on load in Canvas preview
+      generateNanoBananaImage(ARTICLES[0].id, true);
 
       // Search input
       const searchInput = document.getElementById('search-input');
@@ -1680,8 +2638,29 @@
       document.getElementById('article-modal').addEventListener('click', (e) => {
         if (e.target.id === 'article-modal') closeArticleModal();
       });
+      document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
+      document.getElementById('video-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'video-modal') closeVideoModal();
+      });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && state.activeArticleId !== null) closeArticleModal();
+        if (e.key === 'Escape') {
+          if (state.activeArticleId !== null) closeArticleModal();
+          if (state.activeVideoObj !== null) closeVideoModal();
+        }
+      });
+
+      // Dabire Caption Bar controls
+      document.getElementById('btn-toggle-gloss').addEventListener('click', (e) => {
+        state.captionShowGloss = !state.captionShowGloss;
+        e.currentTarget.textContent = state.captionShowGloss ? 'Tarjome: Roshan' : 'Tarjome: Xâmuŝ';
+        document.getElementById('live-english-gloss').classList.toggle('hidden', !state.captionShowGloss);
+        if (state.activeVideoObj) renderVideoTranscript(state.activeVideoObj);
+      });
+
+      document.getElementById('btn-caption-size').addEventListener('click', (e) => {
+        state.captionLarge = !state.captionLarge;
+        e.currentTarget.textContent = state.captionLarge ? 'Andâze: A-' : 'Andâze: A+';
+        displayCaptionCue(state.activeCueIndex >= 0 ? state.activeCueIndex : 0, 0);
       });
 
       // Chief Editor workflow buttons
