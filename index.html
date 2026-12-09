@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="fa-Latn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RÂDIO IRÂN — WWW.RADIOIRAN.COM</title>
+  <meta name="description" content="Râdio Irân (WWW.RADIOIRAN.COM) — Paygâh e xabari, farhangi o dâneŝi be xatt e Dabire." />
+
+  <!-- Google Fonts: Merriweather (Editorial Serif) & Inter (UI Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: '#B80000',
+            crimsonDark: '#8F0000',
+            charcoal: '#1A1A1A',
+            surface: '#F7F7F7',
+            hairline: '#E2E2E2',
+            muted: '#5A5A5A',
+            footerBg: '#161616',
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1A1A1A;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+
+    /* Live pulsing indicator */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulse-dot 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Animated audio equalizer bars */
+    @keyframes eq-bar {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
+    }
+    .eq-playing .eq-bar-1 { animation: eq-bar 0.7s ease-in-out infinite; }
+    .eq-playing .eq-bar-2 { animation: eq-bar 0.55s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar-3 { animation: eq-bar 0.8s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar-4 { animation: eq-bar 0.6s ease-in-out infinite 0.1s; }
+
+    /* Hide scrollbar for horizontal nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Editorial hover underline */
+    .editorial-link:hover .editorial-headline {
+      color: #B80000;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    /* Chessboard square styling */
+    .chess-sq {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-charcoal min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== 1. TOP UTILITY BAR ==================== -->
+  <div class="bg-surface border-b border-hairline text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[2.75rem] py-1.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="font-medium text-charcoal truncate">Cahârŝanbe, 9 desâmbr 2026</span>
+        <span class="hidden sm:inline text-hairline">|</span>
+        <span class="hidden sm:inline font-semibold tracking-wide text-muted">WWW.RADIOIRAN.COM</span>
+        <span class="hidden md:inline text-hairline">|</span>
+        <span class="hidden md:inline font-medium text-charcoal">Sardabir: Jalâl Maleki</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Upcoming YouTube Channel Link -->
+        <a
+          href="https://www.youtube.com/@speakpersian"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Kânâl e YouTube e @SpeakPersian — Be Zudi"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white hover:bg-neutral-100 border border-hairline text-charcoal transition-colors"
+        >
+          <svg class="w-4 h-4 text-crimson shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          <span class="font-semibold text-charcoal">@SpeakPersian</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+            Be Zudi
+          </span>
+        </a>
+
+        <!-- Prominent Red Live Audio Button -->
+        <button
+          id="live-audio-toggle"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold tracking-tight transition-colors shadow-sm"
+        >
+          <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+          <span>Paxŝ e Zende — Râdio Irân</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MASTHEAD ==================== -->
+  <header class="bg-white border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <a href="#" id="brand-home" class="group flex flex-col">
+          <div class="flex items-center gap-2.5">
+            <span class="font-editorial font-black text-3xl sm:text-4xl tracking-tight text-charcoal group-hover:text-crimson transition-colors">
+              RÂDIO IRÂN
+            </span>
+            <span class="text-[10px] font-extrabold tracking-widest uppercase text-crimson border border-crimson px-1.5 py-0.5 rounded">
+              DABIRE
+            </span>
+          </div>
+          <span class="text-xs sm:text-sm text-muted mt-1 font-medium">
+            Xabarhâ ye Tâze, Dâneŝ, Honar o Goftogu
+          </span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          class="md:hidden p-2 rounded border border-hairline text-charcoal hover:bg-surface transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Search Input -->
+      <div class="w-full md:w-auto flex items-center gap-2.5">
+        <div class="relative w-full md:w-72 lg:w-80">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Jostoju dar xabarhâ..."
+            class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-surface border border-hairline rounded focus:bg-white focus:outline-none focus:border-crimson transition-colors"
+          />
+          <svg class="w-4 h-4 text-muted absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <button
+            id="search-clear"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-2 text-muted hover:text-charcoal p-0.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. STICKY CATEGORY NAVIGATION BAR ==================== -->
+  <nav aria-label="Primary Navigation" class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-hairline shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Desktop Horizontal Nav -->
+      <ul id="desktop-nav" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <!-- Populated by JS -->
+      </ul>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" class="hidden md:hidden py-2 space-y-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 4. BREAKING NEWS TICKER ("TÂZE") ==================== -->
+  <div class="bg-charcoal text-white border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <span class="shrink-0 bg-crimson text-white text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-sm">
+          TÂZE
+        </span>
+        <button
+          id="breaking-headline"
+          type="button"
+          class="text-left text-xs sm:text-sm font-medium text-neutral-100 hover:text-white hover:underline truncate transition-colors"
+        >
+          <!-- Populated by JS -->
+        </button>
+      </div>
+      <div class="shrink-0 flex items-center gap-1">
+        <button id="breaking-prev" type="button" aria-label="Previous breaking news" class="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="breaking-next" type="button" aria-label="Next breaking news" class="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. COLLAPSIBLE LIVE RADIO & PODCAST PLAYER ==================== -->
+  <section id="audio-player-bar" class="hidden bg-neutral-900 text-white border-b-2 border-crimson">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+      <!-- Left: Play/Pause, Equalizer, Active Channel Info -->
+      <div class="flex items-center gap-3.5">
+        <button
+          id="audio-play-btn"
+          type="button"
+          class="w-10 h-10 rounded-full bg-crimson hover:bg-crimsonDark text-white flex items-center justify-center shrink-0 transition-colors"
+          aria-label="Play or Pause"
+        >
+          <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+
+        <!-- Equalizer Bars -->
+        <div id="audio-eq" class="flex items-end gap-0.5 h-5 w-5 shrink-0">
+          <span class="eq-bar-1 w-1 bg-crimson rounded-sm h-1.5"></span>
+          <span class="eq-bar-2 w-1 bg-crimson rounded-sm h-3"></span>
+          <span class="eq-bar-3 w-1 bg-crimson rounded-sm h-2"></span>
+          <span class="eq-bar-4 w-1 bg-crimson rounded-sm h-4"></span>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="audio-type-badge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-crimson text-white">ZENDE</span>
+            <span id="audio-title" class="text-xs sm:text-sm font-bold text-white">Kânâl e 1: Xabarhâ ye Tâze</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-neutral-400 mt-0.5">
+            <span id="audio-status-text">Âmâde ye paxŝ</span>
+            <span>•</span>
+            <span id="audio-timer" class="font-mono text-neutral-300">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: 3-Channel Program Switcher -->
+      <div id="audio-channels" class="flex flex-wrap items-center gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Right: Volume Slider & Close -->
+      <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <input
+            id="audio-volume"
+            type="range"
+            min="0"
+            max="100"
+            value="80"
+            aria-label="Volume"
+            class="w-24 accent-crimson cursor-pointer"
+          />
+          <span id="audio-volume-label" class="text-[11px] font-mono text-neutral-400 w-7">80%</span>
+        </div>
+
+        <button
+          id="audio-close-btn"
+          type="button"
+          aria-label="Close audio player"
+          class="p-1.5 text-neutral-400 hover:text-white rounded hover:bg-neutral-800 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. MAIN EDITORIAL CONTENT ==================== -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamically rendered by JS -->
+  </main>
+
+  <!-- ==================== 7. ARTICLE READER MODAL + CHIEF EDITOR WORKFLOW ==================== -->
+  <div
+    id="article-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-[1px] p-3 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-headline"
+  >
+    <div class="bg-white w-full max-w-3xl rounded-md shadow-2xl border border-hairline overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Top Bar -->
+      <div class="px-5 py-3.5 bg-surface border-b border-hairline flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-category" class="text-xs font-extrabold uppercase tracking-wider text-crimson"></span>
+          <span class="text-hairline">|</span>
+          <span id="modal-top-status"></span>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close article"
+          class="p-1.5 rounded hover:bg-hairline text-charcoal transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-5 sm:p-8 overflow-y-auto space-y-6">
+        <div class="space-y-3">
+          <h1 id="modal-headline" class="font-editorial font-bold text-2xl sm:text-3xl leading-snug text-charcoal"></h1>
+          <p id="modal-deck" class="text-base sm:text-lg text-muted leading-relaxed"></p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted pt-2.5 border-t border-hairline">
+            <span id="modal-author" class="font-semibold text-charcoal"></span>
+            <span>•</span>
+            <span id="modal-time"></span>
+          </div>
+        </div>
+
+        <!-- Editorial Visual -->
+        <div id="modal-visual" class="w-full rounded overflow-hidden border border-hairline"></div>
+
+        <!-- Article Body Paragraphs -->
+        <div id="modal-body" class="font-editorial text-[15px] sm:text-base leading-8 text-charcoal space-y-4"></div>
+
+        <!-- CHIEF EDITOR APPROVAL PANEL -->
+        <div class="mt-8 p-4 sm:p-5 bg-surface border border-hairline rounded-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+                Baxŝ e Sardabir — Jalâl Maleki
+              </h3>
+              <p class="text-xs text-muted mt-0.5">Barresi o ta'yid e nahâi qabl az enteŝâr dar Râdio Irân</p>
+            </div>
+            <span id="editor-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold">
+              <!-- Updated by JS -->
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="btn-approve"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Ta'yid o Enteŝâr
+            </button>
+
+            <button
+              id="btn-request-edit"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Darxâst e Virâyeŝ
+            </button>
+
+            <button
+              id="btn-reset-pending"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-semibold bg-white hover:bg-neutral-100 text-charcoal border border-hairline transition-colors"
+            >
+              Bâzgaŝt be Entezâr
+            </button>
+          </div>
+
+          <!-- Inline Revision Note Box -->
+          <div id="revision-box" class="hidden space-y-2 pt-2">
+            <label for="revision-textarea" class="block text-xs font-semibold text-charcoal">
+              Yâddâŝt e Sardabir barâye Virâyeŝ:
+            </label>
+            <textarea
+              id="revision-textarea"
+              rows="3"
+              placeholder="Towsiyehâ ye virâyeŝi râ injâ benevisid..."
+              class="w-full p-2.5 text-xs sm:text-sm border border-hairline rounded bg-white focus:outline-none focus:border-crimson"
+            ></textarea>
+            <div class="flex justify-end">
+              <button
+                id="btn-save-note"
+                type="button"
+                class="px-4 py-1.5 rounded text-xs font-bold bg-crimson hover:bg-crimsonDark text-white transition-colors"
+              >
+                Sabt e Yâddâŝt
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Note Display -->
+          <div id="saved-note-display" class="hidden p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">
+            <strong class="block mb-1">Yâddâŝt e Sardabir:</strong>
+            <span id="saved-note-text"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-footerBg text-neutral-300 mt-12 border-t-4 border-crimson">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-neutral-800">
+        <!-- Brand & Mission -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-editorial font-black text-2xl text-white tracking-tight">RÂDIO IRÂN</div>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Râdio Irân (WWW.RADIOIRAN.COM) — Paygâh e xabari, farhangi o dâneŝi be xatt e Dabire.
+          </p>
+          <p class="text-xs text-neutral-400">
+            Sardabir: <strong class="text-neutral-200">Jalâl Maleki — Sued</strong>
+          </p>
+        </div>
+
+        <!-- Section Links -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Baxŝhâ</h4>
+          <ul id="footer-links" class="grid grid-cols-2 gap-y-2 gap-x-4 text-xs text-neutral-400">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Channels & Editorial Info -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Ŝabakehâ o Kânâlhâ</h4>
+            <a
+              href="https://www.youtube.com/@speakpersian"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs text-neutral-300 hover:text-white transition-colors group"
+            >
+              <svg class="w-4 h-4 text-crimson shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span class="group-hover:underline">YouTube: @SpeakPersian (Be Zudi) ↗</span>
+            </a>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-neutral-800">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Tahririye</h4>
+            <p class="text-xs text-neutral-400 leading-relaxed">
+              Tamâm e matâleb o gozâreŝhâ ye piŝnahâdi pas az barresi o ta'yid e Sardabir montaŝer miŝavand.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Credits -->
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
+        <div>© 2026 Râdio Irân — WWW.RADIOIRAN.COM</div>
+        <div>Sardabir: Jalâl Maleki (Sued) | Modiriyat e Fanni: Gemini Webmaster</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-charcoal text-white text-xs font-semibold px-4 py-3 rounded shadow-lg border border-neutral-700"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA: CATEGORIES, CHANNELS, BREAKING NEWS & DABIRE ARTICLES
+    // =========================================================================
+
+    const CATEGORIES = [
+      'Hame',
+      'Xabarhâ',
+      'Musiqi',
+      'Sabk e Zendegi',
+      'Mod',
+      'Âŝpazi',
+      'Xarid',
+      'Varzeŝ',
+      'Ŝatranj o Moammâ',
+      'Dâneŝ',
+      'Internet',
+      'Honar o Sinemâ',
+      'Mohandesi',
+    ];
+
+    const AUDIO_CHANNELS = [
+      { id: 'live', title: 'Kânâl e 1: Xabarhâ ye Tâze', badge: 'ZENDE' },
+      { id: 'science', title: 'Kânâl e 2: Dâneŝ o Mohandesi', badge: 'PODKÂST' },
+      { id: 'cinema', title: 'Kânâl e 3: Musiqi, Honar o Goftogu', badge: 'PODKÂST' },
+    ];
+
+    const BREAKING_NEWS = [
+      {
+        articleId: 1,
+        text: 'Âqâz e marhale ye tâze ye Râdio Irân bâ baxŝhâ ye Musiqi, Mod, Âŝpazi, Xarid, Varzeŝ o Moammâhâ ye Haftegi.',
+      },
+      {
+        articleId: 14,
+        text: 'Musiqi: Gozidei az tâzetarin ejrâhâ ye zende ye musiqi e Irâni o talfiqi dar YouTube.',
+      },
+      {
+        articleId: 12,
+        text: 'Varzeŝ: Raqâbathâ ye futbâl e Orupâ o dastâvardhâ ye tâze ye ŝatranjbâzân e javân dar Stockholm.',
+      },
+      {
+        articleId: 13,
+        text: 'Moammâhâ ye in hafte âmâde ŝod: mât dar yek harekat dar ŝatranj o jadval e Suduko râ emtehân konid.',
+      },
+    ];
+
+    const ARTICLES = [
+      {
+        id: 1,
+        category: 'Xabarhâ',
+        title: 'Râdio Irân bâ tarrâhi e tâze o xatt e Dabire âqâz be kâr mikonad',
+        deck: 'Paygâh e xabari o farhangi e WWW.RADIOIRAN.COM bâ hadaf e enteŝâr e gozâreŝhâ ye daqiq, bi-taraf o be-ruz dar hâl e âmâdesâzi barâye xânandegân e sarâsar e jahân ast.',
+        author: 'Tahririye ye Râdio Irân — Stockholm',
+        time: '9 desâmbr 2026 — 18:15 CET',
+        shortTime: '45 daqiqe piŝ',
+        views: 1480,
+        visualTheme: 'broadcast',
+        initialStatus: 'approved',
+        body: [
+          'Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa\'âliyat e xod, sâxtâr e xabari o farhangi e jâme\'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e\'temâd dar zaminehâ ye xabarhâ ye ruz, musiqi, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.',
+          'Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân ke bâ xatt e PersoArabic âŝnâ nistand — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.',
+          'Bar asâs e sâxtâr e tahririye ye Râdio Irân, tamâm e piŝnahâdhâ ye xabari o gozâreŝhâ ye tahiye-ŝode pas az barresi o ta\'yid e nahâi e Sardabir, Jalâl Maleki dar Sued, bar ruye sâyt montaŝer miŝavand.',
+        ],
+      },
+      {
+        id: 2,
+        category: 'Dâneŝ',
+        title: 'Dastâvard e tâze dar zaxiresâzi e enerĵi ye xorŝidi barâye ŝabakehâ ye ŝahri',
+        deck: 'Guruhi az paĵuheŝgarân dar Sued o Âlmân sâxtâr e tâzei barâye bâtirihâ ye sâzgâr bâ mohit e zist moarrefi kardand ke hazine ye negahdâri râ be ŝekl e ceŝmgiri kâheŝ midahad.',
+        author: 'Baxŝ e Dâneŝ — Râdio Irân',
+        time: '9 desâmbr 2026 — 16:40 CET',
+        shortTime: '2 sâat piŝ',
+        views: 1120,
+        visualTheme: 'science',
+        initialStatus: 'pending',
+        body: [
+          'Paĵuheŝgarân e dâneŝgâhi dar Stockholm o Gothenburg dar gozâreŝi tâze e\'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.',
+          'In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya\'ni ta\'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad.',
+          'Kârŝenâsân e howze ye dâneŝ o enerĵi mo\'taqedand ke bâ towlid e anbuh e in sâmânehâ dar panj sâl e âyande, ŝahrhâ ye kucak o bozorg mitavânand vâbastegi e xod be suxthâ ye fosili râ be haddeaqall beresânand.',
+        ],
+      },
+      {
+        id: 14,
+        category: 'Musiqi',
+        title: 'Mowj e tâze ye musiqi e talfiqi e Irâni: az setâr o kamânce tâ sâzhâ ye elektronik',
+        deck: 'Gozidei az porbinandetarin videohâ ye tâze ye YouTube dar howze ye musiqi e Irâni ke sonnat o novâvari râ be ham peyvand dâde-and.',
+        author: 'Baxŝ e Musiqi — Râdio Irân',
+        time: '9 desâmbr 2026 — 16:10 CET',
+        shortTime: '2 sâat piŝ',
+        views: 980,
+        visualTheme: 'music',
+        initialStatus: 'pending',
+        body: [
+          'Dar mâhhâ ye axir, guruhhâ ye javân e musiqi e Irâni dar dâxel o xârej az keŝvar bâ tarkib e sâzhâ ye asil mânand e setâr, târ o kamânce bâ ritmhâ ye emruzi o elektronik, tavajjoh e hezârân ŝenavande râ dar YouTube be xod jalb karde-and.',
+          'Dar baxŝ e Musiqi e Râdio Irân, har hafte 1 tâ 3 video ye tâze o porbinande ye YouTube râ bâ moarrefi e kutâh o ravân be xatt e Dabire entexâb mikonim tâ Fârsi-zabânâni ke bâ xatt e PersoArabic âŝnâ nistand niz betavânand be râhati bâ donyâ ye musiqi e Irâni hamrâh ŝavand.',
+          'Bâ estefâde az zirnevis e hamzamân e Dabire, ŝenavandegân mitavânand hamzamân bâ ŝenidan e tarânehâ, matn e ânhâ râ niz bexânand o bâ vâĵehâ ye tâze âŝnâ ŝavand.',
+        ],
+      },
+      {
+        id: 9,
+        category: 'Mod',
+        title: 'Peyvand e tarrâhi e minimal e Skandinâvi bâ pârcehâ ye sonnati e Irâni',
+        deck: 'Tarrâhân e javân e puŝâk dar Stockholm o Milân dar majmuehâ ye zemestâni e xod az ranghâ ye tabi\'i, pârcehâ ye bâdavâm o naqŝhâ ye sâde ye Irâni elhâm gerefte-and.',
+        author: 'Baxŝ e Mod — Râdio Irân',
+        time: '9 desâmbr 2026 — 15:50 CET',
+        shortTime: '3 sâat piŝ',
+        views: 895,
+        visualTheme: 'fashion',
+        initialStatus: 'pending',
+        body: [
+          'Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye tolidât e kûtâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi\'i tamarkoz karde-and.',
+          'Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za\'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and.',
+        ],
+      },
+      {
+        id: 10,
+        category: 'Âŝpazi',
+        title: 'Âŝ e reŝte ye zemestâni bâ sabzihâ ye dastresi-pazir dar Orupâ',
+        deck: 'Râhnamâ ye sâde o qadam-be-qadam barâye poxt e yek âŝ e garm o xosh-ta\'m bâ mavâddi ke dar har foruŝgâh e mahalli peydâ miŝavad.',
+        author: 'Baxŝ e Âŝpazi — Râdio Irân',
+        time: '9 desâmbr 2026 — 14:30 CET',
+        shortTime: '4 sâat piŝ',
+        views: 1040,
+        visualTheme: 'cooking',
+        initialStatus: 'approved',
+        body: [
+          'Dar ruzhâ ye sard e desâmbr, hich qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na\'nâ-dâq o piâz-dâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.',
+          'Tarkib e esfenâj e tâze, ja\'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâ citi o adas, natijei besyâr nazdik be ta\'m e asil ijad mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast.',
+        ],
+      },
+      {
+        id: 11,
+        category: 'Xarid',
+        title: 'Râhnamâ ye xarid e huŝmandâne ye lavâzem e elektronik dar zeman e taxfifhâ ye sâl e now',
+        deck: 'Cegune qeymathâ ye vâqei râ barresi konim, az taxfifhâ ye sâxtegi duri konim o mahsulâti bâ omr e tulânitar entexâb konim?',
+        author: 'Baxŝ e Xarid — Râdio Irân',
+        time: '9 desâmbr 2026 — 13:15 CET',
+        shortTime: '5 sâat piŝ',
+        views: 760,
+        visualTheme: 'shopping',
+        initialStatus: 'pending',
+        body: [
+          'Dar âstâne ye ta\'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e\'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsie mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.',
+          'Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta\'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju\'i e qâbel e tavajjohi ijad konad.',
+        ],
+      },
+      {
+        id: 12,
+        category: 'Varzeŝ',
+        title: 'Gozâreŝ e hafte az lig-hâ ye futbâl e Orupâ o mosâbeqât e ŝatranj e Stockholm',
+        deck: 'Moruri bar natâyej e hassâs e in hafte ye futbâl o deraxŝeŝ e ŝatranjbâzân e javân dar toronoment e zemestâni e ŝomâl e Orupâ.',
+        author: 'Baxŝ e Varzeŝ — Râdio Irân',
+        time: '9 desâmbr 2026 — 12:00 CET',
+        shortTime: '6 sâat piŝ',
+        views: 925,
+        visualTheme: 'sports',
+        initialStatus: 'approved',
+        body: [
+          'Hafte ye gozaŝte dar lig-hâ ye mo\'tabar e futbâl e Orupâ bâ bâzihâ ye por-gol o ŝegeftisâz hamrâh bud. Timhâ ye sadr-neŝin barâye hefz e fâsele qabl az ta\'tilât e zemestâni bâ tamâm e tavân be meydân raftand.',
+          'Dar kenâr e futbâl, toronoment e beynolmelali e ŝatranj e zemestâni dar Stockholm niz bâ hozur e ostâdân e javân az keŝvarhâ ye moxtalef bargozâr ŝod ke candin bâzi e tâktiki e didani râ raqam zad.',
+        ],
+      },
+      {
+        id: 3,
+        category: 'Internet',
+        title: 'Râhnamâ ye amali barâye hefz e harim e xosusi dar fazâ ye majâzi',
+        deck: 'Bâ gostaresh e xadamât e abri o huŝ e masnui, kârŝenâsân e amniyat e sâyberi panj gâm e sâde barâye mohâfezat az dâdehâ ye ŝaxsi piŝnahâd mikonand.',
+        author: 'Baxŝ e Internet — Râdio Irân',
+        time: '9 desâmbr 2026 — 11:20 CET',
+        shortTime: '7 sâat piŝ',
+        views: 870,
+        visualTheme: 'internet',
+        initialStatus: 'pending',
+        body: [
+          'Estefâde az gozarvâĵehâ ye yektâ, fa\'âl kardan e ta\'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo\'assertarin râh barâye jelowgiri az nofuz be hesâbhâ ye kârbari ast.',
+          'Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.',
+        ],
+      },
+      {
+        id: 4,
+        category: 'Sabk e Zendegi',
+        title: 'Ta\'sir e piâderavi e ruzâne dar ruzhâ ye kutâh e zemestân bar salâmat e ravân',
+        deck: 'Paĵuheŝhâ ye tâze dar keŝvarhâ ye Skandinâvi neŝân midahad ke 30 daqiqe piâderavi dar nur e tabii e sobh enerĵi o xâb e ŝabâne râ behbud mibaxŝad.',
+        author: 'Baxŝ e Sabk e Zendegi — Râdio Irân',
+        time: '9 desâmbr 2026 — 10:15 CET',
+        shortTime: '8 sâat piŝ',
+        views: 740,
+        visualTheme: 'lifestyle',
+        initialStatus: 'pending',
+        body: [
+          'Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar saat e bioloĵiki e badan asar bogozârad. Motaxassesân towsie mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxt e âqâzin e ruz anjâm ŝavad.',
+          'Tarkib e piâderavi e sabok, taghziye ye mota\'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast.',
+        ],
+      },
+      {
+        id: 5,
+        category: 'Honar o Sinemâ',
+        title: 'Negâhi be jaŝnvârehâ ye sinemâi e zemestân o hozur e film-sâzân e mostaqell',
+        deck: 'Âsâr e mostanad o dâstâni bâ budjehâ ye mahdud emsâl tavajjoh e viĵei dar jaŝnvârehâ ye Berlin o Gothenburg be xod jalb karde-and.',
+        author: 'Baxŝ e Honar o Sinemâ — Râdio Irân',
+        time: '8 desâmbr 2026 — 21:00 CET',
+        shortTime: 'Diruz',
+        views: 810,
+        visualTheme: 'cinema',
+        initialStatus: 'pending',
+        body: [
+          'Sinemâ ye mostaqell dar sâlhâ ye axir bâ bahre-giri az durbinhâ ye sabok o râhhâ ye tâze ye paxŝ e onlâyn, sedâhâ ye tâzei râ be moxâtabân e jahâni moarrefi karde ast.',
+          'Dar baxŝ e Honar o Sinemâ ye Râdio Irân, har hafte treylerhâ ye rasmi o goftoguhâ ye film-sâzân râ bâ yâddâŝthâ ye kutâh be Dabire barresi mikonim.',
+        ],
+      },
+      {
+        id: 6,
+        category: 'Mohandesi',
+        title: 'Sâxt e polhâ ye cabok bâ masâleh e bazyaft-ŝode dar ŝomâl e Orupâ',
+        deck: 'Mohandesân e omrân az tarkibât e tâze barâye kâheŝ e enteŝâr e karbon dar poroĵehâ ye zirsâxti estefâde mikonand.',
+        author: 'Baxŝ e Mohandesi — Râdio Irân',
+        time: '8 desâmbr 2026 — 18:30 CET',
+        shortTime: 'Diruz',
+        views: 685,
+        visualTheme: 'engineering',
+        initialStatus: 'pending',
+        body: [
+          'San\'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bazyafti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.',
+          'Âzmâyeŝhâ ye meydâni neŝân midahad ke in masâleh az nazar e estehkâm o tul e omr bâ nomunehâ ye sonnati barâbari mikonand.',
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+
+    const state = {
+      activeCategory: 'Hame',
+      searchQuery: '',
+      statusFilter: 'all', // 'all' | 'pending'
+      breakingIndex: 0,
+      audioOpen: false,
+      audioPlaying: false,
+      audioChannel: AUDIO_CHANNELS[0].id,
+      audioSeconds: 0,
+      audioInterval: null,
+      activeArticleId: null,
+      statuses: {}, // articleId -> 'approved' | 'pending' | 'revision'
+      notes: {},    // articleId -> string
+      // Puzzle state
+      chessSelected: null,
+      chessSolved: false,
+      sudokuChecked: false,
+      riddleRevealed: false,
+    };
+
+    // Initialize statuses from article defaults
+    ARTICLES.forEach((art) => {
+      state.statuses[art.id] = art.initialStatus || 'pending';
+      state.notes[art.id] = '';
+    });
+
+    // =========================================================================
+    // 3. EDITORIAL SVG ARTWORK GENERATOR (ZERO EXTERNAL IMAGE DEPENDENCIES)
+    // =========================================================================
+
+    function getEditorialVisual(theme, isHero = false) {
+      const heightClass = isHero ? 'h-56 sm:h-72' : 'h-40 sm:h-44';
+      const palettes = {
+        broadcast: { bg1: '#1A1A1A', bg2: '#3B0A0A', accent: '#B80000', accent2: '#F59E0B', label: 'RÂDIO IRÂN' },
+        science:   { bg1: '#0F172A', bg2: '#134E4A', accent: '#14B8A6', accent2: '#F59E0B', label: 'DÂNEŜ' },
+        music:     { bg1: '#1E1B4B', bg2: '#581C87', accent: '#E11D48', accent2: '#FBBF24', label: 'MUSIQI' },
+        fashion:   { bg1: '#27272A', bg2: '#52525B', accent: '#D97706', accent2: '#E4E4E7', label: 'MOD' },
+        cooking:   { bg1: '#3B1D0A', bg2: '#7C2D12', accent: '#EA580C', accent2: '#FDE047', label: 'ÂŜPAZI' },
+        shopping:  { bg1: '#1E293B', bg2: '#334155', accent: '#38BDF8', accent2: '#F43F5E', label: 'XARID' },
+        sports:    { bg1: '#052E16', bg2: '#14532D', accent: '#22C55E', accent2: '#FACC15', label: 'VARZEŜ' },
+        internet:  { bg1: '#0C1425', bg2: '#1E3A8A', accent: '#3B82F6', accent2: '#34D399', label: 'INTERNET' },
+        lifestyle: { bg1: '#1F2937', bg2: '#374151', accent: '#F59E0B', accent2: '#60A5FA', label: 'SABK E ZENDEGI' },
+        cinema:    { bg1: '#18181B', bg2: '#450A0A', accent: '#EF4444', accent2: '#FDE047', label: 'HONAR O SINEMÂ' },
+        engineering: { bg1: '#172554', bg2: '#1E293B', accent: '#0EA5E9', accent2: '#F97316', label: 'MOHANDESI' },
+      };
+      const p = palettes[theme] || palettes.broadcast;
+      const gradId = `grad-${theme}-${Math.random().toString(36).slice(2, 7)}`;
+
+      return `
+        <div class="relative w-full ${heightClass} overflow-hidden bg-neutral-900 select-none">
+          <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${p.bg1}" />
+                <stop offset="100%" stop-color="${p.bg2}" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#${gradId})" />
+            <!-- Editorial geometric motif -->
+            <circle cx="650" cy="90" r="170" fill="${p.accent}" opacity="0.16" />
+            <circle cx="150" cy="360" r="140" fill="${p.accent2}" opacity="0.12" />
+            <path d="M0 320 Q 200 250 400 310 T 800 260 L 800 420 L 0 420 Z" fill="#000000" opacity="0.28" />
+            <line x1="48" y1="348" x2="210" y2="348" stroke="${p.accent}" stroke-width="4" />
+            <g opacity="0.22" stroke="#FFFFFF" stroke-width="1">
+              <line x1="0" y1="70" x2="800" y2="70" />
+              <line x1="0" y1="140" x2="800" y2="140" />
+              <line x1="0" y1="210" x2="800" y2="210" />
+              <line x1="200" y1="0" x2="200" y2="420" />
+              <line x1="400" y1="0" x2="400" y2="420" />
+              <line x1="600" y1="0" x2="600" y2="420" />
+            </g>
+            <text x="48" y="382" fill="#FFFFFF" opacity="0.88" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="3">${p.label}</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. STATUS BADGE HELPER
+    // =========================================================================
+
+    function getStatusBadge(status) {
+      if (status === 'approved') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ Montaŝer-ŝode</span>`;
+      }
+      if (status === 'revision') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">✎ Niyâz be Virâyeŝ</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-neutral-100 text-neutral-700 border border-neutral-200">• Dar Entezâr e Ta'yid</span>`;
+    }
+
+    // =========================================================================
+    // 5. TOAST HELPER
+    // =========================================================================
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & FOOTER RENDERING
+    // =========================================================================
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+      const footerLinks = document.getElementById('footer-links');
+
+      desktopNav.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat;
+        return `
+          <li class="shrink-0">
+            <button
+              type="button"
+              data-cat="${cat}"
+              class="nav-cat-btn px-3 py-3 text-xs sm:text-[13px] font-bold whitespace-nowrap border-b-2 transition-colors ${
+                active
+                  ? 'border-crimson text-crimson'
+                  : 'border-transparent text-charcoal hover:text-crimson hover:border-hairline'
+              }"
+            >
+              ${cat}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="nav-cat-btn w-full text-left px-3 py-2 rounded text-xs font-bold transition-colors ${
+              active ? 'bg-crimson text-white' : 'text-charcoal hover:bg-surface'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      footerLinks.innerHTML = CATEGORIES.filter((c) => c !== 'Hame').map((cat) => `
+        <li>
+          <button type="button" data-cat="${cat}" class="nav-cat-btn hover:text-white transition-colors text-left">
+            ${cat}
+          </button>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.nav-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.getAttribute('data-cat');
+          document.getElementById('mobile-nav').classList.add('hidden');
+          renderNavigation();
+          renderMainContent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. BREAKING NEWS TICKER
+    // =========================================================================
+
+    function renderBreakingNews() {
+      const item = BREAKING_NEWS[state.breakingIndex];
+      const el = document.getElementById('breaking-headline');
+      el.textContent = item.text;
+      el.onclick = () => {
+        if (item.articleId === 13) {
+          state.activeCategory = 'Ŝatranj o Moammâ';
+          renderNavigation();
+          renderMainContent();
+        } else {
+          openArticleModal(item.articleId);
+        }
+      };
+    }
+
+    // =========================================================================
+    // 8. LIVE AUDIO PLAYER
+    // =========================================================================
+
+    function renderAudioChannels() {
+      const container = document.getElementById('audio-channels');
+      container.innerHTML = AUDIO_CHANNELS.map((ch) => {
+        const active = state.audioChannel === ch.id;
+        return `
+          <button
+            type="button"
+            data-channel="${ch.id}"
+            class="audio-ch-btn px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
+              active
+                ? 'bg-crimson text-white'
+                : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white'
+            }"
+          >
+            ${ch.title}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.audio-ch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chId = btn.getAttribute('data-channel');
+          const ch = AUDIO_CHANNELS.find((c) => c.id === chId);
+          state.audioChannel = ch.id;
+          state.audioSeconds = 0;
+          document.getElementById('audio-title').textContent = ch.title;
+          document.getElementById('audio-type-badge').textContent = ch.badge;
+          document.getElementById('audio-timer').textContent = '00:00';
+          renderAudioChannels();
+          if (!state.audioPlaying) toggleAudioPlayback();
+        });
+      });
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleAudioPlayback() {
+      state.audioPlaying = !state.audioPlaying;
+      const playIcon = document.getElementById('icon-play');
+      const pauseIcon = document.getElementById('icon-pause');
+      const eq = document.getElementById('audio-eq');
+      const statusText = document.getElementById('audio-status-text');
+
+      if (state.audioPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        eq.classList.add('eq-playing');
+        statusText.textContent = 'Dar hâl e paxŝ (nemâyeŝi)';
+        clearInterval(state.audioInterval);
+        state.audioInterval = setInterval(() => {
+          state.audioSeconds += 1;
+          document.getElementById('audio-timer').textContent = formatTime(state.audioSeconds);
+        }, 1000);
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        eq.classList.remove('eq-playing');
+        statusText.textContent = 'Motevaqqef ŝod';
+        clearInterval(state.audioInterval);
+      }
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE WEEKLY PUZZLES ("ŜATRANJ O MOAMMÂ")
+    // =========================================================================
+
+    // Mate-in-1 Chess Puzzle: White Queen on f6 + White Bishop on c3 vs Black King on g8 (Qxg7#)
+    const CHESS_INITIAL = {
+      'g8': { piece: '♚', color: 'b' },
+      'f8': { piece: '♜', color: 'b' },
+      'g7': { piece: '♟', color: 'b' },
+      'h7': { piece: '♟', color: 'b' },
+      'f6': { piece: '♕', color: 'w' },
+      'c3': { piece: '♗', color: 'w' },
+      'g1': { piece: '♔', color: 'w' },
+    };
+
+    let chessBoard = JSON.parse(JSON.stringify(CHESS_INITIAL));
+
+    function renderPuzzlesHub() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="space-y-8">
+          <div class="border-b-2 border-charcoal pb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Moammâhâ ye Hafte</span>
+              <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">Ŝatranj, Suduko o Moammâ ye Dabire</h1>
+            </div>
+            <button id="back-to-news" type="button" class="text-xs font-bold text-crimson hover:underline">← Bâzgaŝt be Hame ye Xabarhâ</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 1. CHESS PUZZLE -->
+            <section class="bg-surface border border-hairline rounded-md p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Ŝatranj — Mât dar 1 Harekat</span>
+                  <h2 class="font-editorial font-bold text-lg text-charcoal">Nowbat e Sefid ast</h2>
+                </div>
+                <button id="chess-reset" type="button" class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100">Az Now</button>
+              </div>
+              <p class="text-xs text-muted">Bar ruye mohre ye Sefid kelik konid va sepas xâne ye maqsad râ entexâb konid tâ Ŝâh e Siyâh mât ŝavad.</p>
+
+              <div id="chess-grid" class="grid grid-cols-8 w-full max-w-sm mx-auto border-2 border-charcoal rounded overflow-hidden shadow-sm">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="chess-feedback" class="text-xs font-semibold min-h-[1.5rem] text-center"></div>
+            </section>
+
+            <!-- 2. 6x6 SUDOKU -->
+            <section class="bg-surface border border-hairline rounded-md p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Suduko 6×6</span>
+                  <h2 class="font-editorial font-bold text-lg text-charcoal">Adadhâ ye 1 tâ 6 râ jâgozâri konid</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="sudoku-check" type="button" class="px-3 py-1.5 rounded text-xs font-bold bg-crimson hover:bg-crimsonDark text-white">Barresi</button>
+                  <button id="sudoku-reset" type="button" class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100">Pâk</button>
+                </div>
+              </div>
+              <p class="text-xs text-muted">Dar har satr, sotun va jadval e 2×3 bayad adadhâ ye 1 tâ 6 bedun e tekrâr qarâr begirand.</p>
+
+              <div id="sudoku-grid" class="grid grid-cols-6 gap-1 w-full max-w-xs mx-auto bg-charcoal p-1.5 rounded shadow-sm">
+                <!-- Populated by JS -->
+              </div>
+
+              <div id="sudoku-feedback" class="text-xs font-semibold min-h-[1.5rem] text-center"></div>
+            </section>
+          </div>
+
+          <!-- 3. DABIRE LOGIC RIDDLE -->
+          <section class="bg-white border border-hairline rounded-md p-5 sm:p-6 space-y-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Moammâ ye Zabâni (Dabire)</span>
+            <h2 class="font-editorial font-bold text-lg text-charcoal">Ân cist ke ŝahrhâ dârad ammâ xâne nadârad, kuhhâ dârad ammâ deraxt nadârad, va âb dârad ammâ mâhi nadârad?</h2>
+            <div class="pt-1 flex items-center gap-3">
+              <button id="riddle-toggle" type="button" class="px-4 py-2 rounded text-xs font-bold bg-charcoal hover:bg-crimson text-white transition-colors">
+                ${state.riddleRevealed ? 'Penhân kardan e Pâsox' : 'Namâyeŝ e Pâsox'}
+              </button>
+              ${state.riddleRevealed ? '<span class="text-sm font-bold text-emerald-700">Pâsox: Naqŝe (Map)!</span>' : ''}
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('back-to-news').addEventListener('click', () => {
+        state.activeCategory = 'Hame';
+        renderNavigation();
+        renderMainContent();
+      });
+
+      document.getElementById('riddle-toggle').addEventListener('click', () => {
+        state.riddleRevealed = !state.riddleRevealed;
+        renderPuzzlesHub();
+      });
+
+      initChessBoard();
+      initSudokuBoard();
+    }
+
+    function initChessBoard() {
+      const grid = document.getElementById('chess-grid');
+      const feedback = document.getElementById('chess-feedback');
+      const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
+      function draw() {
+        grid.innerHTML = '';
+        for (let rank = 8; rank >= 1; rank--) {
+          for (let f = 0; f < 8; f++) {
+            const sqId = `${files[f]}${rank}`;
+            const isDark = (rank + f) % 2 === 0;
+            const pieceObj = chessBoard[sqId];
+            const isSelected = state.chessSelected === sqId;
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = `chess-sq text-2xl sm:text-3xl ${
+              isSelected
+                ? 'bg-amber-300 ring-2 ring-inset ring-crimson'
+                : isDark
+                  ? 'bg-neutral-500/45'
+                  : 'bg-amber-50'
+            }`;
+            cell.textContent = pieceObj ? pieceObj.piece : '';
+            cell.title = sqId;
+
+            cell.addEventListener('click', () => {
+              if (state.chessSolved) return;
+              if (!state.chessSelected) {
+                if (pieceObj && pieceObj.color === 'w') {
+                  state.chessSelected = sqId;
+                  draw();
+                }
+              } else {
+                if (state.chessSelected === 'f6' && sqId === 'g7') {
+                  chessBoard['g7'] = chessBoard['f6'];
+                  delete chessBoard['f6'];
+                  state.chessSelected = null;
+                  state.chessSolved = true;
+                  feedback.innerHTML = '<span class="text-emerald-700">✓ Âfarin! Qxg7# — Kiŝ o Mât dar yek harekat!</span>';
+                  showToast('Ŝatranj hal ŝod: Qxg7#');
+                  draw();
+                } else if (pieceObj && pieceObj.color === 'w') {
+                  state.chessSelected = sqId;
+                  draw();
+                } else {
+                  state.chessSelected = null;
+                  feedback.innerHTML = '<span class="text-crimson">In harekat mât nemikonad. Dobâre talâŝ konid! (Râhnamâ: Vazir o Fil hamkâri mikonand.)</span>';
+                  draw();
+                }
+              }
+            });
+
+            grid.appendChild(cell);
+          }
+        }
+      }
+
+      document.getElementById('chess-reset').addEventListener('click', () => {
+        chessBoard = JSON.parse(JSON.stringify(CHESS_INITIAL));
+        state.chessSelected = null;
+        state.chessSolved = false;
+        feedback.textContent = '';
+        draw();
+      });
+
+      draw();
+    }
+
+    const SUDOKU_PUZZLE = [
+      [1, 0, 3, 4, 0, 6],
+      [4, 5, 0, 0, 2, 3],
+      [2, 0, 4, 5, 6, 0],
+      [5, 6, 0, 2, 0, 4],
+      [0, 1, 2, 6, 4, 5],
+      [6, 4, 5, 0, 3, 2],
+    ];
+    const SUDOKU_SOLUTION = [
+      [1, 2, 3, 4, 5, 6],
+      [4, 5, 6, 1, 2, 3],
+      [2, 3, 4, 5, 6, 1],
+      [5, 6, 1, 2, 3, 4],
+      [3, 1, 2, 6, 4, 5],
+      [6, 4, 5, 3, 1, 2],
+    ];
+    // Fix row 5 col 4 in puzzle so solution is uniquely valid:
+    SUDOKU_PUZZLE[5][4] = 0;
+
+    function initSudokuBoard() {
+      const grid = document.getElementById('sudoku-grid');
+      const feedback = document.getElementById('sudoku-feedback');
+
+      function draw() {
+        grid.innerHTML = '';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const val = SUDOKU_PUZZLE[r][c];
+            const borderRight = c === 2 ? 'mr-1' : '';
+            const borderBottom = (r === 1 || r === 3) ? 'mb-1' : '';
+
+            if (val !== 0) {
+              const div = document.createElement('div');
+              div.className = `aspect-square bg-neutral-200 text-charcoal font-bold text-sm flex items-center justify-center rounded-sm ${borderRight} ${borderBottom}`;
+              div.textContent = val;
+              grid.appendChild(div);
+            } else {
+              const input = document.createElement('input');
+              input.type = 'text';
+              input.maxLength = 1;
+              input.inputMode = 'numeric';
+              input.dataset.r = r;
+              input.dataset.c = c;
+              input.className = `sudoku-cell aspect-square w-full bg-white text-center font-bold text-sm text-crimson focus:outline-none focus:ring-2 focus:ring-crimson rounded-sm ${borderRight} ${borderBottom}`;
+              input.addEventListener('input', () => {
+                input.value = input.value.replace(/[^1-6]/g, '');
+              });
+              grid.appendChild(input);
+            }
+          }
+        }
+      }
+
+      document.getElementById('sudoku-check').addEventListener('click', () => {
+        const inputs = grid.querySelectorAll('.sudoku-cell');
+        let allCorrect = true;
+        let allFilled = true;
+
+        inputs.forEach((inp) => {
+          const r = Number(inp.dataset.r);
+          const c = Number(inp.dataset.c);
+          const v = Number(inp.value);
+          if (!v) {
+            allFilled = false;
+            allCorrect = false;
+            inp.classList.remove('bg-emerald-50', 'bg-red-50');
+          } else if (v === SUDOKU_SOLUTION[r][c]) {
+            inp.classList.remove('bg-red-50');
+            inp.classList.add('bg-emerald-50');
+          } else {
+            allCorrect = false;
+            inp.classList.remove('bg-emerald-50');
+            inp.classList.add('bg-red-50');
+          }
+        });
+
+        if (allCorrect && allFilled) {
+          feedback.innerHTML = '<span class="text-emerald-700">✓ Âfarin! Jadval e Suduko be dorosti kâmel ŝod!</span>';
+          showToast('Suduko kâmel ŝod!');
+        } else if (!allFilled) {
+          feedback.innerHTML = '<span class="text-amber-700">Lotfan hame ye xânehâ ye xâli râ por konid.</span>';
+        } else {
+          feedback.innerHTML = '<span class="text-crimson">Bazi xânehâ eŝtebâh ast (be rang e qermez neŝân dâde ŝode).</span>';
+        }
+      });
+
+      document.getElementById('sudoku-reset').addEventListener('click', () => {
+        feedback.textContent = '';
+        draw();
+      });
+
+      draw();
+    }
+
+    // =========================================================================
+    // 10. MAIN EDITORIAL FEED RENDERING
+    // =========================================================================
+
+    function getFilteredArticles() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return ARTICLES.filter((art) => {
+        const matchCat = state.activeCategory === 'Hame' || art.category === state.activeCategory;
+        const matchStatus = state.statusFilter === 'all' || state.statuses[art.id] === 'pending';
+        const matchSearch =
+          !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.deck.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q);
+        return matchCat && matchStatus && matchSearch;
+      });
+    }
+
+    function renderMainContent() {
+      if (state.activeCategory === 'Ŝatranj o Moammâ' && !state.searchQuery.trim()) {
+        renderPuzzlesHub();
+        return;
+      }
+
+      const main = document.getElementById('main-content');
+      const filtered = getFilteredArticles();
+
+      const approvedCount = ARTICLES.filter((a) => state.statuses[a.id] === 'approved').length;
+      const pendingCount = ARTICLES.filter((a) => state.statuses[a.id] === 'pending').length;
+      const revisionCount = ARTICLES.filter((a) => state.statuses[a.id] === 'revision').length;
+
+      const mostRead = [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5);
+
+      const lead = filtered[0];
+      const rest = filtered.slice(1);
+
+      const sectionTitle = state.searchQuery.trim()
+        ? `Natâyej e Jostoju barâye "${state.searchQuery.trim()}"`
+        : state.activeCategory === 'Hame'
+          ? 'Tâzetarin Xabarhâ o Mowzuât'
+          : state.activeCategory;
+
+      main.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- LEFT / MAIN EDITORIAL COLUMN (8 COLS) -->
+          <div class="lg:col-span-8 space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-charcoal pb-2.5">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-charcoal">${sectionTitle}</h2>
+              <span class="text-xs text-muted">${filtered.length} mataleb</span>
+            </div>
+
+            ${
+              filtered.length === 0
+                ? `
+                  <div class="p-8 bg-surface border border-hairline rounded text-center space-y-2">
+                    <p class="font-editorial font-bold text-charcoal">Hic matlabi yâft naŝod.</p>
+                    <p class="text-xs text-muted">Lotfan filter yâ vâĵe ye jostoju râ taqyir dahid.</p>
+                  </div>
+                `
+                : `
+                  <!-- HERO / LEAD STORY -->
+                  <article data-article-id="${lead.id}" class="article-trigger editorial-link cursor-pointer group border-b border-hairline pb-7 space-y-4">
+                    <div class="rounded overflow-hidden border border-hairline">
+                      ${getEditorialVisual(lead.visualTheme, true)}
+                    </div>
+                    <div class="space-y-2.5">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">${lead.category}</span>
+                        <span class="text-hairline">|</span>
+                        ${getStatusBadge(state.statuses[lead.id])}
+                        <span class="text-xs text-muted ml-auto">${lead.shortTime}</span>
+                      </div>
+                      <h1 class="editorial-headline font-editorial font-black text-2xl sm:text-3xl leading-snug text-charcoal transition-colors">
+                        ${lead.title}
+                      </h1>
+                      <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        ${lead.deck}
+                      </p>
+                      <div class="text-xs text-muted font-medium pt-1">
+                        ${lead.author}
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- SECONDARY EDITORIAL GRID -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    ${rest.map((art) => `
+                      <article data-article-id="${art.id}" class="article-trigger editorial-link cursor-pointer flex flex-col border-b border-hairline pb-5 space-y-3">
+                        <div class="rounded overflow-hidden border border-hairline">
+                          ${getEditorialVisual(art.visualTheme, false)}
+                        </div>
+                        <div class="flex-1 flex flex-col space-y-2">
+                          <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${art.category}</span>
+                            ${getStatusBadge(state.statuses[art.id])}
+                          </div>
+                          <h3 class="editorial-headline font-editorial font-bold text-base sm:text-[17px] leading-snug text-charcoal transition-colors">
+                            ${art.title}
+                          </h3>
+                          <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-3">
+                            ${art.deck}
+                          </p>
+                          <div class="mt-auto pt-2 flex items-center justify-between text-[11px] text-muted">
+                            <span>${art.shortTime}</span>
+                            <span class="font-semibold text-crimson">Xândan →</span>
+                          </div>
+                        </div>
+                      </article>
+                    `).join('')}
+                  </div>
+                `
+            }
+          </div>
+
+          <!-- RIGHT EDITORIAL SIDEBAR (4 COLS) -->
+          <aside class="lg:col-span-4 space-y-6">
+            <!-- 1. PORXÂNDETARIN (MOST READ) -->
+            <section class="bg-surface border border-hairline rounded-md p-5 space-y-4">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal border-b-2 border-crimson pb-2">
+                Porxândetarin
+              </h3>
+              <ol class="divide-y divide-hairline">
+                ${mostRead.map((art, idx) => `
+                  <li class="py-3 first:pt-0 last:pb-0">
+                    <button
+                      type="button"
+                      data-article-id="${art.id}"
+                      class="article-trigger editorial-link w-full text-left flex items-start gap-3"
+                    >
+                      <span class="font-editorial font-black text-xl text-crimson/80 leading-none mt-0.5">${idx + 1}</span>
+                      <div class="space-y-1">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-muted">${art.category}</span>
+                        <span class="editorial-headline block font-editorial font-bold text-xs sm:text-sm text-charcoal leading-snug">
+                          ${art.title}
+                        </span>
+                      </div>
+                    </button>
+                  </li>
+                `).join('')}
+              </ol>
+            </section>
+
+            <!-- 2. YOUTUBE CHANNEL CARD (@SpeakPersian) -->
+            <section class="bg-white border border-hairline rounded-md p-5 space-y-3 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-5 text-crimson shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Kânâl e YouTube</h3>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
+                  BE ZUDI
+                </span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">
+                Kânâl e rasmi e <strong class="text-charcoal">@SpeakPersian</strong> dar hâl e âmâdesâzi ast — barâye yâdgiri e Fârsi bâ xatt e Dabire o videohâ ye âmuzeŝi.
+              </p>
+              <a
+                href="https://www.youtube.com/@speakpersian"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center w-full px-3.5 py-2 rounded bg-charcoal hover:bg-crimson text-white text-xs font-bold transition-colors"
+              >
+                youtube.com/@speakpersian ↗
+              </a>
+            </section>
+
+            <!-- 3. WEEKLY PUZZLES QUICK LAUNCH -->
+            <section class="bg-charcoal text-white rounded-md p-5 space-y-3">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Haftegi</span>
+              <h3 class="font-editorial font-bold text-base">Ŝatranj, Suduko o Moammâ</h3>
+              <p class="text-xs text-neutral-300 leading-relaxed">
+                Mât dar yek harekat dar ŝatranj, jadval e Suduko 6×6 va moammâ ye zabâni e in hafte râ emtehân konid.
+              </p>
+              <button
+                id="sidebar-puzzles-btn"
+                type="button"
+                class="w-full px-3.5 py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold transition-colors"
+              >
+                Vorud be Baxŝ e Moammâhâ →
+              </button>
+            </section>
+
+            <!-- 4. YÂDDÂŜT E TAHRIRIYE (CHIEF EDITOR STATUS FILTER) -->
+            <section class="bg-surface border border-hairline rounded-md p-5 space-y-3.5">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+                  Yâddâŝt e Tahririye
+                </h3>
+                <p class="text-[11px] text-muted mt-1">
+                  Sardabir: <strong class="text-charcoal">Jalâl Maleki</strong> — Bar ruye har xabar kelik konid tâ ta'yid yâ virâyeŝ konid.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white border border-hairline rounded p-2">
+                  <div class="text-base font-extrabold text-emerald-700">${approvedCount}</div>
+                  <div class="text-[10px] text-muted">Montaŝer</div>
+                </div>
+                <div class="bg-white border border-hairline rounded p-2">
+                  <div class="text-base font-extrabold text-charcoal">${pendingCount}</div>
+                  <div class="text-[10px] text-muted">Entezâr</div>
+                </div>
+                <div class="bg-white border border-hairline rounded p-2">
+                  <div class="text-base font-extrabold text-amber-600">${revisionCount}</div>
+                  <div class="text-[10px] text-muted">Virâyeŝ</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 pt-1">
+                <button
+                  type="button"
+                  data-status-filter="all"
+                  class="status-filter-btn flex-1 py-1.5 rounded text-xs font-bold border transition-colors ${
+                    state.statusFilter === 'all'
+                      ? 'bg-charcoal text-white border-charcoal'
+                      : 'bg-white text-charcoal border-hairline hover:bg-neutral-100'
+                  }"
+                >
+                  Hame
+                </button>
+                <button
+                  type="button"
+                  data-status-filter="pending"
+                  class="status-filter-btn flex-1 py-1.5 rounded text-xs font-bold border transition-colors ${
+                    state.statusFilter === 'pending'
+                      ? 'bg-crimson text-white border-crimson'
+                      : 'bg-white text-charcoal border-hairline hover:bg-neutral-100'
+                  }"
+                >
+                  Dar Entezâr (${pendingCount})
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      `;
+
+      // Bind article clicks
+      main.querySelectorAll('.article-trigger').forEach((el) => {
+        el.addEventListener('click', () => {
+          const id = Number(el.getAttribute('data-article-id'));
+          openArticleModal(id);
+        });
+      });
+
+      // Bind puzzles button
+      const puzzlesBtn = document.getElementById('sidebar-puzzles-btn');
+      if (puzzlesBtn) {
+        puzzlesBtn.addEventListener('click', () => {
+          state.activeCategory = 'Ŝatranj o Moammâ';
+          renderNavigation();
+          renderMainContent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Bind editorial status filter buttons
+      main.querySelectorAll('.status-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.getAttribute('data-status-filter');
+          renderMainContent();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 11. ARTICLE MODAL & CHIEF EDITOR WORKFLOW
+    // =========================================================================
+
+    function updateModalStatusUI(articleId) {
+      const status = state.statuses[articleId];
+      const note = state.notes[articleId];
+
+      document.getElementById('modal-top-status').innerHTML = getStatusBadge(status);
+
+      const badge = document.getElementById('editor-status-badge');
+      if (status === 'approved') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200';
+        badge.textContent = '✓ Ta\'yid o Montaŝer-ŝode';
+      } else if (status === 'revision') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200';
+        badge.textContent = '✎ Darxâst e Virâyeŝ';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold bg-neutral-200 text-charcoal';
+        badge.textContent = '• Dar Entezâr e Ta\'yid';
+      }
+
+      const savedBox = document.getElementById('saved-note-display');
+      const savedText = document.getElementById('saved-note-text');
+      if (note) {
+        savedText.textContent = note;
+        savedBox.classList.remove('hidden');
+      } else {
+        savedBox.classList.add('hidden');
+      }
+    }
+
+    function openArticleModal(articleId) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      if (!art) return;
+
+      state.activeArticleId = articleId;
+      document.getElementById('modal-category').textContent = art.category;
+      document.getElementById('modal-headline').textContent = art.title;
+      document.getElementById('modal-deck').textContent = art.deck;
+      document.getElementById('modal-author').textContent = art.author;
+      document.getElementById('modal-time').textContent = art.time;
+      document.getElementById('modal-visual').innerHTML = getEditorialVisual(art.visualTheme, true);
+      document.getElementById('modal-body').innerHTML = art.body.map((p) => `<p>${p}</p>`).join('');
+
+      document.getElementById('revision-box').classList.add('hidden');
+      document.getElementById('revision-textarea').value = state.notes[articleId] || '';
+      updateModalStatusUI(articleId);
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      state.activeArticleId = null;
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+
+    function initApp() {
+      renderNavigation();
+      renderBreakingNews();
+      renderAudioChannels();
+      renderMainContent();
+
+      // Brand home click
+      document.getElementById('brand-home').addEventListener('click', (e) => {
+        e.preventDefault();
+        state.activeCategory = 'Hame';
+        state.searchQuery = '';
+        state.statusFilter = 'all';
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-clear').classList.add('hidden');
+        renderNavigation();
+        renderMainContent();
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+
+      // Search input
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        searchClear.classList.toggle('hidden', !state.searchQuery);
+        renderMainContent();
+      });
+      searchClear.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        searchClear.classList.add('hidden');
+        renderMainContent();
+      });
+
+      // Breaking news ticker controls + auto-rotate
+      document.getElementById('breaking-prev').addEventListener('click', () => {
+        state.breakingIndex = (state.breakingIndex - 1 + BREAKING_NEWS.length) % BREAKING_NEWS.length;
+        renderBreakingNews();
+      });
+      document.getElementById('breaking-next').addEventListener('click', () => {
+        state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
+        renderBreakingNews();
+      });
+      setInterval(() => {
+        state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
+        renderBreakingNews();
+      }, 7000);
+
+      // Audio player controls
+      const audioBar = document.getElementById('audio-player-bar');
+      document.getElementById('live-audio-toggle').addEventListener('click', () => {
+        state.audioOpen = !state.audioOpen;
+        audioBar.classList.toggle('hidden', !state.audioOpen);
+        if (state.audioOpen && !state.audioPlaying) {
+          toggleAudioPlayback();
+        }
+      });
+      document.getElementById('audio-play-btn').addEventListener('click', toggleAudioPlayback);
+      document.getElementById('audio-close-btn').addEventListener('click', () => {
+        state.audioOpen = false;
+        audioBar.classList.add('hidden');
+        if (state.audioPlaying) toggleAudioPlayback();
+      });
+      const volSlider = document.getElementById('audio-volume');
+      const volLabel = document.getElementById('audio-volume-label');
+      volSlider.addEventListener('input', () => {
+        volLabel.textContent = `${volSlider.value}%`;
+      });
+
+      // Modal close events
+      document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
+      document.getElementById('article-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'article-modal') closeArticleModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.activeArticleId !== null) closeArticleModal();
+      });
+
+      // Chief Editor workflow buttons
+      document.getElementById('btn-approve').addEventListener('click', () => {
+        if (state.activeArticleId === null) return;
+        state.statuses[state.activeArticleId] = 'approved';
+        document.getElementById('revision-box').classList.add('hidden');
+        updateModalStatusUI(state.activeArticleId);
+        renderMainContent();
+        showToast('Matlab ta\'yid va montaŝer ŝod.');
+      });
+
+      document.getElementById('btn-request-edit').addEventListener('click', () => {
+        if (state.activeArticleId === null) return;
+        document.getElementById('revision-box').classList.remove('hidden');
+        document.getElementById('revision-textarea').focus();
+      });
+
+      document.getElementById('btn-save-note').addEventListener('click', () => {
+        if (state.activeArticleId === null) return;
+        const noteText = document.getElementById('revision-textarea').value.trim();
+        state.statuses[state.activeArticleId] = 'revision';
+        state.notes[state.activeArticleId] = noteText || 'Niyâz be bazbini o virâyeŝ e tahririye.';
+        document.getElementById('revision-box').classList.add('hidden');
+        updateModalStatusUI(state.activeArticleId);
+        renderMainContent();
+        showToast('Darxâst e virâyeŝ sabt ŝod.');
+      });
+
+      document.getElementById('btn-reset-pending').addEventListener('click', () => {
+        if (state.activeArticleId === null) return;
+        state.statuses[state.activeArticleId] = 'pending';
+        document.getElementById('revision-box').classList.add('hidden');
+        updateModalStatusUI(state.activeArticleId);
+        renderMainContent();
+        showToast('Vaz\'iyat be "Dar Entezâr" bâzgaŝt.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
