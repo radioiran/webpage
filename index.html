@@ -47,7 +47,6 @@
       font-family: 'Merriweather', Georgia, serif;
     }
 
-    /* Live pulsing indicator */
     @keyframes pulse-dot {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.35; transform: scale(1.25); }
@@ -56,7 +55,6 @@
       animation: pulse-dot 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
-    /* Animated audio equalizer bars */
     @keyframes eq-bar {
       0%, 100% { height: 22%; }
       50% { height: 100%; }
@@ -66,7 +64,6 @@
     .eq-playing .eq-bar-3 { animation: eq-bar 0.8s ease-in-out infinite 0.3s; }
     .eq-playing .eq-bar-4 { animation: eq-bar 0.6s ease-in-out infinite 0.1s; }
 
-    /* Hide scrollbar for horizontal nav */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -75,7 +72,6 @@
       scrollbar-width: none;
     }
 
-    /* Editorial hover underline */
     .editorial-link:hover .editorial-headline {
       color: #B80000;
       text-decoration: underline;
@@ -83,7 +79,6 @@
       text-underline-offset: 3px;
     }
 
-    /* Nano Banana image generation shimmer */
     @keyframes nb-shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
@@ -94,7 +89,6 @@
       animation: nb-shimmer 1.6s infinite linear;
     }
 
-    /* Chessboard square styling */
     .chess-sq {
       aspect-ratio: 1 / 1;
       display: flex;
@@ -164,7 +158,7 @@
             </span>
           </div>
           <span class="text-xs sm:text-sm text-muted mt-1 font-medium">
-            Xabarhâ ye Tâze, Dâneŝ, Honar o Goftogu
+            Gâhnâme ye Fârsi
           </span>
         </a>
 
@@ -223,15 +217,8 @@
   <!-- ==================== 3. STICKY CATEGORY NAVIGATION BAR ==================== -->
   <nav aria-label="Primary Navigation" class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-hairline shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Desktop Horizontal Nav -->
-      <ul id="desktop-nav" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <!-- Populated by JS -->
-      </ul>
-
-      <!-- Mobile Dropdown Nav -->
-      <div id="mobile-nav" class="hidden md:hidden py-2 space-y-1">
-        <!-- Populated by JS -->
-      </div>
+      <ul id="desktop-nav" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar"></ul>
+      <div id="mobile-nav" class="hidden md:hidden py-2 space-y-1"></div>
     </div>
   </nav>
 
@@ -246,9 +233,7 @@
           id="breaking-headline"
           type="button"
           class="text-left text-xs sm:text-sm font-medium text-neutral-100 hover:text-white hover:underline truncate transition-colors"
-        >
-          <!-- Populated by JS -->
-        </button>
+        ></button>
       </div>
       <div class="shrink-0 flex items-center gap-1">
         <button id="breaking-prev" type="button" aria-label="Previous breaking news" class="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white">
@@ -268,7 +253,6 @@
   <!-- ==================== 5. COLLAPSIBLE LIVE RADIO & PODCAST PLAYER ==================== -->
   <section id="audio-player-bar" class="hidden bg-neutral-900 text-white border-b-2 border-crimson">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-      <!-- Left: Play/Pause, Equalizer, Active Channel Info -->
       <div class="flex items-center gap-3.5">
         <button
           id="audio-play-btn"
@@ -284,7 +268,6 @@
           </svg>
         </button>
 
-        <!-- Equalizer Bars -->
         <div id="audio-eq" class="flex items-end gap-0.5 h-5 w-5 shrink-0">
           <span class="eq-bar-1 w-1 bg-crimson rounded-sm h-1.5"></span>
           <span class="eq-bar-2 w-1 bg-crimson rounded-sm h-3"></span>
@@ -305,12 +288,8 @@
         </div>
       </div>
 
-      <!-- Center: 3-Channel Program Switcher -->
-      <div id="audio-channels" class="flex flex-wrap items-center gap-1.5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="audio-channels" class="flex flex-wrap items-center gap-1.5"></div>
 
-      <!-- Right: Volume Slider & Close -->
       <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-end">
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -343,9 +322,7 @@
   </section>
 
   <!-- ==================== 6. MAIN EDITORIAL CONTENT ==================== -->
-  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <!-- Dynamically rendered by JS -->
-  </main>
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main>
 
   <!-- ==================== 7. YOUTUBE VIDEO PLAYER MODAL + DABIRE CAPTION BAR ==================== -->
   <div
@@ -356,7 +333,6 @@
     aria-labelledby="video-modal-title"
   >
     <div class="bg-neutral-950 text-white w-full max-w-4xl rounded-md shadow-2xl border border-neutral-800 overflow-hidden my-auto max-h-[94vh] flex flex-col">
-      <!-- Video Modal Top Bar -->
       <div class="px-5 py-3 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between gap-4 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="video-modal-category" class="text-xs font-extrabold uppercase tracking-wider text-crimson shrink-0"></span>
@@ -375,9 +351,7 @@
         </button>
       </div>
 
-      <!-- Scrollable Video & Captions Body -->
       <div class="overflow-y-auto flex-1">
-        <!-- Responsive 16:9 YouTube Player Container -->
         <div class="relative w-full bg-black aspect-video">
           <div id="yt-player-mount" class="w-full h-full"></div>
         </div>
@@ -427,7 +401,6 @@
           </div>
         </div>
 
-        <!-- Video Details & Clickable Dabire Transcript -->
         <div class="p-5 sm:p-6 space-y-5 bg-neutral-950">
           <div class="space-y-1.5">
             <h2 id="video-modal-title" class="font-editorial font-bold text-lg sm:text-xl text-white leading-snug"></h2>
@@ -449,9 +422,7 @@
                 Tamâŝâ dar YouTube ↗
               </a>
             </div>
-            <div id="video-transcript-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-              <!-- Populated by JS -->
-            </div>
+            <div id="video-transcript-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -467,7 +438,6 @@
     aria-labelledby="modal-headline"
   >
     <div class="bg-white w-full max-w-3xl rounded-md shadow-2xl border border-hairline overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <!-- Modal Top Bar -->
       <div class="px-5 py-3.5 bg-surface border-b border-hairline flex items-center justify-between gap-4 shrink-0">
         <div class="flex items-center gap-2.5">
           <span id="modal-category" class="text-xs font-extrabold uppercase tracking-wider text-crimson"></span>
@@ -486,7 +456,6 @@
         </button>
       </div>
 
-      <!-- Modal Scrollable Body -->
       <div class="p-5 sm:p-8 overflow-y-auto space-y-6">
         <div class="space-y-3">
           <h1 id="modal-headline" class="font-editorial font-bold text-2xl sm:text-3xl leading-snug text-charcoal"></h1>
@@ -498,10 +467,7 @@
           </div>
         </div>
 
-        <!-- Editorial Visual -->
         <div id="modal-visual" class="w-full rounded overflow-hidden border border-hairline"></div>
-
-        <!-- Article Body Paragraphs -->
         <div id="modal-body" class="font-editorial text-[15px] sm:text-base leading-8 text-charcoal space-y-4"></div>
 
         <!-- CHIEF EDITOR APPROVAL PANEL -->
@@ -513,9 +479,7 @@
               </h3>
               <p class="text-xs text-muted mt-0.5">Barresi o ta'yid e nahâi qabl az enteŝâr dar Râdio Irân</p>
             </div>
-            <span id="editor-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold">
-              <!-- Updated by JS -->
-            </span>
+            <span id="editor-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold"></span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
@@ -550,7 +514,6 @@
             </button>
           </div>
 
-          <!-- Inline Revision Note Box -->
           <div id="revision-box" class="hidden space-y-2 pt-2">
             <label for="revision-textarea" class="block text-xs font-semibold text-charcoal">
               Yâddâŝt e Sardabir barâye Virâyeŝ:
@@ -572,7 +535,6 @@
             </div>
           </div>
 
-          <!-- Saved Note Display -->
           <div id="saved-note-display" class="hidden p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">
             <strong class="block mb-1">Yâddâŝt e Sardabir:</strong>
             <span id="saved-note-text"></span>
@@ -590,19 +552,20 @@
         <div class="md:col-span-5 space-y-3">
           <div class="font-editorial font-black text-2xl text-white tracking-tight">RÂDIO IRÂN</div>
           <p class="text-sm text-neutral-400 leading-relaxed">
-            Râdio Irân (WWW.RADIOIRAN.COM) — Paygâh e xabari, farhangi o dâneŝi be xatt e Dabire.
+            Râdio Irân (WWW.RADIOIRAN.COM) — Gâhnâme ye Fârsi be xatt e Dabire.
           </p>
           <p class="text-xs text-neutral-400">
-            Sardabir: <strong class="text-neutral-200">Jalâl Maleki — Sued</strong>
+            Sardabir:
+            <a href="mailto:editor@radioiran.com" class="text-amber-400 hover:underline font-semibold">
+              editor@radioiran.com
+            </a>
           </p>
         </div>
 
         <!-- Section Links -->
         <div class="md:col-span-3 space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-white">Baxŝhâ</h4>
-          <ul id="footer-links" class="grid grid-cols-2 gap-y-2 gap-x-4 text-xs text-neutral-400">
-            <!-- Populated by JS -->
-          </ul>
+          <ul id="footer-links" class="grid grid-cols-2 gap-y-2 gap-x-4 text-xs text-neutral-400"></ul>
         </div>
 
         <!-- Channels & Editorial Info -->
@@ -633,7 +596,12 @@
       <!-- Bottom Credits -->
       <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
         <div>© 2026 Râdio Irân — WWW.RADIOIRAN.COM</div>
-        <div>Sardabir: Jalâl Maleki (Sued) | Modiriyat e Fanni: Gemini Webmaster</div>
+        <div>
+          Sardabir:
+          <a href="mailto:editor@radioiran.com" class="hover:text-neutral-300 underline">
+            editor@radioiran.com
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -649,10 +617,6 @@
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    // =========================================================================
-    // DATA: CATEGORIES, CHANNELS, BREAKING NEWS, YOUTUBE VIDEOS & ARTICLES
-    // =========================================================================
-
     const CATEGORIES = [
       'Hame',
       'Xabarhâ',
@@ -666,6 +630,7 @@
       'Dâneŝ',
       'Internet',
       'Honar o Sinemâ',
+      "Falsafe, Ŝe'r o Adabiyât",
       'Mohandesi',
     ];
 
@@ -675,27 +640,30 @@
       { id: 'cinema', title: 'Kânâl e 3: Musiqi, Honar o Goftogu', badge: 'PODKÂST' },
     ];
 
-    const BREAKING_NEWS = [
+    let BREAKING_NEWS = [
       {
         articleId: 1,
-        text: 'Âqâz e marhale ye tâze ye Râdio Irân bâ baxŝhâ ye Video-Mehvar, Zirnevis e Dabire o Moammâhâ ye Haftegi.',
+        text: "Âqâz e marhale ye tâze ye Râdio Irân bâ baxŝhâ ye Video-Mehvar, Zirnevis e Dabire o Moammâhâ ye Haftegi.",
+      },
+      {
+        articleId: 15,
+        text: "Falsafe, Ŝe'r o Adabiyât: Qazaliyât e Hâfez o Masnavi e Mowlavi bâ xatt e Dabire o zirnevis e hamzamân.",
       },
       {
         articleId: 14,
-        text: 'Musiqi: Gozidei az tâzetarin ejrâhâ ye zende ye musiqi e Irâni o talfiqi dar YouTube.',
+        text: "Musiqi: Gozidei az tâzetarin ejrâhâ ye zende ye musiqi e Irâni o talfiqi dar YouTube.",
       },
       {
         articleId: 12,
-        text: 'Varzeŝ: Raqâbathâ ye futbâl e Orupâ o dastâvardhâ ye tâze ye ŝatranjbâzân e javân dar Estokholm.',
+        text: "Varzeŝ: Raqâbathâ ye futbâl e Orupâ o dastâvardhâ ye tâze ye ŝatranjbâzân e javân dar Estokholm.",
       },
       {
         articleId: 6,
-        text: 'Mohandesi: Sâxt e polhâ ye sabok bâ masâleh e bâzyâfti dar ŝomâl e Orupâ.',
+        text: "Mohandesi: Sâxt e polhâ ye sabok bâ masâleh e bâzyâfti dar ŝomâl e Orupâ.",
       },
     ];
 
-    // Verified Persian-relevant YouTube videos with synchronized Dabire captions
-    const YOUTUBE_VIDEOS = [
+    let YOUTUBE_VIDEOS = [
       {
         id: 'yt-musiqi-1',
         videoId: 'cFSQGoL5Ko8',
@@ -703,11 +671,11 @@
         featured: true,
         duration: '09:23',
         channel: 'Kayhan Kalhor',
-        title: 'Hamnavâzi e zende ye kamânce o setâr — Keyhân Kalhor o Kiâ Tabassiân',
+        title: 'Hamnavâzi e Zende ye Kamânce o Setâr — Keyhân Kalhor o Kiâ Tabassiân',
         summary: 'Ejrâ ye zende o ŝenidani az musiqi e asil e Irâni bâ kamânce o setâr hamrâh bâ zirnevis e hamzamân e Dabire.',
         captions: [
           { start: 0, end: 12, dabire: 'Xoŝ âmadid be ejrâ ye zende ye kamânce o setâr dar Râdio Irân.', gloss: 'Welcome to the live kamancheh and setar session on Radio Iran.' },
-          { start: 12, end: 28, dabire: 'Dar in qet\'e, Keyhân Kalhor bâ kamânce o Kiâ Tabassiân bâ setâr hamnavâzi mikonand.', gloss: 'In this piece, Kayhan Kalhor (kamancheh) and Kiya Tabassian (setar) perform together.' },
+          { start: 12, end: 28, dabire: "Dar in qet'e, Keyhân Kalhor bâ kamânce o Kiâ Tabassiân bâ setâr hamnavâzi mikonand.", gloss: 'In this piece, Kayhan Kalhor (kamancheh) and Kiya Tabassian (setar) perform together.' },
           { start: 28, end: 50, dabire: 'Sedâ ye garm e kamânce dar kenâr e zaxmehâ ye zarif e setâr fazâi ârâm misâzad.', gloss: 'The warm voice of the kamancheh alongside delicate setar plucks creates a serene mood.' },
           { start: 50, end: 85, dabire: 'In goftogu ye musiqâi neŝân midahad ke musiqi e sonnati e Irâni hamcenân zende o puyâ ast.', gloss: 'This musical dialogue shows how vibrant and alive classical Persian music remains.' },
           { start: 85, end: 140, dabire: 'Ritm be ârâmi tondtar miŝavad o har do navâzande be surat e bedâhe pâsox e ham râ midahand.', gloss: 'The tempo gradually builds as both musicians improvise in call-and-response.' },
@@ -720,12 +688,41 @@
         featured: false,
         duration: '04:32',
         channel: 'Rhythmitica',
-        title: 'Taknavâzi e kamânce bâ Negâr Xârkân',
+        title: 'Taknavâzi e Kamânce bâ Negâr Xârkân',
         summary: 'Ejrâi kutâh o ŝenidani az sâz e kamânce barâye âŝnâi bâ rang e sedâ o hâl-o-havâ ye musiqi e Irâni.',
         captions: [
-          { start: 0, end: 18, dabire: 'Negâr Xârkân qet\'ei bar ruye kamânce ejrâ mikonad.', gloss: 'Negar Kharkan performs a solo piece on the kamancheh.' },
+          { start: 0, end: 18, dabire: "Negâr Xârkân qet'ei bar ruye kamânce ejrâ mikonad.", gloss: 'Negar Kharkan performs a solo piece on the kamancheh.' },
           { start: 18, end: 45, dabire: 'Kamânce yeki az qadimitarin sâzhâ ye zehi-ârŝei dar farhang e Irân ast.', gloss: 'The kamancheh is one of the oldest bowed string instruments in Persian culture.' },
           { start: 45, end: 90, dabire: 'Be harakat e ârŝe o larzeŝ e angoŝthâ bar ruye simhâ tavajjoh konid.', gloss: 'Notice the bow phrasing and subtle vibrato along the strings.' },
+        ],
+      },
+      {
+        id: 'yt-adabiyat-1',
+        videoId: 'U4rdRpQi56E',
+        category: "Falsafe, Ŝe'r o Adabiyât",
+        featured: true,
+        duration: '63:39',
+        channel: 'EngineeringMath',
+        title: 'Qazaliyât e Hâfez bâ Sedâ ye Ahmad Ŝâmlu o Musiqi e Farhâd Faxroddini',
+        summary: "Deklame ye mândegâr e qazaliyât e Hâfez bâ sedâ ye Ahmad Ŝâmlu hamrâh bâ zirnevis e Dabire o jomlehâ ye ŝe'ri.",
+        captions: [
+          { start: 0, end: 20, dabire: "Xoŝ âmadid be baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân.", gloss: 'Welcome to the Philosophy, Poetry & Literature section on Radio Iran.' },
+          { start: 20, end: 48, dabire: 'Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim', gloss: 'Come, let us scatter roses and pour wine into the cup / Let us break the roof of heaven and design a new plan.' },
+          { start: 48, end: 85, dabire: 'Qazaliyât e Hâfez peyvandi amiq miân e falsafe ye zendegi, eŝq o zabân e ŝâerâne ye Fârsi ast.', gloss: 'Hafez’s ghazals weave together philosophy of life, love, and poetic Persian.' },
+        ],
+      },
+      {
+        id: 'yt-adabiyat-2',
+        videoId: 'tlezvUy0Pm0',
+        category: "Falsafe, Ŝe'r o Adabiyât",
+        featured: false,
+        duration: '03:21',
+        channel: 'Jung Platform',
+        title: 'Hâfez — Ŝâer e Âref o Falsafe ye Eŝq dar Adabiyât e Irân',
+        summary: 'Barresi e kutâh darbâre ye jâygâh e falsafi o erfâni e Hâfez dar farhang e Irân o jahân.',
+        captions: [
+          { start: 0, end: 25, dabire: "Hâfez dar qarn e cahârdahom e milâdi dar Ŝirâz zendegi mikard o aŝ'âraŝ hamcenân zende ast.", gloss: 'Hafez lived in 14th-century Shiraz, and his poetry remains vibrant today.' },
+          { start: 25, end: 60, dabire: "Dar negâh e falsafi e Hâfez, ŝâdi, âzâdegi o eŝq bar riyâ o ta'assob piruz miŝavand.", gloss: 'In Hafez’s philosophy, joy, authenticity, and love triumph over hypocrisy.' },
         ],
       },
       {
@@ -735,14 +732,14 @@
         featured: true,
         duration: '10:45',
         channel: 'Cooking With Yousef',
-        title: 'Âmuzeŝ e qadam-be-qadam e Âŝ e Reŝte ye asil e Irâni',
-        summary: 'Dastur e poxt e sâde o xoŝta\'m barâye tahiye ye Âŝ e Reŝte bâ hobubât, sabzi e tâze o kaŝk.',
+        title: 'Âmuzeŝ e Qadam-be-Qadam e Âŝ e Reŝte ye Asil e Irâni',
+        summary: "Dastur e poxt e sâde o xoŝta'm barâye tahiye ye Âŝ e Reŝte bâ hobubât, sabzi e tâze o kaŝk.",
         captions: [
-          { start: 0, end: 15, dabire: 'Salâm! Emruz yâd migirim cegune Âŝ e Reŝte ye xoŝta\'m o xânegi bepazim.', gloss: 'Hello! Today we learn how to cook delicious homemade Ash Reshteh.' },
+          { start: 0, end: 15, dabire: "Salâm! Emruz yâd migirim cegune Âŝ e Reŝte ye xoŝta'm o xânegi bepazim.", gloss: 'Hello! Today we learn how to cook delicious homemade Ash Reshteh.' },
           { start: 15, end: 35, dabire: 'Mavâdd e asli: noxod, lubiâ, adas, sabzi e âŝ, reŝte, piâzdâq, sirdâq o kaŝk.', gloss: 'Core ingredients: chickpeas, beans, lentils, herbs, noodles, fried onion/garlic, and kashk.' },
           { start: 35, end: 65, dabire: 'Avval hobubât râ az ŝab e qabl xis mikonim o bâ harârat e molâyem mipazim.', gloss: 'First soak the legumes overnight and simmer gently until tender.' },
           { start: 65, end: 105, dabire: 'Vaqti sabzi poxt, reŝte râ ezâfe mikonim tâ âŝ jâ bioftad o qaliz ŝavad.', gloss: 'Once the herbs cook, add the noodles so the soup thickens nicely.' },
-          { start: 105, end: 150, dabire: 'Dar pâyân bâ kaŝk, na\'nâdâq o piâzdâq tazyin mikonim. Nuŝ e jân!', gloss: 'Garnish with kashk, mint oil, and crispy onions. Enjoy!' },
+          { start: 105, end: 150, dabire: "Dar pâyân bâ kaŝk, na'nâdâq o piâzdâq tazyin mikonim. Nuŝ e jân!", gloss: 'Garnish with kashk, mint oil, and crispy onions. Enjoy!' },
         ],
       },
       {
@@ -752,12 +749,12 @@
         featured: false,
         duration: '12:32',
         channel: 'Country Life Diary',
-        title: 'Poxt e Qorme Sabzi dar fazâ ye rustâi',
+        title: 'Poxt e Qorme Sabzi dar Fazâ ye Rustâi',
         summary: 'Negâhi didani be tahiye ye maŝhurtarin xoreŝ e Irâni bâ sabzihâ ye tâze o âtaŝ e hizomi.',
         captions: [
-          { start: 0, end: 22, dabire: 'Qorme Sabzi yeki az mahbubtarin qazâhâ ye sonnati e Irân ast.', gloss: 'Ghormeh Sabzi is one of Iran\'s most beloved traditional dishes.' },
-          { start: 22, end: 55, dabire: 'Sabzihâ ye xordŝode (ja\'fari, tarre, geŝniz o ŝanbalile) be ârâmi sorx miŝavand.', gloss: 'Finely chopped herbs (parsley, chives, cilantro, fenugreek) are sautéed slowly.' },
-          { start: 55, end: 95, dabire: 'Limu-amâni o lubiâqermez ta\'m e viĵe o xoŝbu be xoreŝ midahand.', gloss: 'Dried limes and kidney beans give the stew its signature aroma.' },
+          { start: 0, end: 22, dabire: 'Qorme Sabzi yeki az mahbubtarin qazâhâ ye sonnati e Irân ast.', gloss: "Ghormeh Sabzi is one of Iran's most beloved traditional dishes." },
+          { start: 22, end: 55, dabire: "Sabzihâ ye xordŝode (ja'fari, tarre, geŝniz o ŝanbalile) be ârâmi sorx miŝavand.", gloss: 'Finely chopped herbs (parsley, chives, cilantro, fenugreek) are sautéed slowly.' },
+          { start: 55, end: 95, dabire: "Limu-amâni o lubiâqermez ta'm e viĵe o xoŝbu be xoreŝ midahand.", gloss: 'Dried limes and kidney beans give the stew its signature aroma.' },
         ],
       },
       {
@@ -767,12 +764,12 @@
         featured: true,
         duration: '01:57',
         channel: 'BBC Persian',
-        title: 'Xabarhâ ye fanâvari: tasâvir e tâze ye teleskop e NASA o robâthâ ye novin',
+        title: 'Xabarhâ ye Fanâvari: Tasâvir e Tâze ye Teleskop e NASA o Robâthâ ye Novin',
         summary: 'Gozâreŝ e kutâh e Fârsi darbâre ye tâzetarin tasâvir e fazâi e NASA az ŝafaqhâ ye qotbi o piŝrafthâ ye robâtik.',
         captions: [
           { start: 0, end: 16, dabire: 'Dar in gozâreŝ e kutâh, negâhi dârim be tâzetarin xabarhâ ye dâneŝ o fanâvari.', gloss: 'In this brief report, we look at the latest science and tech news.' },
-          { start: 16, end: 38, dabire: 'Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.', gloss: 'NASA\'s space telescope has captured fresh images of planetary auroras.' },
-          { start: 38, end: 68, dabire: 'Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo\'di piŝraft karde-and.', gloss: 'Meanwhile, researchers have made strides in 3D-printed lightweight robots.' },
+          { start: 16, end: 38, dabire: 'Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.', gloss: "NASA's space telescope has captured fresh images of planetary auroras." },
+          { start: 38, end: 68, dabire: "Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo'di piŝraft karde-and.", gloss: 'Meanwhile, researchers have made strides in 3D-printed lightweight robots.' },
           { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' },
         ],
       },
@@ -783,11 +780,11 @@
         featured: false,
         duration: '00:59',
         channel: 'OnTen',
-        title: 'Poroĵe ye DART e NASA: cegune masir e yek sayyârak taqyir dâde ŝod?',
-        summary: 'Towzih e sâde o Fârsi darbâre ye ma\'muriyat e NASA barâye defâ\' az zamin dar barâbar e sayyârakhâ.',
+        title: 'Poroĵe ye DART e NASA: Cegune Masir e Yek Sayyârak Taqyir Dâde Ŝod?',
+        summary: "Towzih e sâde o Fârsi darbâre ye ma'muriyat e NASA barâye defâ' az zamin dar barâbar e sayyârakhâ.",
         captions: [
           { start: 0, end: 15, dabire: 'Poroĵe ye DART avvalin âzmâyeŝ e vâqei barâye taqyir e masir e yek sayyârak bud.', gloss: 'The DART mission was the first real test of deflecting an asteroid.' },
-          { start: 15, end: 35, dabire: 'Fazâpeymâ bâ sor\'at e bâlâ be sayyârak barxord kard tâ madâr e ân râ andaki taqyir dahad.', gloss: 'The spacecraft struck the asteroid at high speed to nudge its orbit.' },
+          { start: 15, end: 35, dabire: "Fazâpeymâ bâ sor'at e bâlâ be sayyârak barxord kard tâ madâr e ân râ andaki taqyir dahad.", gloss: 'The spacecraft struck the asteroid at high speed to nudge its orbit.' },
           { start: 35, end: 59, dabire: 'Natije movaffaqiyat-âmiz bud o râh râ barâye hefâzat az zamin hamvâr kard.', gloss: 'The result succeeded, paving the way for planetary defense.' },
         ],
       },
@@ -798,11 +795,11 @@
         featured: false,
         duration: '31:02',
         channel: 'PersianPod101',
-        title: 'Yâdgiri e goftogu ye ruzmarre ye Fârsi dar 30 daqiqe',
+        title: 'Yâdgiri e Goftogu ye Ruzmarre ye Fârsi dar 30 Daqiqe',
         summary: 'Tamrin e ŝenidâri o goftâri barâye Fârsi-zabânân o alâqemandâni ke mixâhand bedune niyâz be xatt e PersoArabic Fârsi râ tamrin konand.',
         captions: [
           { start: 0, end: 20, dabire: 'Salâm! Hâl e ŝomâ cetowr ast? — Mamnun, man xubam.', gloss: 'Hello! How are you? — Thank you, I am well.' },
-          { start: 20, end: 50, dabire: 'Bâ tamrin e jomlehâ ye ruzmarre mitavânid be sor\'at dar goftogu e\'temâd-be-nafs peydâ konid.', gloss: 'Practicing everyday phrases quickly builds speaking confidence.' },
+          { start: 20, end: 50, dabire: "Bâ tamrin e jomlehâ ye ruzmarre mitavânid be sor'at dar goftogu e'temâd-be-nafs peydâ konid.", gloss: 'Practicing everyday phrases quickly builds speaking confidence.' },
         ],
       },
       {
@@ -812,11 +809,11 @@
         featured: false,
         duration: '58:13',
         channel: 'Smithsonian Asian Art',
-        title: 'Elhâm az tarrâhi o pârcehâ ye târixi e Irân dar mod e emruz',
+        title: 'Elhâm az Tarrâhi o Pârcehâ ye Târixi e Irân dar Mod e Emruz',
         summary: 'Barresi e naqŝ e ranghâ, naqŝhâ o pârcehâ ye sonnati e Irân dar tarrâhi e puŝâk e moâser.',
         captions: [
           { start: 0, end: 25, dabire: 'Honar e pârcabâfi o rangrezi e Irân az qarnhâ piŝ alâqe ye tarrâhân e jahân râ bar-angixte ast.', gloss: 'Persian textile weaving and dyeing have inspired global designers for centuries.' },
-          { start: 25, end: 60, dabire: 'Tarrâhân e emruz naqŝhâ ye hendesi o ranghâ ye tabi\'i râ bâ borreŝhâ ye modern tarkib mikonand.', gloss: 'Modern designers pair geometric motifs and natural dyes with clean contemporary cuts.' },
+          { start: 25, end: 60, dabire: "Tarrâhân e emruz naqŝhâ ye hendesi o ranghâ ye tabi'i râ bâ borreŝhâ ye modern tarkib mikonand.", gloss: 'Modern designers pair geometric motifs and natural dyes with clean contemporary cuts.' },
         ],
       },
       {
@@ -826,7 +823,7 @@
         featured: false,
         duration: '06:14',
         channel: 'All Things Secured',
-        title: 'Râhnamâ ye entexâb e abzârhâ ye diĵitâl e amen o bâdavâm',
+        title: 'Râhnamâ ye Entexâb e Abzârhâ ye Diĵitâl e Amen o Bâdavâm',
         summary: 'Noktehâ ye mohemm qabl az xarid e lavâzem e elektronik o abzârhâ ye amniyati barâye estefâde ye ruzmarre.',
         captions: [
           { start: 0, end: 20, dabire: 'Qabl az xarid e har abzâr e diĵitâl, be poŝtibâni e narmafzâri o amniyat e ân tavajjoh konid.', gloss: 'Before buying any digital device, check its software support and security.' },
@@ -839,7 +836,7 @@
         featured: false,
         duration: '00:52',
         channel: 'FootBall Diaries',
-        title: 'Gozide ye lahazât e hassâs e didâr e tim e melli e futbâl e Irân',
+        title: 'Gozide ye Lahazât e Hassâs e Didâr e Tim e Melli e Futbâl e Irân',
         summary: 'Moruri bar lahazât e barjaste ye bâzi o vâkoneŝhâ ye tamâŝâgarân dar meydânhâ ye beynolmelali.',
         captions: [
           { start: 0, end: 20, dabire: 'Negâhi be lahazât e porhayajân e tim e melli e futbâl e Irân dar Jâm e Jahâni.', gloss: 'A look back at exciting moments from Team Melli at the World Cup.' },
@@ -852,7 +849,7 @@
         featured: false,
         duration: '13:49',
         channel: 'All Things Secured',
-        title: '7 nokte ye sâde o hayâti barâye amniyat e sâyberi dar fazâ ye majâzi',
+        title: '7 Nokte ye Sâde o Hayâti barâye Amniyat e Sâyberi dar Fazâ ye Majâzi',
         summary: 'Râhkârhâ ye amali ke har kârbar mitavânad dar kamtar az 10 daqiqe barâye mohâfezat az harim e xosusi anjâm dahad.',
         captions: [
           { start: 0, end: 22, dabire: 'Amniyat e internet niyâz be dâneŝ e picide nadârad; cand âdat e sâde kâfi ast.', gloss: 'Online security does not require complex knowledge; a few simple habits go far.' },
@@ -879,10 +876,10 @@
         featured: false,
         duration: '02:39',
         channel: 'Archi notes',
-        title: 'Mohandesi e Bâdgir: cegune me\'mâri e Irâni bedune barq xânehâ râ xonak mikard?',
-        summary: 'Barresi e sâzokâr e fizik o jarayân e havâ dar bâdgirhâ ye Yazd o kavir e Irân — darsi barâye me\'mâri e pâydâr e emruz.',
+        title: "Mohandesi e Bâdgir: Cegune Me'mâri e Irâni Bedune Barq Xânehâ râ Xonak Mikard?",
+        summary: "Barresi e sâzokâr e fizik o jarayân e havâ dar bâdgirhâ ye Yazd o kavir e Irân — darsi barâye me'mâri e pâydâr e emruz.",
         captions: [
-          { start: 0, end: 20, dabire: 'Bâdgir yeki az ŝâhkârhâ ye mohandesi e pâydâr dar târix e me\'mâri e Irân ast.', gloss: 'The windcatcher (badgir) is a masterpiece of sustainable Persian engineering.' },
+          { start: 0, end: 20, dabire: "Bâdgir yeki az ŝâhkârhâ ye mohandesi e pâydâr dar târix e me'mâri e Irân ast.", gloss: 'The windcatcher (badgir) is a masterpiece of sustainable Persian engineering.' },
           { start: 20, end: 48, dabire: 'In borjhâ bâd e birun râ be dâxel hedâyat mikonand o havâ ye garm râ xârej mikonand.', gloss: 'These towers channel outside breezes downward while exhausting warm indoor air.' },
           { start: 48, end: 85, dabire: 'Dar tarkib bâ qanât e zirzamini, bâdgir bedune masraf e enerĵi sarmâyeŝ e tabii misâzad.', gloss: 'Paired with an underground qanat, a windcatcher provides zero-energy natural cooling.' },
         ],
@@ -894,63 +891,80 @@
         featured: false,
         duration: '13:11',
         channel: 'Engineering the Ancients',
-        title: 'Cerâ me\'mâri e kohan e Irâni hanuz az kolerhâ ye modern huŝmandtar ast?',
-        summary: 'Tahlil e mohandesi e yaxcâlhâ, qanâthâ o bâdgirhâ ye Irân barâye sâxt-o-sâz e kam-masraf dar qarn e 21.',
+        title: "Cerâ Me'mâri e Kohan e Irâni Hanuz az Kolerhâ ye Modern Huŝmandtar Ast?",
+        summary: "Tahlil e mohandesi e yaxcâlhâ, qanâthâ o bâdgirhâ ye Irân barâye sâxt-o-sâz e kam-masraf dar qarn e 21.",
         captions: [
           { start: 0, end: 25, dabire: 'Mohandesân e emruz barâye kâheŝ e masraf e barq dobâre be sorâq e râhhalhâ ye kohan e Irâni miravand.', gloss: 'Modern engineers are revisiting ancient Persian cooling methods to cut energy use.' },
         ],
       },
     ];
 
-    // Articles in clean Dabire
-    const ARTICLES = [
+    let ARTICLES = [
       {
         id: 1,
+        status: 'approved',
         category: 'Xabarhâ',
-        title: 'Râdio Irân bâ tarrâhi e tâze o xatt e Dabire âqâz be kâr mikonad',
+        title: 'Râdio Irân bâ Tarrâhi e Tâze o Xatt e Dabire Âqâz be Kâr Mikonad',
         deck: 'Paygâh e xabari o farhangi e WWW.RADIOIRAN.COM bâ hadaf e enteŝâr e gozâreŝhâ ye daqiq, bi-taraf o be-ruz dar hâl e âmâdesâzi barâye xânandegân e sarâsar e jahân ast.',
         author: 'Tahririye ye Râdio Irân — Estokholm',
         time: '10 desâmbr 2026 — 09:15 CET',
         shortTime: '45 daqiqe piŝ',
         views: 1480,
         visualTheme: 'broadcast',
-        initialStatus: 'approved',
-        imagePrompt: 'Simple minimalist editorial illustration of a classic broadcast microphone and crimson radio waves over a clean neutral background, Reuters BBC magazine style, no text',
+        coverImage: '',
         body: [
-          'Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa\'âliyat e xod, sâxtâr e xabari o farhangi e jâme\'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e\'temâd dar zaminehâ ye xabarhâ ye ruz, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.',
-          'Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.',
-          'Bar asâs e sâxtâr e tahririye ye Râdio Irân, tamâm e piŝnahâdhâ ye xabari o gozâreŝhâ ye tahiyeŝode pas az barresi o ta\'yid e nahâi e Sardabir, Jalâl Maleki dar Sued, bar ruye sâyt montaŝer miŝavand.',
+          "Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa'âliyat e xod, sâxtâr e xabari o farhangi e jâme'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e'temâd dar zaminehâ ye xabarhâ ye ruz, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.",
+          "Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.",
+          "Bar asâs e sâxtâr e tahririye ye Râdio Irân, tamâm e piŝnahâdhâ ye xabari o gozâreŝhâ ye tahiyeŝode pas az barresi o ta'yid e nahâi e Sardabir, Jalâl Maleki dar Sued, bar ruye sâyt montaŝer miŝavand.",
+        ],
+      },
+      {
+        id: 15,
+        status: 'approved',
+        category: "Falsafe, Ŝe'r o Adabiyât",
+        title: "Baxŝ e Tâze ye Râdio Irân: Falsafe, Ŝe'r o Adabiyât bâ Xatt e Dabire",
+        deck: "Az qazaliyât e Hâfez o Masnavi e Mowlavi tâ andiŝmandân o nevisandegân e moâser — xândan o ŝenidan e ŝe'r o falsafe ye Irâni barâye hame.",
+        author: "Baxŝ e Falsafe, Ŝe'r o Adabiyât — Râdio Irân",
+        time: '10 desâmbr 2026 — 11:30 CET',
+        shortTime: 'Tâze',
+        views: 940,
+        visualTheme: 'literature',
+        coverImage: '',
+        body: [
+          "Baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân bâ hadaf e peyvand dâdan e xânandegân bâ ganjine ye andiŝe, ŝe'r e kelâsik o adabiyât e moâser e Irân râh-andâzi ŝode ast. Dar in baxŝ, mesrâ'hâ ye ŝe'r bâ neŝâne ye ' / ' az ham jodâ miŝavand tâ ritm o âhang e ŝe'r dar xatt e Dabire be sâdegi xânde ŝavad.",
+          "Barâye nemune, in beyt e maŝhur az Hâfez dar Ŝirâz: «Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim» — yâ âqâz e Masnavi e Mowlavi: «Beŝnow in ney con ŝekâyat mikonad / Az jodâihâ hekâyat mikonad».",
+          "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsoofân e Irâni o jahâni hamrâh bâ file-hâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod.",
         ],
       },
       {
         id: 2,
+        status: 'pending',
         category: 'Dâneŝ',
-        title: 'Dastâvard e tâze dar zaxiresâzi e enerĵi e xorŝidi barâye ŝabakehâ ye ŝahri',
+        title: 'Dastâvard e Tâze dar Zaxiresâzi e Enerĵi e Xorŝidi barâye Ŝabakehâ ye Ŝahri',
         deck: 'Guruhi az paĵuheŝgarân dar Sued o Âlmân sâxtâr e tâzei barâye bâtirihâ ye sâzgâr bâ mohit e zist moarrefi kardand ke hazine ye negahdâri râ be ŝekl e ceŝmgiri kâheŝ midahad.',
         author: 'Baxŝ e Dâneŝ — Râdio Irân',
         time: '10 desâmbr 2026 — 08:40 CET',
         shortTime: '2 sâat piŝ',
         views: 1120,
         visualTheme: 'science',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist science editorial illustration of a glowing teal solar cell crystal and geometric energy orbits on a deep slate background, clean modern magazine style, no text',
+        coverImage: '',
         body: [
-          'Paĵuheŝgarân e dâneŝgâhi dar Estokholm o Gotenborg dar gozâreŝi tâze e\'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.',
-          'In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya\'ni ta\'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad.',
+          "Paĵuheŝgarân e dâneŝgâhi dar Estokholm o Gotenborg dar gozâreŝi tâze e'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.",
+          "In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya'ni ta'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad.",
         ],
       },
       {
         id: 14,
+        status: 'pending',
         category: 'Musiqi',
-        title: 'Mowj e tâze ye musiqi e talfiqi e Irâni: az setâr o kamânce tâ sâzhâ ye elektronik',
+        title: 'Mowj e Tâze ye Musiqi e Talfiqi e Irâni: Az Setâr o Kamânce tâ Sâzhâ ye Elektronik',
         deck: 'Gozidei az porbinandetarin videohâ ye tâze ye YouTube dar howze ye musiqi e Irâni ke sonnat o novâvari râ be ham peyvand dâde-and.',
         author: 'Baxŝ e Musiqi — Râdio Irân',
         time: '10 desâmbr 2026 — 08:10 CET',
         shortTime: '2 sâat piŝ',
         views: 980,
         visualTheme: 'music',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist editorial illustration of a Persian setar silhouette with warm golden sound waves on a deep burgundy background, clean uncluttered magazine art, no text',
+        coverImage: '',
         body: [
           'Dar mâhhâ ye axir, guruhhâ ye javân e musiqi e Irâni dar dâxel o xârej az keŝvar bâ tarkib e sâzhâ ye asil mânand e setâr, târ o kamânce bâ ritmhâ ye emruzi o elektronik, tavajjoh e hezârân ŝenavande râ dar YouTube be xod jalb karde-and.',
           'Dar baxŝ e Musiqi e Râdio Irân, har hafte 1 tâ 3 video ye tâze o porbinande ye YouTube râ bâ moarrefi e kutâh o ravân be xatt e Dabire entexâb mikonim.',
@@ -958,139 +972,216 @@
       },
       {
         id: 9,
+        status: 'pending',
         category: 'Mod',
-        title: 'Peyvand e tarrâhi e minimal e Skandinâvi bâ pârcehâ ye sonnati e Irâni',
-        deck: 'Tarrâhân e javân e puŝâk dar Estokholm o Milân dar majmuehâ ye zemestâni e xod az ranghâ ye tabi\'i, pârcehâ ye bâdavâm o naqŝhâ ye sâde ye Irâni elhâm gerefte-and.',
+        title: 'Peyvand e Tarrâhi e Minimal e Skandinâvi bâ Pârcehâ ye Sonnati e Irâni',
+        deck: "Tarrâhân e javân e puŝâk dar Estokholm o Milân dar majmuehâ ye zemestâni e xod az ranghâ ye tabi'i, pârcehâ ye bâdavâm o naqŝhâ ye sâde ye Irâni elhâm gerefte-and.",
         author: 'Baxŝ e Mod — Râdio Irân',
         time: '9 desâmbr 2026 — 15:50 CET',
         shortTime: '3 sâat piŝ',
         views: 890,
         visualTheme: 'fashion',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist fashion editorial illustration of a tailored Scandinavian wool coat draped with a subtle Persian saffron and lapis lazuli silk scarf, clean neutral backdrop, no text',
+        coverImage: '',
         body: [
-          'Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye towlidât e kutâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi\'i tamarkoz karde-and.',
-          'Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za\'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and.',
+          "Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye towlidât e kutâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi'i tamarkoz karde-and.",
+          "Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and.",
         ],
       },
       {
         id: 10,
+        status: 'approved',
         category: 'Âŝpazi',
-        title: 'Âŝ e reŝte ye zemestâni bâ sabzihâ ye dastresi-pazir dar Orupâ',
-        deck: 'Râhnamâ ye sâde o qadam-be-qadam barâye poxt e yek âŝ e garm o xoŝta\'m bâ mavâddi ke dar har foruŝgâh e mahalli peydâ miŝavad.',
+        title: 'Âŝ e Reŝte ye Zemestâni bâ Sabzihâ ye Dastresi-Pazir dar Orupâ',
+        deck: "Râhnamâ ye sâde o qadam-be-qadam barâye poxt e yek âŝ e garm o xoŝta'm bâ mavâddi ke dar har foruŝgâh e mahalli peydâ miŝavad.",
         author: 'Baxŝ e Âŝpazi — Râdio Irân',
         time: '9 desâmbr 2026 — 14:30 CET',
         shortTime: '4 sâat piŝ',
         views: 1040,
         visualTheme: 'cooking',
-        initialStatus: 'approved',
-        imagePrompt: 'Simple warm editorial illustration of a ceramic Persian turquoise bowl of steaming Ash Reshteh noodle soup topped with white kashk swirls and fresh green mint leaves, minimalist style, no text',
+        coverImage: '',
         body: [
-          'Dar ruzhâ ye sard e desâmbr, hic qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na\'nâdâq o piâzdâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.',
-          'Tarkib e esfenâj e tâze, ja\'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâciti o adas, natijei besyâr nazdik be ta\'m e asil ijâd mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast.',
+          "Dar ruzhâ ye sard e desâmbr, hic qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na'nâdâq o piâzdâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.",
+          "Tarkib e esfenâj e tâze, ja'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâciti o adas, natijei besyâr nazdik be ta'm e asil ijâd mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast.",
         ],
       },
       {
         id: 11,
+        status: 'pending',
         category: 'Xarid',
-        title: 'Râhnamâ ye xarid e huŝmandâne ye lavâzem e elektronik dar zamân e taxfifhâ ye sâl e now',
+        title: 'Râhnamâ ye Xarid e Huŝmandâne ye Lavâzem e Elektronik dar Zamân e Taxfifhâ ye Sâl e Now',
         deck: 'Cegune qeymathâ ye vâqei râ barresi konim, az taxfifhâ ye sâxtegi duri konim o mahsulâti bâ omr e tulânitar entexâb konim?',
         author: 'Baxŝ e Xarid — Râdio Irân',
         time: '9 desâmbr 2026 — 13:15 CET',
         shortTime: '5 sâat piŝ',
         views: 760,
         visualTheme: 'shopping',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist editorial illustration of a clean geometric shopping bag, wireless headphones, and a green eco-energy leaf icon on a soft slate background, no text',
+        coverImage: '',
         body: [
-          'Dar âstâne ye ta\'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e\'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsiye mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.',
-          'Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta\'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju\'i e qâbel e tavajjohi ijâd konad.',
+          "Dar âstâne ye ta'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsiye mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.",
+          "Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju'i e qâbel e tavajjohi ijâd konad.",
         ],
       },
       {
         id: 12,
+        status: 'approved',
         category: 'Varzeŝ',
-        title: 'Raqâbathâ ye futbâl e Orupâ o deraxŝeŝ e ŝatranjbâzân e javân dar Estokholm',
+        title: 'Raqâbathâ ye Futbâl e Orupâ o Deraxŝeŝ e Ŝatranjbâzân e Javân dar Estokholm',
         deck: 'Moruri bar natâyej e hassâs e in hafte dar lig-hâ ye futbâl e Orupâ o gozâreŝi az mosâbeqât e zemestâni e ŝatranj dar Sued.',
         author: 'Baxŝ e Varzeŝ — Râdio Irân',
         time: '9 desâmbr 2026 — 12:05 CET',
         shortTime: '6 sâat piŝ',
         views: 920,
         visualTheme: 'sports',
-        initialStatus: 'approved',
-        imagePrompt: 'Simple minimalist sports editorial illustration of a crisp geometric football and a sleek chess knight silhouette over emerald stadium turf lines, clean graphic design, no text',
+        coverImage: '',
         body: [
-          'Hafte ye gozaŝte bâ bâzihâ ye porhayajân dar lig-hâ ye mo\'tabar e Orupâ hamrâh bud o candin bâzikon e javân e Irâni dar timhâ ye Orupâi amalkard e qâbel e tavajjohi az xod neŝân dâdand.',
-          'Dar kenâr e futbâl, mosâbeqât e beynolmelali e ŝatranj e zemestâni dar Estokholm niz bâ hozur e ostâdân e bozorg o javânân e mosta\'edd bargozâr ŝod.',
+          "Hafte ye gozaŝte bâ bâzihâ ye porhayajân dar lig-hâ ye mo'tabar e Orupâ hamrâh bud o candin bâzikon e javân e Irâni dar timhâ ye Orupâi amalkard e qâbel e tavajjohi az xod neŝân dâdand.",
+          "Dar kenâr e futbâl, mosâbeqât e beynolmelali e ŝatranj e zemestâni dar Estokholm niz bâ hozur e ostâdân e bozorg o javânân e mosta'edd bargozâr ŝod.",
         ],
       },
       {
         id: 3,
+        status: 'pending',
         category: 'Internet',
-        title: 'Râhnamâ ye amali barâye hefz e harim e xosusi dar fazâ ye majâzi',
+        title: 'Râhnamâ ye Amali barâye Hefz e Harim e Xosusi dar Fazâ ye Majâzi',
         deck: 'Bâ gostareŝ e xadamât e abri o huŝ e masnui, kârŝenâsân e amniyat e sâyberi panj gâm e sâde barâye mohâfezat az dâdehâ ye ŝaxsi piŝnahâd mikonand.',
         author: 'Baxŝ e Internet — Râdio Irân',
         time: '9 desâmbr 2026 — 11:20 CET',
         shortTime: '7 sâat piŝ',
         views: 870,
         visualTheme: 'internet',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist editorial illustration of a glowing blue digital shield and padlock connected to clean geometric network nodes on a navy background, no text',
+        coverImage: '',
         body: [
-          'Estefâde az gozarvâĵehâ ye yektâ, fa\'âl kardan e ta\'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo\'assertarin râh barâye jelogiri az nofuz be hesâbhâ ye kârbari ast.',
+          "Estefâde az gozarvâĵehâ ye yektâ, fa'âl kardan e ta'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo'assertarin râh barâye jelogiri az nofuz be hesâbhâ ye kârbari ast.",
           'Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.',
         ],
       },
       {
         id: 4,
+        status: 'pending',
         category: 'Sabk e Zendegi',
-        title: 'Ta\'sir e piâderavi e ruzâne dar ruzhâ ye kutâh e zemestân bar salâmat e ravân',
-        deck: 'Paĵuheŝhâ ye tâze dar keŝvarhâ ye Skandinâvi neŝân midahad ke 30 daqiqe piâderavi dar nur e tabi\'i e sobh enerĵi o xâb e ŝabâne râ behbud mibaxŝad.',
+        title: "Ta'sir e Piâderavi e Ruzâne dar Ruzhâ ye Kutâh e Zemestân bar Salâmat e Ravân",
+        deck: "Paĵuheŝhâ ye tâze dar keŝvarhâ ye Skandinâvi neŝân midahad ke 30 daqiqe piâderavi dar nur e tabi'i e sobh enerĵi o xâb e ŝabâne râ behbud mibaxŝad.",
         author: 'Baxŝ e Sabk e Zendegi — Râdio Irân',
         time: '9 desâmbr 2026 — 10:15 CET',
         shortTime: '8 sâat piŝ',
         views: 740,
         visualTheme: 'lifestyle',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist editorial illustration of a peaceful winter morning walking path lined with Nordic pine trees and golden low sunlight, calm magazine art, no text',
+        coverImage: '',
         body: [
-          'Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar sâat e bioloĵiki e badan asar bogozârad. Motaxassesân towsiye mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxŝ e âqâzin e ruz anjâm ŝavad.',
-          'Tarkib e piâderavi e sabok, taqziye ye mota\'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast.',
+          "Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar sâat e bioloĵiki e badan asar bogozârad. Motaxassesân towsiye mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxŝ e âqâzin e ruz anjâm ŝavad.",
+          "Tarkib e piâderavi e sabok, taqziye ye mota'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast.",
         ],
       },
       {
         id: 5,
+        status: 'approved',
         category: 'Honar o Sinemâ',
-        title: 'Negâhi be jaŝnvâre ye filmhâ ye mostaqel o jâygâh e sinemâ ye Irân dar Orupâ',
-        deck: 'Âsâr e kârgardânân e javân bâ tamarkoz bar dâstângui e sâde o tasvirbardâri e minîmâl tavajjoh e montaqedân râ jalb karde-and.',
+        title: 'Negâhi be Jaŝnvâre ye Filmhâ ye Mostaqel o Jâygâh e Sinemâ ye Irân dar Orupâ',
+        deck: 'Âsâr e kârgardânân e javân bâ tamarkoz bar dâstângui e sâde o tasvirbardâri e minimâl tavajjoh e montaqedân râ jalb karde-and.',
         author: 'Baxŝ e Honar o Sinemâ — Râdio Irân',
         time: '8 desâmbr 2026 — 20:10 CET',
         shortTime: 'Diruz',
         views: 810,
         visualTheme: 'cinema',
-        initialStatus: 'approved',
-        imagePrompt: 'Simple minimalist cinema editorial illustration of a vintage film reel and warm golden projector beam in a sleek dark theater, graphic arts magazine style, no text',
+        coverImage: '',
         body: [
-          'Dar jaŝnvârehâ ye pāizi o zemestâni e Orupâ, sinemâ ye mostaqel hamcenân sahm e bozorgi dar goftoguhâ ye farhangi dârad. Filmhâi bâ budje ye mahdud ammâ filmnâmehâ ye qavi, esteqbâl e garm e tamâŝâgarân râ be hamrâh dâŝte-and.',
+          'Dar jaŝnvârehâ ye pâizi o zemestâni e Orupâ, sinemâ ye mostaqel hamcenân sahm e bozorgi dar goftoguhâ ye farhangi dârad. Filmhâi bâ budje ye mahdud ammâ filmnâmehâ ye qavi, esteqbâl e garm e tamâŝâgarân râ be hamrâh dâŝte-and.',
           'Dar Râdio Irân, naqd o barresi e âsâr e barjaste ye sinemâ, musiqi o honarhâ ye tajassomi be zabân e sâde o dar xatt e Dabire erâe miŝavad.',
         ],
       },
       {
         id: 6,
+        status: 'pending',
         category: 'Mohandesi',
-        title: 'Sâxt e polhâ ye sabok bâ masâleh e bâzyâfti dar ŝomâl e Orupâ',
+        title: 'Sâxt e Polhâ ye Sabok bâ Masâleh e Bâzyâfti dar Ŝomâl e Orupâ',
         deck: 'Mohandesân e omrân az tarkibât e tâze barâye kâheŝ e enteŝâr e karbon dar poroĵehâ ye zirsâxti estefâde mikonand.',
         author: 'Baxŝ e Mohandesi — Râdio Irân',
         time: '8 desâmbr 2026 — 18:30 CET',
         shortTime: 'Diruz',
         views: 685,
         visualTheme: 'engineering',
-        initialStatus: 'pending',
-        imagePrompt: 'Simple minimalist architectural engineering illustration of a sleek modern cable-stayed bridge arch drawn with crisp blueprint lines in cyan and orange on a deep blue background, no text',
+        coverImage: '',
         body: [
-          'San\'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bâzyâfti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.',
+          "San'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bâzyâfti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.",
           'Âzmâyeŝhâ ye meydâni neŝân midahad ke in masâleh az nazar e estehkâm o tul e omr bâ nomunehâ ye sonnati barâbari mikonand.',
         ],
+      },
+    ];
+
+    // =========================================================================
+    // INTERACTIVE PUZZLE DATA (ŜATRANJ O MOAMMÂ)
+    // =========================================================================
+    const CHESS_PUZZLES = [
+      {
+        title: 'Moammâ ye Ŝatranj #1 — Mât dar Yek Harekat',
+        prompt: 'Nobat bâ Sefid ast. Bâ yek harekat e Vazir (♕) Ŝâh e Siâh râ mât konid!',
+        hint: 'Vazir e Sefid râ be xâne ye f7 bebarid tâ Ŝâh e Siâh (♚ dar g8) be komak e Fil (♗ dar c4) mât ŝavad.',
+        board: [
+          ['', '', '', '', '', 'r', 'k', ''],
+          ['', '', '', '', '', 'p', 'p', 'p'],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', 'B', '', '', '', '', ''],
+          ['', '', '', '', '', 'Q', '', ''],
+          ['', '', '', '', '', 'P', 'P', 'P'],
+          ['', '', '', '', '', '', 'K', ''],
+        ],
+        solutionFrom: [5, 5],
+        solutionTo: [1, 5],
+        solvedMessage: 'Âfarin! Qxf7# — Mât dar yek harekat!',
+      },
+      {
+        title: 'Moammâ ye Ŝatranj #2 — Mât e Râhrow e Âxar',
+        prompt: 'Nobat bâ Sefid ast. Rox (♖) râ barâye mât dar yek harekat harekat dahid!',
+        hint: 'Rox e Sefid râ az d1 be d8 bebarid!',
+        board: [
+          ['', '', '', '', '', '', 'k', ''],
+          ['', '', '', '', '', 'p', 'p', 'p'],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', '', '', '', '', '', ''],
+          ['', '', '', '', '', 'P', 'P', 'P'],
+          ['', '', '', 'R', '', '', 'K', ''],
+        ],
+        solutionFrom: [7, 3],
+        solutionTo: [0, 3],
+        solvedMessage: 'Dorost ast! Rd8# — Mât e râhrow e âxar!',
+      },
+    ];
+
+    const PIECE_GLYPHS = {
+      K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+      k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟',
+    };
+
+    const SUDOKU_PUZZLE = {
+      given: [
+        [1, 0, 0, 4],
+        [0, 4, 1, 0],
+        [0, 1, 4, 0],
+        [4, 0, 0, 1],
+      ],
+      solution: [
+        [1, 2, 3, 4],
+        [3, 4, 1, 2],
+        [2, 1, 4, 3],
+        [4, 3, 2, 1],
+      ],
+    };
+
+    const LOGIC_RIDDLES = [
+      {
+        question: 'Cist ân ke ham ŝahr dârad o ham rudxâne o ham kuh, ammâ hic xâne, âb o deraxti dar ân nist?',
+        options: ['Naqŝe ye Joqrâfiâ', 'Âyene', 'Ketâb e Târix', 'Axbâr'],
+        answerIndex: 0,
+        explanation: 'Dar naqŝe ye joqrâfiâ ŝahrhâ, rudhâ o kuhhâ neŝân dâde miŝavand, ammâ xâne o âb e vâqei vojud nadârad.',
+      },
+      {
+        question: 'Agar dar mosâbeqe ye davandegi az nafar e dovvom pishi begirid, dar ce maqâmi qarâr migirid?',
+        options: ['Avval', 'Dovvom', 'Sevvom', 'Cahârom'],
+        answerIndex: 1,
+        explanation: 'Vaqti az nafar e dovvom pishi migirid, jâygâh e u râ migirid o dovvom miŝavid!',
       },
     ];
 
@@ -1101,319 +1192,130 @@
       activeCategory: 'Hame',
       searchQuery: '',
       breakingIndex: 0,
-      activeArticleId: null,
-      statuses: {},
-      notes: {},
-      generatedImages: {},
-      generatingIds: new Set(),
-      // Audio player
       audioOpen: false,
       audioPlaying: false,
-      audioChannelIndex: 0,
+      activeChannelId: 'live',
       audioSeconds: 0,
-      audioTimerId: null,
-      audioCtx: null,
-      // Video modal & captions
-      activeVideoObj: null,
-      ytPlayer: null,
-      ytApiReady: false,
-      captionIntervalId: null,
-      captionShowGloss: true,
+      audioVolume: 80,
+      activeModalArticleId: null,
+      editorState: JSON.parse(localStorage.getItem('radioiran_editor_v2') || '{}'),
+      generatedArt: JSON.parse(localStorage.getItem('radioiran_nano_art_v2') || '{}'),
+      generatingIds: {},
+      // Video & Caption State
+      activeVideo: null,
+      showEnglishGloss: true,
       captionLarge: false,
-      // Chess puzzle state (White Rook a1->a8# or Queen/Rook mate in 1)
+      ytPlayer: null,
+      ytReady: false,
+      captionTimer: null,
+      // Puzzles State
+      chessIndex: 0,
       chessSelected: null,
       chessSolved: false,
+      chessShowHint: false,
+      sudokuGrid: SUDOKU_PUZZLE.given.map((row) => [...row]),
+      riddleIndex: 0,
+      riddleChoice: null,
     };
 
-    ARTICLES.forEach((a) => {
-      state.statuses[a.id] = a.initialStatus;
-      state.notes[a.id] = '';
-    });
-
     // =========================================================================
-    // UTILITIES
+    // TOPIC VISUALS & NANO BANANA ARTWORK GENERATOR
     // =========================================================================
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(toast._hideTimeout);
-      toast._hideTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const mins = String(Math.floor(s / 60)).padStart(2, '0');
-      const rem = String(s % 60).padStart(2, '0');
-      return `${mins}:${rem}`;
-    }
-
-    function getStatusBadgeHTML(status, compact = false) {
-      const pad = compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs';
-      if (status === 'approved') {
-        return `<span class="inline-flex items-center gap-1 rounded font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 ${pad}">✓ Ta'yid-ŝode</span>`;
-      }
-      if (status === 'revision') {
-        return `<span class="inline-flex items-center gap-1 rounded font-bold bg-amber-50 text-amber-800 border border-amber-200 ${pad}">✎ Niyâz be Virâyeŝ</span>`;
-      }
-      return `<span class="inline-flex items-center gap-1 rounded font-bold bg-neutral-100 text-neutral-700 border border-hairline ${pad}">• Dar Entezâr</span>`;
-    }
-
-    // =========================================================================
-    // TOPIC-RELEVANT EDITORIAL VISUALS + NANO BANANA GENERATOR (WITH PNG EXPORT)
-    // =========================================================================
-    const THEME_PALETTES = {
-      broadcast: { bg1: '#1a1a1a', bg2: '#7a0c0c', accent: '#f59e0b', label: 'XABARHÂ' },
-      science: { bg1: '#0f172a', bg2: '#0f766e', accent: '#38bdf8', label: 'DÂNEŜ' },
-      music: { bg1: '#27121b', bg2: '#881337', accent: '#fbbf24', label: 'MUSIQI' },
-      fashion: { bg1: '#292524', bg2: '#57534e', accent: '#f59e0b', label: 'MOD' },
-      cooking: { bg1: '#14332a', bg2: '#065f46', accent: '#facc15', label: 'ÂŜPAZI' },
-      shopping: { bg1: '#1e293b', bg2: '#334155', accent: '#34d399', label: 'XARID' },
-      sports: { bg1: '#052e16', bg2: '#15803d', accent: '#fde047', label: 'VARZEŜ' },
-      internet: { bg1: '#0c192c', bg2: '#1d4ed8', accent: '#38bdf8', label: 'INTERNET' },
+    const TOPIC_THEMES = {
+      broadcast: { bg1: '#1a1a1a', bg2: '#7f1d1d', accent: '#f59e0b', label: 'XABARHÂ' },
+      science: { bg1: '#0f172a', bg2: '#0e7490', accent: '#38bdf8', label: 'DÂNEŜ' },
+      music: { bg1: '#1e1b4b', bg2: '#991b1b', accent: '#fbbf24', label: 'MUSIQI' },
+      fashion: { bg1: '#27272a', bg2: '#831843', accent: '#f9a8d4', label: 'MOD' },
+      cooking: { bg1: '#1c1917', bg2: '#9a3412', accent: '#fdba74', label: 'ÂŜPAZI' },
+      shopping: { bg1: '#18181b', bg2: '#065f46', accent: '#6ee7b7', label: 'XARID' },
+      sports: { bg1: '#064e3b', bg2: '#15803d', accent: '#fde047', label: 'VARZEŜ' },
+      internet: { bg1: '#090d16', bg2: '#1d4ed8', accent: '#93c5fd', label: 'INTERNET' },
       lifestyle: { bg1: '#1e293b', bg2: '#0f766e', accent: '#fcd34d', label: 'SABK E ZENDEGI' },
       cinema: { bg1: '#18181b', bg2: '#581c87', accent: '#fbbf24', label: 'HONAR O SINEMÂ' },
+      literature: { bg1: '#231815', bg2: '#7c2d12', accent: '#fcd34d', label: "FALSAFE, ŜE'R O ADABIYÂT" },
       engineering: { bg1: '#0f172a', bg2: '#0369a1', accent: '#fb923c', label: 'MOHANDESI' },
     };
 
     function getTopicSvgIcon(theme) {
       const icons = {
-        broadcast: '<path d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2zm-5 8v3m-4 0h8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
-        science: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1.6" fill="none"/>',
-        music: '<path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-        fashion: '<path d="M12 3a2 2 0 012 2c0 1.2-1.5 1.8-2 2.5L4 14h16l-8-6.5M4 14v5h16v-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-        cooking: '<path d="M4 12h16a8 8 0 01-16 0zm4-4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
-        shopping: '<path d="M6 8h12l1 12H5L6 8zm3 0V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        broadcast: '<path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2zm-5 9v-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+        science: '<circle cx="12" cy="12" r="2.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.6" fill="none" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.6" fill="none" transform="rotate(-30 12 12)"/>',
+        music: '<path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+        fashion: '<path d="M12 3l3 4 5 2-2 11H6L4 9l5-2 3-4z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+        cooking: '<path d="M4 13h16a8 8 0 01-16 0zm3-4c0-2 2-2 2-4m4 4c0-2 2-2 2-4m4 4c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+        shopping: '<path d="M6 7h12l1 13H5L6 7zm3 0V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
         sports: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10" stroke="currentColor" stroke-width="1.5" fill="none"/>',
-        internet: '<path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3zm-2.5 9.5l1.8 1.8 3.5-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+        internet: '<path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z" stroke="currentColor" stroke-width="1.8" fill="none"/>',
         lifestyle: '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10l2.1 2.1M2 12h3m14 0h3M4.9 19.1l2.1-2.1m10-10l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
         cinema: '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><polygon points="10,9 16,12 10,15" fill="currentColor"/>',
+        literature: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
         engineering: '<path d="M3 18h18M4 18c2-8 14-8 16 0M8 18v-5m4 5v-7m4 7v-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
       };
       return icons[theme] || icons.broadcast;
     }
 
-    function renderArticleVisualHTML(article, heightClass = 'h-48', showControls = true) {
-      const generatedSrc = state.generatedImages[article.id];
-      const isLoading = state.generatingIds.has(article.id);
-      const pal = THEME_PALETTES[article.visualTheme] || THEME_PALETTES.broadcast;
-
-      if (isLoading) {
-        return `
-          <div class="relative w-full ${heightClass} nb-loading flex flex-col items-center justify-center text-white p-4">
-            <span class="text-xs font-bold tracking-wider uppercase text-amber-300">Nano Banana...</span>
-            <span class="text-[11px] text-neutral-300 mt-1">Dar hâl e sâxt e tasvir e ${article.category}</span>
-          </div>
-        `;
-      }
-
-      if (generatedSrc) {
-        return `
-          <div class="relative w-full ${heightClass} bg-neutral-900 overflow-hidden group">
-            <img src="${generatedSrc}" alt="${article.title}" class="w-full h-full object-cover" />
-            ${showControls ? `
-              <div class="absolute bottom-2 right-2 flex items-center gap-1.5 opacity-95">
-                <a
-                  href="${generatedSrc}"
-                  download="radioiran-${article.visualTheme}-${article.id}.png"
-                  onclick="event.stopPropagation()"
-                  class="px-2 py-1 rounded bg-black/75 hover:bg-crimson text-white text-[10px] font-bold backdrop-blur-sm transition-colors"
-                  title="Dânlod e PNG barâye GitHub"
-                >
-                  ↓ PNG
-                </a>
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); generateNanoBananaImage(${article.id})"
-                  class="px-2 py-1 rounded bg-black/75 hover:bg-neutral-800 text-amber-300 text-[10px] font-bold backdrop-blur-sm transition-colors"
-                  title="Towlid e dobâre"
-                >
-                  ✦ Tâze
-                </button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      return `
-        <div
-          class="relative w-full ${heightClass} flex flex-col items-center justify-center text-white p-4 overflow-hidden select-none"
-          style="background: linear-gradient(135deg, ${pal.bg1} 0%, ${pal.bg2} 100%);"
-        >
-          <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(${pal.accent} 1px, transparent 1px); background-size: 18px 18px;"></div>
-          <svg class="w-12 h-12 mb-2 opacity-90" style="color: ${pal.accent};" viewBox="0 0 24 24" aria-hidden="true">
-            ${getTopicSvgIcon(article.visualTheme)}
-          </svg>
-          <span class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-white/80">${pal.label}</span>
-          ${showControls ? `
-            <button
-              type="button"
-              onclick="event.stopPropagation(); generateNanoBananaImage(${article.id})"
-              class="absolute bottom-2 right-2 px-2.5 py-1 rounded bg-black/55 hover:bg-crimson text-amber-300 hover:text-white text-[10px] font-bold border border-white/15 backdrop-blur-sm transition-colors"
-            >
-              ✦ Nano Banana
-            </button>
-          ` : ''}
-        </div>
-      `;
-    }
-
-    // Generates a crisp topic-relevant editorial PNG on an offscreen canvas (works offline & on Cloudflare Pages)
-    function createEditorialArtworkPNG(article) {
+    function createNanoBananaCanvasArt(article) {
+      const t = TOPIC_THEMES[article.visualTheme] || TOPIC_THEMES.broadcast;
       const canvas = document.createElement('canvas');
       canvas.width = 960;
       canvas.height = 540;
       const ctx = canvas.getContext('2d');
-      const pal = THEME_PALETTES[article.visualTheme] || THEME_PALETTES.broadcast;
 
-      // Rich diagonal editorial backdrop
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, pal.bg1);
-      grad.addColorStop(1, pal.bg2);
+      const grad = ctx.createLinearGradient(0, 0, 960, 540);
+      grad.addColorStop(0, t.bg1);
+      grad.addColorStop(1, t.bg2);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, 960, 540);
 
-      // Subtle architectural grid lines
+      // Subtle architectural / editorial grid
       ctx.strokeStyle = 'rgba(255,255,255,0.06)';
       ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 48) {
+      for (let x = 0; x <= 960; x += 60) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
+        ctx.lineTo(x, 540);
         ctx.stroke();
       }
-      for (let y = 0; y < canvas.height; y += 48) {
+      for (let y = 0; y <= 540; y += 60) {
         ctx.beginPath();
         ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
+        ctx.lineTo(960, y);
         ctx.stroke();
       }
 
-      // Warm geometric glow circle
-      const glow = ctx.createRadialGradient(480, 260, 20, 480, 260, 260);
-      glow.addColorStop(0, pal.accent + '44');
-      glow.addColorStop(1, 'transparent');
+      // Glowing radial highlight
+      const glow = ctx.createRadialGradient(480, 250, 20, 480, 250, 320);
+      glow.addColorStop(0, 'rgba(255,255,255,0.16)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, 960, 540);
 
-      // Topic-specific minimalist geometric artwork
+      // Topic geometric emblem
       ctx.save();
-      ctx.translate(480, 255);
-      ctx.strokeStyle = pal.accent;
-      ctx.fillStyle = pal.accent;
-      ctx.lineWidth = 6;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      ctx.translate(480, 235);
+      ctx.strokeStyle = t.accent;
+      ctx.fillStyle = t.accent;
+      ctx.lineWidth = 4;
 
       switch (article.visualTheme) {
-        case 'music':
-          // Stylized Persian setar & sound waves
-          ctx.beginPath();
-          ctx.arc(-60, 40, 62, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(-15, -5);
-          ctx.lineTo(130, -135);
-          ctx.stroke();
-          for (let r = 95; r <= 165; r += 35) {
-            ctx.globalAlpha = 0.45;
-            ctx.beginPath();
-            ctx.arc(-60, 40, r, -0.7, 0.7);
-            ctx.stroke();
-          }
-          break;
-        case 'cooking':
-          // Turquoise Persian bowl of Ash Reshteh with rising steam
-          ctx.fillStyle = '#0d9488';
-          ctx.beginPath();
-          ctx.arc(0, 15, 115, 0, Math.PI);
-          ctx.fill();
-          ctx.strokeStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.moveTo(-115, 15);
-          ctx.lineTo(115, 15);
-          ctx.stroke();
-          for (let sx = -45; sx <= 45; sx += 45) {
-            ctx.beginPath();
-            ctx.moveTo(sx, -15);
-            ctx.bezierCurveTo(sx - 18, -50, sx + 18, -80, sx, -115);
-            ctx.stroke();
-          }
-          break;
-        case 'engineering':
-          // Sleek cable-stayed bridge arch
-          ctx.beginPath();
-          ctx.moveTo(-260, 65);
-          ctx.lineTo(260, 65);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(-210, 65);
-          ctx.quadraticCurveTo(0, -165, 210, 65);
-          ctx.stroke();
-          ctx.lineWidth = 3;
-          for (let bx = -140; bx <= 140; bx += 40) {
-            ctx.beginPath();
-            ctx.moveTo(bx, 65);
-            ctx.lineTo(bx, -25 + Math.abs(bx) * 0.45);
-            ctx.stroke();
-          }
-          break;
         case 'science':
-          // Atomic orbital rings
           ctx.beginPath();
-          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.arc(0, 0, 14, 0, Math.PI * 2);
           ctx.fill();
-          for (let ang = 0; ang < 3; ang++) {
-            ctx.save();
-            ctx.rotate((ang * Math.PI) / 3);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 155, 58, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-          break;
-        case 'internet':
-          // Digital shield + nodes
           ctx.beginPath();
-          ctx.moveTo(0, -115);
-          ctx.lineTo(100, -70);
-          ctx.lineTo(100, 10);
-          ctx.quadraticCurveTo(100, 95, 0, 130);
-          ctx.quadraticCurveTo(-100, 95, -100, 10);
-          ctx.lineTo(-100, -70);
-          ctx.closePath();
+          ctx.ellipse(0, 0, 120, 46, Math.PI / 6, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
-          ctx.moveTo(-36, 5);
-          ctx.lineTo(-8, 35);
-          ctx.lineTo(44, -25);
+          ctx.ellipse(0, 0, 120, 46, -Math.PI / 6, 0, Math.PI * 2);
           ctx.stroke();
           break;
-        case 'sports':
-          // Geometric football + stadium arcs
-          ctx.beginPath();
-          ctx.arc(0, 0, 105, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          for (let i = 0; i < 5; i++) {
-            const a = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-            const px = Math.cos(a) * 44;
-            const py = Math.sin(a) * 44;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
+        case 'music':
+          for (let i = -8; i <= 8; i++) {
+            const h = 35 + Math.abs(Math.sin(i * 0.75)) * 85;
+            ctx.fillRect(i * 18 - 5, -h / 2, 10, h);
           }
-          ctx.closePath();
-          ctx.stroke();
           break;
         case 'cinema':
-          // Film frame & golden projector beam
           ctx.strokeRect(-125, -80, 250, 160);
           ctx.beginPath();
           ctx.moveTo(-25, -35);
@@ -1422,243 +1324,358 @@
           ctx.closePath();
           ctx.fill();
           break;
-        default:
-          // Broadcast microphone & radio waves
+        case 'literature':
           ctx.beginPath();
-          ctx.roundRect(-34, -95, 68, 120, 34);
+          ctx.moveTo(0, -65);
+          ctx.quadraticCurveTo(-75, -90, -145, -60);
+          ctx.lineTo(-145, 75);
+          ctx.quadraticCurveTo(-75, 45, 0, 75);
+          ctx.quadraticCurveTo(75, 45, 145, 75);
+          ctx.lineTo(145, -60);
+          ctx.quadraticCurveTo(75, -90, 0, -65);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(0, -10, 62, 0.15 * Math.PI, 0.85 * Math.PI);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(0, 52);
-          ctx.lineTo(0, 105);
-          ctx.moveTo(-45, 105);
-          ctx.lineTo(45, 105);
+          ctx.moveTo(0, -65);
+          ctx.lineTo(0, 75);
           ctx.stroke();
           break;
+        case 'engineering':
+          ctx.beginPath();
+          ctx.moveTo(-170, 55);
+          ctx.lineTo(170, 55);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 55, 130, Math.PI, 0);
+          ctx.stroke();
+          for (let x = -90; x <= 90; x += 45) {
+            ctx.beginPath();
+            ctx.moveTo(x, 55);
+            ctx.lineTo(x, -45);
+            ctx.stroke();
+          }
+          break;
+        default:
+          ctx.beginPath();
+          ctx.arc(0, 0, 75, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 115, -0.45, 0.45);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 115, Math.PI - 0.45, Math.PI + 0.45);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 18, 0, Math.PI * 2);
+          ctx.fill();
       }
       ctx.restore();
 
-      // Clean top-left RÂDIO IRÂN editorial badge
+      // Editorial Masthead Stamp
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, 468, 960, 72);
       ctx.fillStyle = '#B80000';
-      ctx.fillRect(36, 36, 168, 36);
+      ctx.fillRect(36, 486, 8, 36);
+
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 15px Inter, sans-serif';
-      ctx.fillText('RÂDIO IRÂN • ' + pal.label, 48, 59);
+      ctx.font = '800 18px Inter, sans-serif';
+      ctx.fillText(`RÂDIO IRÂN  •  ${t.label}`, 58, 508);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '500 14px Inter, sans-serif';
+      ctx.fillText('WWW.RADIOIRAN.COM  —  Nano Banana Editorial Illustration', 58, 528);
 
       return canvas.toDataURL('image/png');
     }
 
-    async function generateNanoBananaImage(articleId) {
+    function generateArticleArt(articleId, silent = false) {
       const article = ARTICLES.find((a) => a.id === articleId);
-      if (!article || state.generatingIds.has(articleId)) return;
+      if (!article) return;
 
-      state.generatingIds.add(articleId);
-      renderMainContent();
-      if (state.activeArticleId === articleId) {
-        document.getElementById('modal-visual').innerHTML = renderArticleVisualHTML(article, 'h-64', true);
-      }
+      state.generatingIds[articleId] = true;
+      renderApp();
 
-      // Brief editorial render pause so shimmer feedback is visible
-      await new Promise((res) => setTimeout(res, 380));
-      try {
-        const pngDataUrl = createEditorialArtworkPNG(article);
-        state.generatedImages[articleId] = pngDataUrl;
-        showToast(`Tasvir e "${article.category}" âmâde ŝod (qâbel e dânlod).`);
-      } catch (err) {
-        console.error('Artwork generation error:', err);
-        showToast('Xatâ dar sâxt e tasvir.');
-      } finally {
-        state.generatingIds.delete(articleId);
-        renderMainContent();
-        if (state.activeArticleId === articleId) {
-          document.getElementById('modal-visual').innerHTML = renderArticleVisualHTML(article, 'h-64', true);
+      setTimeout(() => {
+        const dataUrl = createNanoBananaCanvasArt(article);
+        state.generatedArt[articleId] = dataUrl;
+        delete state.generatingIds[articleId];
+        try {
+          localStorage.setItem('radioiran_nano_art_v2', JSON.stringify(state.generatedArt));
+        } catch (e) {
+          // Ignore storage quota warnings
         }
-      }
+        renderApp();
+        if (state.activeModalArticleId === articleId) {
+          renderModalVisual(article);
+        }
+        if (!silent) {
+          showToast('Tasvir bâ Nano Banana âmâde ŝod');
+        }
+      }, 380);
     }
 
-    async function generateAllNanoBananaImages() {
+    function generateBatchArt() {
       const btnLabel = document.getElementById('btn-nano-batch-label');
       if (btnLabel) btnLabel.textContent = 'Dar hâl e sâxt...';
-      for (const article of ARTICLES) {
-        if (!state.generatedImages[article.id]) {
-          await generateNanoBananaImage(article.id);
-        }
-      }
-      if (btnLabel) btnLabel.textContent = 'Tasâvir Âmâde Ast ✓';
-      showToast('Hame ye tasâvir e baxŝhâ âmâde ŝod!');
-    }
-
-    // =========================================================================
-    // NAVIGATION & BREAKING NEWS
-    // =========================================================================
-    function renderNavigation() {
-      const desktopNav = document.getElementById('desktop-nav');
-      const mobileNav = document.getElementById('mobile-nav');
-      const footerLinks = document.getElementById('footer-links');
-
-      if (desktopNav) {
-        desktopNav.innerHTML = CATEGORIES.map((cat) => {
-          const active = state.activeCategory === cat;
-          return `
-            <li class="shrink-0">
-              <button
-                type="button"
-                data-cat="${cat}"
-                class="nav-cat-btn px-3 py-3 text-xs sm:text-[13px] font-bold tracking-tight border-b-2 transition-colors whitespace-nowrap ${
-                  active
-                    ? 'border-crimson text-crimson'
-                    : 'border-transparent text-charcoal hover:text-crimson hover:border-neutral-300'
-                }"
-              >
-                ${cat}
-              </button>
-            </li>
-          `;
-        }).join('');
-      }
-
-      if (mobileNav) {
-        mobileNav.innerHTML = CATEGORIES.map((cat) => {
-          const active = state.activeCategory === cat;
-          return `
-            <button
-              type="button"
-              data-cat="${cat}"
-              class="nav-cat-btn block w-full text-left px-3 py-2 rounded text-xs font-bold ${
-                active ? 'bg-crimson text-white' : 'text-charcoal hover:bg-surface'
-              }"
-            >
-              ${cat}
-            </button>
-          `;
-        }).join('');
-      }
-
-      if (footerLinks) {
-        footerLinks.innerHTML = CATEGORIES.filter((c) => c !== 'Hame').map((cat) => `
-          <li>
-            <button type="button" data-cat="${cat}" class="nav-cat-btn hover:text-white transition-colors text-left">
-              ${cat}
-            </button>
-          </li>
-        `).join('');
-      }
-
-      document.querySelectorAll('.nav-cat-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeCategory = btn.getAttribute('data-cat');
-          const mNav = document.getElementById('mobile-nav');
-          if (mNav) mNav.classList.add('hidden');
-          renderNavigation();
-          renderMainContent();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+      ARTICLES.forEach((article, idx) => {
+        setTimeout(() => {
+          generateArticleArt(article.id, true);
+          if (idx === ARTICLES.length - 1) {
+            if (btnLabel) btnLabel.textContent = 'Tasâvir bâ Nano Banana';
+            showToast('Tamâm e tasâvir e xabari bâ Nano Banana towlid ŝodand!');
+          }
+        }, idx * 90);
       });
     }
 
-    function renderBreakingNews() {
-      const btn = document.getElementById('breaking-headline');
-      if (!btn) return;
-      const item = BREAKING_NEWS[state.breakingIndex % BREAKING_NEWS.length];
-      btn.textContent = item.text;
-      btn.onclick = () => openArticleModal(item.articleId);
+    function downloadPng(articleId) {
+      const dataUrl = state.generatedArt[articleId];
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `radioiran-article-${articleId}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('File e PNG zaxire ŝod');
+    }
+
+    function renderArticleVisual(article, aspectClass = 'aspect-video') {
+      if (article.coverImage) {
+        return `
+          <div class="relative w-full ${aspectClass} bg-neutral-900 overflow-hidden">
+            <img src="${article.coverImage}" alt="${article.title}" class="w-full h-full object-cover" />
+          </div>
+        `;
+      }
+
+      if (state.generatingIds[article.id]) {
+        return `
+          <div class="relative w-full ${aspectClass} nb-loading flex flex-col items-center justify-center text-white gap-2">
+            <span class="text-xs font-bold tracking-wider uppercase text-amber-400">Nano Banana...</span>
+            <span class="text-[11px] text-neutral-300">Dar hâl e tarrâhi e tasvir</span>
+          </div>
+        `;
+      }
+
+      const generated = state.generatedArt[article.id];
+      if (generated) {
+        return `
+          <div class="relative w-full ${aspectClass} bg-neutral-900 overflow-hidden group">
+            <img src="${generated}" alt="${article.title}" class="w-full h-full object-cover" />
+            <div class="absolute bottom-2 right-2 flex items-center gap-1.5 opacity-95">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); downloadPng(${article.id});"
+                class="px-2 py-1 rounded bg-black/80 hover:bg-crimson text-white text-[10px] font-bold border border-white/15 transition-colors"
+                title="Dânlod e PNG"
+              >
+                ↓ PNG
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const t = TOPIC_THEMES[article.visualTheme] || TOPIC_THEMES.broadcast;
+      return `
+        <div
+          class="relative w-full ${aspectClass} flex flex-col justify-between p-4 text-white overflow-hidden"
+          style="background: linear-gradient(135deg, ${t.bg1} 0%, ${t.bg2} 100%);"
+        >
+          <div class="flex items-center justify-between gap-2 z-10">
+            <span class="text-[10px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded bg-black/35 text-white/90">
+              ${t.label}
+            </span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); generateArticleArt(${article.id});"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/50 hover:bg-crimson text-amber-300 hover:text-white text-[10px] font-bold border border-white/15 transition-colors"
+              title="Sâxt e tasvir bâ Nano Banana"
+            >
+              ✦ Nano Banana
+            </button>
+          </div>
+          <div class="my-auto flex items-center justify-center opacity-85" style="color: ${t.accent}">
+            <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 24 24">
+              ${getTopicSvgIcon(article.visualTheme)}
+            </svg>
+          </div>
+          <div class="text-[10px] text-white/65 font-medium truncate">
+            WWW.RADIOIRAN.COM
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================================
-    // YOUTUBE VIDEO PLAYER + SYNCHRONIZED DABIRE CAPTION BAR
+    // EDITORIAL STATUS HELPERS
     // =========================================================================
+    function getArticleEditorial(article) {
+      const override = state.editorState[article.id];
+      return {
+        status: override?.status || article.status || 'pending',
+        note: override?.note || '',
+      };
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'approved') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">✓ Ta'yidŝode</span>`;
+      }
+      if (status === 'revision') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200">✎ Niyâz be Virâyeŝ</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-neutral-100 text-neutral-700 border border-neutral-300">⏳ Dar Entezâr</span>`;
+    }
+
+    // =========================================================================
+    // YOUTUBE VIDEO CARD & SYNCHRONIZED DABIRE CAPTION PLAYER
+    // =========================================================================
+    function renderVideoCard(video, compact = false) {
+      const thumbUrl = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+      return `
+        <article
+          onclick="openVideoModal('${video.id}')"
+          class="group cursor-pointer bg-neutral-950 text-white rounded-md overflow-hidden border border-neutral-800 hover:border-crimson transition-all flex flex-col justify-between shadow-sm"
+        >
+          <div>
+            <div class="relative aspect-video bg-black overflow-hidden">
+              <img
+                src="${thumbUrl}"
+                alt="${video.title}"
+                loading="lazy"
+                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">
+                  ${video.category}
+                </span>
+                <span class="px-2 py-0.5 rounded bg-black/75 text-amber-300 text-[10px] font-bold border border-amber-400/30">
+                  Zirnevis e Dabire
+                </span>
+              </div>
+              <span class="absolute bottom-2.5 right-2.5 px-1.5 py-0.5 rounded bg-black/85 text-white font-mono text-[11px] font-semibold">
+                ${video.duration}
+              </span>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-crimson/95 group-hover:bg-crimson group-hover:scale-110 transition-all flex items-center justify-center shadow-lg">
+                  <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2">
+              <div class="text-[11px] text-neutral-400 font-medium flex items-center justify-between gap-2">
+                <span>YouTube • ${video.channel}</span>
+              </div>
+              <h3 class="font-editorial font-bold ${compact ? 'text-sm' : 'text-base'} leading-snug text-white group-hover:text-amber-300 transition-colors">
+                ${video.title}
+              </h3>
+              ${compact ? '' : `<p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">${video.summary}</p>`}
+            </div>
+          </div>
+
+          <div class="px-4 py-2.5 bg-neutral-900/90 border-t border-neutral-800 flex items-center justify-between text-[11px]">
+            <span class="text-amber-400 font-semibold">▶ Tamâŝâ bâ Zirnevis e Dabire</span>
+            <span class="text-neutral-400">${video.captions?.length || 0} jomle</span>
+          </div>
+        </article>
+      `;
+    }
+
     function loadYouTubeIframeAPI() {
       if (window.YT && window.YT.Player) {
-        state.ytApiReady = true;
+        state.ytReady = true;
         return;
       }
-      if (document.getElementById('yt-iframe-api-script')) return;
-      const tag = document.createElement('script');
-      tag.id = 'yt-iframe-api-script';
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
+      if (!document.getElementById('yt-iframe-api-script')) {
+        const tag = document.createElement('script');
+        tag.id = 'yt-iframe-api-script';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
     }
 
     window.onYouTubeIframeAPIReady = function () {
-      state.ytApiReady = true;
-      if (state.activeVideoObj) {
-        mountYouTubePlayer(state.activeVideoObj.videoId);
+      state.ytReady = true;
+      if (state.activeVideo) {
+        mountYouTubePlayer(state.activeVideo);
       }
     };
 
-    function mountYouTubePlayer(videoId) {
+    function formatTimeSec(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function mountYouTubePlayer(video) {
       const mount = document.getElementById('yt-player-mount');
       if (!mount) return;
-      clearInterval(state.captionIntervalId);
 
       if (state.ytPlayer && typeof state.ytPlayer.destroy === 'function') {
-        try { state.ytPlayer.destroy(); } catch (_) {}
+        try {
+          state.ytPlayer.destroy();
+        } catch (e) {}
         state.ytPlayer = null;
       }
 
-      mount.innerHTML = '';
+      mount.innerHTML = `<div id="yt-player-target" class="w-full h-full"></div>`;
 
-      // YouTube Error 153 fix: only pass origin on real http(s) domains (never "null" in sandboxed previews)
-      const hasHttpOrigin =
-        typeof window.location.origin === 'string' &&
-        /^https?:\/\//.test(window.location.origin);
-
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
       const playerVars = {
         autoplay: 0,
         mute: 0,
         rel: 0,
-        enablejsapi: 1,
+        modestbranding: 1,
+        playsinline: 1,
       };
-      if (hasHttpOrigin) {
+      if (isHttp && window.location.origin && window.location.origin !== 'null') {
         playerVars.origin = window.location.origin;
       }
 
       if (window.YT && window.YT.Player) {
-        const innerDiv = document.createElement('div');
-        innerDiv.id = 'yt-player-instance';
-        innerDiv.className = 'w-full h-full';
-        mount.appendChild(innerDiv);
-
-        state.ytPlayer = new YT.Player('yt-player-instance', {
-          host: 'https://www.youtube-nocookie.com',
-          videoId: videoId,
+        state.ytPlayer = new window.YT.Player('yt-player-target', {
+          videoId: video.videoId,
           width: '100%',
           height: '100%',
-          playerVars: playerVars,
+          playerVars,
           events: {
-            onReady: (ev) => {
-              const iframe = ev.target?.getIframe?.();
+            onReady: (event) => {
+              const iframe = event.target.getIframe();
               if (iframe) {
                 iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
               }
               try {
-                ev.target.unMute();
-                ev.target.setVolume(100);
-              } catch (_) {}
-              startCaptionSyncLoop();
+                event.target.unMute();
+                event.target.setVolume(100);
+              } catch (e) {}
             },
-            onStateChange: () => startCaptionSyncLoop(),
             onError: () => {
-              showToast('Dar piŝnamâyeŝ e dâxeli, YouTube mahdud ast — bar ruye radioiran.com be dorosti paxŝ miŝavad.');
+              mount.innerHTML = `
+                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-neutral-900 text-white space-y-3">
+                  <p class="text-sm font-bold text-amber-400">Paxŝ e mostaqim dar in panjare mahdud ast.</p>
+                  <p class="text-xs text-neutral-300 max-w-md">Barâye tamâŝâ ye video be surat e kâmel, ruye dokme ye zir kelik konid:</p>
+                  <a href="https://www.youtube.com/watch?v=${video.videoId}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold">
+                    Tamâŝâ dar YouTube ↗
+                  </a>
+                </div>
+              `;
             },
           },
         });
-
-        // Ensure referrerpolicy is set immediately on the created iframe
-        const createdIframe = mount.querySelector('iframe');
-        if (createdIframe) {
-          createdIframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        }
       } else {
-        // Fallback privacy-enhanced embed with strict-origin-when-cross-origin (fixes Error 153)
+        const originParam = isHttp && window.location.origin !== 'null' ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
         mount.innerHTML = `
           <iframe
             class="w-full h-full"
-            src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0"
-            title="YouTube video player"
-            frameborder="0"
+            src="https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1${originParam}"
+            title="${video.title}"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -1667,906 +1684,1124 @@
       }
     }
 
-    function startCaptionSyncLoop() {
-      clearInterval(state.captionIntervalId);
-      state.captionIntervalId = setInterval(() => {
-        if (!state.activeVideoObj || !state.ytPlayer || typeof state.ytPlayer.getCurrentTime !== 'function') return;
-        const current = state.ytPlayer.getCurrentTime() || 0;
-        const timeEl = document.getElementById('caption-sync-time');
-        if (timeEl) timeEl.textContent = formatTime(current);
+    function updateCaptionDisplay(currentTime) {
+      const video = state.activeVideo;
+      if (!video) return;
 
-        const caps = state.activeVideoObj.captions || [];
-        const match = caps.find((c) => current >= c.start && current < c.end);
-        const dabireEl = document.getElementById('live-dabire-caption');
-        const glossEl = document.getElementById('live-english-gloss');
+      const timeEl = document.getElementById('caption-sync-time');
+      if (timeEl) timeEl.textContent = formatTimeSec(currentTime);
 
-        if (match && dabireEl && glossEl) {
-          dabireEl.textContent = match.dabire;
-          glossEl.textContent = match.gloss;
-          document.querySelectorAll('.transcript-row').forEach((row) => {
-            const isMatch = Number(row.getAttribute('data-start')) === match.start;
-            row.classList.toggle('bg-neutral-800', isMatch);
-            row.classList.toggle('border-amber-400', isMatch);
-            row.classList.toggle('border-neutral-800', !isMatch);
-          });
+      const captions = video.captions || [];
+      const activeIdx = captions.findIndex((c) => currentTime >= c.start && currentTime < c.end);
+      const activeCue = activeIdx >= 0 ? captions[activeIdx] : captions[0];
+
+      const dabireEl = document.getElementById('live-dabire-caption');
+      const glossEl = document.getElementById('live-english-gloss');
+
+      if (activeCue && dabireEl) {
+        dabireEl.textContent = activeCue.dabire;
+        dabireEl.className = `font-editorial font-bold ${state.captionLarge ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'} text-amber-300 leading-relaxed`;
+      }
+
+      if (glossEl) {
+        if (state.showEnglishGloss && activeCue?.gloss) {
+          glossEl.textContent = activeCue.gloss;
+          glossEl.classList.remove('hidden');
+        } else {
+          glossEl.classList.add('hidden');
         }
-      }, 250);
-    }
+      }
 
-    function renderVideoTranscript(videoObj) {
-      const list = document.getElementById('video-transcript-list');
-      if (!list) return;
-      list.innerHTML = (videoObj.captions || []).map((c) => `
-        <button
-          type="button"
-          data-start="${c.start}"
-          class="transcript-row w-full text-left p-2.5 rounded border border-neutral-800 hover:bg-neutral-900 transition-colors flex items-start gap-3"
-        >
-          <span class="font-mono text-[11px] text-amber-400 shrink-0 mt-0.5">${formatTime(c.start)}</span>
-          <div class="space-y-0.5">
-            <div class="text-xs sm:text-sm font-semibold text-neutral-100 leading-relaxed">${c.dabire}</div>
-            ${state.captionShowGloss ? `<div class="text-[11px] text-neutral-400">${c.gloss}</div>` : ''}
-          </div>
-        </button>
-      `).join('');
-
-      list.querySelectorAll('.transcript-row').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const sec = Number(btn.getAttribute('data-start')) || 0;
-          if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
-            state.ytPlayer.seekTo(sec, true);
-            state.ytPlayer.playVideo();
-          }
-          const cap = (videoObj.captions || []).find((c) => c.start === sec);
-          if (cap) {
-            document.getElementById('live-dabire-caption').textContent = cap.dabire;
-            document.getElementById('live-english-gloss').textContent = cap.gloss;
-            document.getElementById('caption-sync-time').textContent = formatTime(sec);
-          }
-        });
+      document.querySelectorAll('[data-cue-idx]').forEach((row) => {
+        const idx = Number(row.getAttribute('data-cue-idx'));
+        if (idx === activeIdx) {
+          row.classList.add('bg-crimson/25', 'border-crimson');
+          row.classList.remove('bg-neutral-900/60', 'border-neutral-800');
+        } else {
+          row.classList.remove('bg-crimson/25', 'border-crimson');
+          row.classList.add('bg-neutral-900/60', 'border-neutral-800');
+        }
       });
     }
 
     function openVideoModal(videoIdKey) {
-      const videoObj = YOUTUBE_VIDEOS.find((v) => v.id === videoIdKey);
-      if (!videoObj) return;
-      state.activeVideoObj = videoObj;
+      const video = YOUTUBE_VIDEOS.find((v) => v.id === videoIdKey);
+      if (!video) return;
 
-      document.getElementById('video-modal-category').textContent = videoObj.category;
-      document.getElementById('video-modal-channel').textContent = `YouTube • ${videoObj.channel} (${videoObj.duration})`;
-      document.getElementById('video-modal-title').textContent = videoObj.title;
-      document.getElementById('video-modal-summary').textContent = videoObj.summary;
-      document.getElementById('video-yt-external').href = `https://www.youtube.com/watch?v=${videoObj.videoId}`;
+      state.activeVideo = video;
+      loadYouTubeIframeAPI();
 
-      const firstCap = videoObj.captions?.[0];
-      document.getElementById('live-dabire-caption').textContent = firstCap
-        ? firstCap.dabire
-        : 'Barâye namâyeŝ e zirnevis e hamzamân e Dabire, video râ paxŝ konid.';
-      document.getElementById('live-english-gloss').textContent = firstCap ? firstCap.gloss : '';
-      document.getElementById('live-english-gloss').classList.toggle('hidden', !state.captionShowGloss);
-      document.getElementById('caption-sync-time').textContent = '00:00';
+      document.getElementById('video-modal-category').textContent = video.category;
+      document.getElementById('video-modal-channel').textContent = `${video.channel} • ${video.duration}`;
+      document.getElementById('video-modal-title').textContent = video.title;
+      document.getElementById('video-modal-summary').textContent = video.summary;
+      document.getElementById('video-yt-external').href = `https://www.youtube.com/watch?v=${video.videoId}`;
 
-      renderVideoTranscript(videoObj);
+      const listEl = document.getElementById('video-transcript-list');
+      listEl.innerHTML = (video.captions || [])
+        .map(
+          (cue, idx) => `
+          <button
+            type="button"
+            data-cue-idx="${idx}"
+            onclick="seekVideoTo(${cue.start})"
+            class="w-full text-left p-2.5 rounded border border-neutral-800 bg-neutral-900/60 hover:border-neutral-600 transition-colors flex items-start gap-3"
+          >
+            <span class="font-mono text-[11px] text-amber-400 shrink-0 pt-0.5">${formatTimeSec(cue.start)}</span>
+            <div class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-semibold text-neutral-100">${cue.dabire}</div>
+              ${cue.gloss ? `<div class="text-[11px] text-neutral-400">${cue.gloss}</div>` : ''}
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      updateCaptionDisplay(0);
+      mountYouTubePlayer(video);
+
+      if (state.captionTimer) clearInterval(state.captionTimer);
+      state.captionTimer = setInterval(() => {
+        if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
+          try {
+            const t = state.ytPlayer.getCurrentTime();
+            updateCaptionDisplay(t);
+          } catch (e) {}
+        }
+      }, 220);
 
       const modal = document.getElementById('video-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+    }
 
-      loadYouTubeIframeAPI();
-      mountYouTubePlayer(videoObj.videoId);
+    function seekVideoTo(seconds) {
+      updateCaptionDisplay(seconds);
+      if (state.ytPlayer && typeof state.ytPlayer.seekTo === 'function') {
+        try {
+          state.ytPlayer.seekTo(seconds, true);
+          state.ytPlayer.playVideo();
+        } catch (e) {}
+      }
     }
 
     function closeVideoModal() {
-      clearInterval(state.captionIntervalId);
+      if (state.captionTimer) {
+        clearInterval(state.captionTimer);
+        state.captionTimer = null;
+      }
       if (state.ytPlayer && typeof state.ytPlayer.destroy === 'function') {
-        try { state.ytPlayer.destroy(); } catch (_) {}
+        try {
+          state.ytPlayer.destroy();
+        } catch (e) {}
         state.ytPlayer = null;
       }
       const mount = document.getElementById('yt-player-mount');
       if (mount) mount.innerHTML = '';
-      state.activeVideoObj = null;
+      state.activeVideo = null;
 
       const modal = document.getElementById('video-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
     }
 
     // =========================================================================
-    // INTERACTIVE ŜATRANJ O MOAMMÂ (WEEKLY PUZZLES VIEW)
+    // ARTICLE MODAL & CHIEF EDITOR WORKFLOW
     // =========================================================================
-    function renderPuzzlesView() {
-      const main = document.getElementById('main-content');
-      main.innerHTML = `
-        <div class="space-y-8">
-          <div class="border-b-2 border-charcoal pb-3 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Baxŝ e Haftegi</span>
-              <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">Ŝatranj o Moammâ</h1>
-            </div>
-            <p class="text-xs sm:text-sm text-muted">Sargarmi ye fekri o tamrin e zabân e Dabire barâye xânandegân e Râdio Irân</p>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- 1. CHESS MATE IN 1 -->
-            <section class="bg-surface border border-hairline rounded-md p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Ŝatranj — Mât dar 1 Harekat</span>
-                  <h2 class="font-editorial font-bold text-lg text-charcoal">Nobat e Sefid ast</h2>
-                </div>
-                <button id="chess-reset" type="button" class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100">
-                  Az Now
-                </button>
-              </div>
-              <p class="text-xs text-muted">Bar ruye mohre ye Sefid kelik konid o sepas xâne ye maqsad râ entexâb konid tâ Ŝâh e Siyâh mât ŝavad.</p>
-
-              <div id="chess-grid" class="grid grid-cols-8 w-full max-w-sm mx-auto border-2 border-charcoal rounded overflow-hidden shadow-sm">
-                <!-- Populated by JS -->
-              </div>
-
-              <div id="chess-feedback" class="text-xs font-semibold min-h-[1.5rem] text-center"></div>
-            </section>
-
-            <!-- 2. 6x6 SUDOKU -->
-            <section class="bg-surface border border-hairline rounded-md p-5 sm:p-6 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Suduko 6×6</span>
-                  <h2 class="font-editorial font-bold text-lg text-charcoal">Adadhâ ye 1 tâ 6 râ jâgozâri konid</h2>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button id="sudoku-check" type="button" class="px-3 py-1.5 rounded text-xs font-bold bg-crimson hover:bg-crimsonDark text-white">Barresi</button>
-                  <button id="sudoku-reset" type="button" class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100">Pâk</button>
-                </div>
-              </div>
-              <p class="text-xs text-muted">Dar har satr, sotun o jadval e 2×3 bâyad adadhâ ye 1 tâ 6 bedune tekrâr qarâr begirand.</p>
-
-              <div id="sudoku-grid" class="grid grid-cols-6 gap-1 w-full max-w-xs mx-auto bg-charcoal p-1.5 rounded shadow-sm">
-                <!-- Populated by JS -->
-              </div>
-
-              <div id="sudoku-feedback" class="text-xs font-semibold min-h-[1.5rem] text-center"></div>
-            </section>
-          </div>
-
-          <!-- 3. DABIRE LOGIC RIDDLE -->
-          <section class="bg-white border border-hairline rounded-md p-5 sm:p-6 space-y-3">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">Moammâ ye Zabâni (Dabire)</span>
-            <h2 class="font-editorial font-bold text-lg text-charcoal">Ân cist ke ŝahrhâ dârad ammâ xâne nadârad, kuhhâ dârad ammâ deraxt nadârad, o âb dârad ammâ mâhi nadârad?</h2>
-            <div class="flex items-center gap-3 pt-1">
-              <button id="riddle-reveal" type="button" class="px-4 py-2 rounded text-xs font-bold bg-charcoal hover:bg-crimson text-white transition-colors">
-                Namâyeŝ e Pâsox
-              </button>
-              <span id="riddle-answer" class="hidden text-sm font-bold text-emerald-700">✓ Pâsox: Naqŝe (Map)!</span>
-            </div>
-          </section>
-        </div>
-      `;
-
-      initChessPuzzle();
-      initSudokuPuzzle();
-      document.getElementById('riddle-reveal')?.addEventListener('click', () => {
-        document.getElementById('riddle-answer')?.classList.toggle('hidden');
-      });
-    }
-
-    function initChessPuzzle() {
-      // Back-rank mate in 1: Black King on g8 (0,6), Black pawns f7(1,5), g7(1,6), h7(1,7), White Rook on a1(7,0) -> a8(0,0) is Checkmate! White King on g1(7,6).
-      const initialBoard = () => ({
-        '0,6': '♚',
-        '1,5': '♟',
-        '1,6': '♟',
-        '1,7': '♟',
-        '7,0': '♖',
-        '7,6': '♔',
-      });
-      let board = initialBoard();
-      state.chessSelected = null;
-      state.chessSolved = false;
-
-      const drawBoard = () => {
-        const grid = document.getElementById('chess-grid');
-        if (!grid) return;
-        let html = '';
-        for (let r = 0; r < 8; r++) {
-          for (let c = 0; c < 8; c++) {
-            const key = `${r},${c}`;
-            const isLight = (r + c) % 2 === 0;
-            const selected = state.chessSelected === key;
-            const piece = board[key] || '';
-            const bg = selected
-              ? 'bg-amber-300'
-              : isLight
-              ? 'bg-[#f0d9b5]'
-              : 'bg-[#b58863]';
-            html += `<button type="button" data-sq="${key}" class="chess-sq ${bg} text-2xl sm:text-3xl leading-none">${piece}</button>`;
-          }
-        }
-        grid.innerHTML = html;
-
-        grid.querySelectorAll('.chess-sq').forEach((sqBtn) => {
-          sqBtn.addEventListener('click', () => {
-            if (state.chessSolved) return;
-            const key = sqBtn.getAttribute('data-sq');
-            const feedback = document.getElementById('chess-feedback');
-
-            if (!state.chessSelected) {
-              if (board[key] === '♖' || board[key] === '♔') {
-                state.chessSelected = key;
-                drawBoard();
-              } else {
-                feedback.innerHTML = '<span class="text-muted">Yeki az mohrehâ ye Sefid (♖ yâ ♔) râ entexâb konid.</span>';
-              }
-              return;
-            }
-
-            if (state.chessSelected === key) {
-              state.chessSelected = null;
-              drawBoard();
-              return;
-            }
-
-            if (state.chessSelected === '7,0' && key === '0,0') {
-              delete board['7,0'];
-              board['0,0'] = '♖';
-              state.chessSelected = null;
-              state.chessSolved = true;
-              drawBoard();
-              feedback.innerHTML = '<span class="text-emerald-700">✓ Âfarin! Ra8# — Kiŝ o Mât dar yek harekat!</span>';
-              showToast('Kiŝ o Mât! Âfarin!');
-            } else {
-              state.chessSelected = null;
-              drawBoard();
-              feedback.innerHTML = '<span class="text-crimson">In harekat mât nemikonad. Râhnamâ: Be radif e âxar (a8) negâh konid!</span>';
-            }
-          });
-        });
-      };
-
-      document.getElementById('chess-reset')?.addEventListener('click', () => {
-        board = initialBoard();
-        state.chessSelected = null;
-        state.chessSolved = false;
-        const feedback = document.getElementById('chess-feedback');
-        if (feedback) feedback.innerHTML = '';
-        drawBoard();
-      });
-
-      drawBoard();
-    }
-
-    function initSudokuPuzzle() {
-      const solution = [
-        [1, 2, 3, 4, 5, 6],
-        [4, 5, 6, 1, 2, 3],
-        [2, 3, 1, 6, 4, 5],
-        [5, 6, 4, 3, 1, 2],
-        [3, 1, 2, 5, 6, 4],
-        [6, 4, 5, 2, 3, 1],
-      ];
-      const puzzle = [
-        [1, 0, 3, 0, 5, 6],
-        [0, 5, 0, 1, 0, 3],
-        [2, 0, 1, 6, 4, 0],
-        [5, 6, 0, 3, 0, 2],
-        [0, 1, 2, 0, 6, 4],
-        [6, 4, 5, 2, 0, 1],
-      ];
-
-      const buildGrid = () => {
-        const grid = document.getElementById('sudoku-grid');
-        if (!grid) return;
-        let html = '';
-        for (let r = 0; r < 6; r++) {
-          for (let c = 0; c < 6; c++) {
-            const val = puzzle[r][c];
-            const thickRight = c === 2 ? 'mr-0.5' : '';
-            const thickBottom = r === 1 || r === 3 ? 'mb-0.5' : '';
-            if (val !== 0) {
-              html += `<div class="aspect-square bg-neutral-200 flex items-center justify-center font-bold text-sm text-charcoal rounded-sm ${thickRight} ${thickBottom}">${val}</div>`;
-            } else {
-              html += `<input type="text" inputmode="numeric" maxlength="1" data-r="${r}" data-c="${c}" class="sudoku-cell aspect-square w-full text-center font-bold text-sm bg-white text-crimson focus:outline-none focus:ring-2 focus:ring-crimson rounded-sm ${thickRight} ${thickBottom}" />`;
-            }
-          }
-        }
-        grid.innerHTML = html;
-      };
-
-      document.getElementById('sudoku-check')?.addEventListener('click', () => {
-        const cells = document.querySelectorAll('.sudoku-cell');
-        const feedback = document.getElementById('sudoku-feedback');
-        let allFilled = true;
-        let allCorrect = true;
-
-        cells.forEach((cell) => {
-          const r = Number(cell.getAttribute('data-r'));
-          const c = Number(cell.getAttribute('data-c'));
-          const v = Number(cell.value.trim());
-          cell.classList.remove('bg-red-100', 'bg-emerald-50');
-          if (!v) {
-            allFilled = false;
-          } else if (v === solution[r][c]) {
-            cell.classList.add('bg-emerald-50');
-          } else {
-            allCorrect = false;
-            cell.classList.add('bg-red-100');
-          }
-        });
-
-        if (allCorrect && allFilled) {
-          feedback.innerHTML = '<span class="text-emerald-700">✓ Âfarin! Jadval e Suduko be dorosti kâmel ŝod!</span>';
-          showToast('Suduko kâmel ŝod!');
-        } else if (!allFilled) {
-          feedback.innerHTML = '<span class="text-amber-700">Lotfan hame ye xânehâ ye xâli râ por konid.</span>';
-        } else {
-          feedback.innerHTML = '<span class="text-crimson">Ba\'zi xânehâ eŝtebâh ast (be rang e qermez neŝân dâde ŝode).</span>';
-        }
-      });
-
-      document.getElementById('sudoku-reset')?.addEventListener('click', () => {
-        buildGrid();
-        const feedback = document.getElementById('sudoku-feedback');
-        if (feedback) feedback.innerHTML = '';
-      });
-
-      buildGrid();
-    }
-
-    // =========================================================================
-    // MAIN CONTENT RENDERER (YOUTUBE VIDEO-FIRST + ARTICLES + SIDEBAR)
-    // =========================================================================
-    function renderMainContent() {
-      const main = document.getElementById('main-content');
-      if (!main) return;
-
-      if (state.activeCategory === 'Ŝatranj o Moammâ' && !state.searchQuery.trim()) {
-        renderPuzzlesView();
-        return;
-      }
-
-      const q = state.searchQuery.trim().toLowerCase();
-
-      // Filter YouTube Videos
-      const categoryVideos = YOUTUBE_VIDEOS.filter((v) => {
-        const catMatch = state.activeCategory === 'Hame' ? v.featured : v.category === state.activeCategory;
-        const qMatch =
-          !q ||
-          v.title.toLowerCase().includes(q) ||
-          v.summary.toLowerCase().includes(q) ||
-          v.category.toLowerCase().includes(q) ||
-          v.channel.toLowerCase().includes(q);
-        return q ? qMatch : catMatch;
-      }).slice(0, 3);
-
-      // Filter Articles
-      const filtered = ARTICLES.filter((a) => {
-        const catMatch = state.activeCategory === 'Hame' || a.category === state.activeCategory;
-        const qMatch =
-          !q ||
-          a.title.toLowerCase().includes(q) ||
-          a.deck.toLowerCase().includes(q) ||
-          a.category.toLowerCase().includes(q);
-        return catMatch && qMatch;
-      });
-
-      const sectionTitle = q
-        ? `Natâyej e Jostoju: "${state.searchQuery}"`
-        : state.activeCategory === 'Hame'
-        ? 'Bargozidehâ ye Emruz — Video o Xabar'
-        : state.activeCategory;
-
-      const approvedCount = ARTICLES.filter((a) => state.statuses[a.id] === 'approved').length;
-      const pendingCount = ARTICLES.filter((a) => state.statuses[a.id] === 'pending').length;
-      const mostRead = [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5);
-
-      const videoShowcaseHTML = categoryVideos.length
-        ? `
-          <section class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">VIDEO • YOUTUBE</span>
-                <h3 class="text-sm font-extrabold text-charcoal">Videohâ ye Bargozide bâ Zirnevis e Dabire</h3>
-              </div>
-              <span class="text-[11px] text-muted">GDPR Click-to-Load • Barâye paxŝ kelik konid</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${categoryVideos.map((v) => `
-                <article
-                  data-vid="${v.id}"
-                  class="video-card group cursor-pointer bg-white border border-hairline rounded-md overflow-hidden hover:border-crimson transition-all shadow-sm flex flex-col"
-                >
-                  <div class="relative aspect-video bg-neutral-900 overflow-hidden">
-                    <img
-                      src="https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg"
-                      alt="${v.title}"
-                      loading="lazy"
-                      onerror="this.src='https://placehold.co/640x360/1A1A1A/FFFFFF?text=YouTube+Video'"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-                      <div class="w-12 h-12 rounded-full bg-crimson/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg>
-                      </div>
-                    </div>
-                    <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/80 text-amber-300 text-[10px] font-bold">
-                      CC Dabire
-                    </span>
-                    <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] font-mono">
-                      ${v.duration}
-                    </span>
-                  </div>
-                  <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2">
-                    <div>
-                      <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-crimson mb-1">
-                        <span>${v.category}</span>
-                        <span class="text-muted font-medium normal-case">${v.channel}</span>
-                      </div>
-                      <h4 class="font-editorial font-bold text-sm text-charcoal group-hover:text-crimson leading-snug line-clamp-2">
-                        ${v.title}
-                      </h4>
-                    </div>
-                    <p class="text-xs text-muted line-clamp-2 leading-relaxed">${v.summary}</p>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          </section>
-        `
-        : '';
-
-      const heroArticle = filtered[0];
-      const restArticles = filtered.slice(1);
-
-      const articlesHTML = filtered.length
-        ? `
-          <!-- Lead / Hero Article -->
-          <article
-            data-article-id="${heroArticle.id}"
-            class="article-card editorial-link cursor-pointer bg-white border border-hairline rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12 hover:border-neutral-400 transition-colors"
-          >
-            <div class="md:col-span-6">
-              ${renderArticleVisualHTML(heroArticle, 'h-56 md:h-full min-h-[14rem]', true)}
-            </div>
-            <div class="md:col-span-6 p-5 flex flex-col justify-between space-y-3">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${heroArticle.category}</span>
-                  ${getStatusBadgeHTML(state.statuses[heroArticle.id], true)}
-                </div>
-                <h2 class="editorial-headline font-editorial font-bold text-xl sm:text-2xl text-charcoal leading-snug transition-colors">
-                  ${heroArticle.title}
-                </h2>
-                <p class="text-xs sm:text-sm text-muted leading-relaxed">${heroArticle.deck}</p>
-              </div>
-              <div class="pt-3 border-t border-hairline flex items-center justify-between text-[11px] text-muted">
-                <span class="font-medium text-charcoal">${heroArticle.author}</span>
-                <span>${heroArticle.shortTime}</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Remaining Articles Grid -->
-          ${restArticles.length ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              ${restArticles.map((art) => `
-                <article
-                  data-article-id="${art.id}"
-                  class="article-card editorial-link cursor-pointer bg-white border border-hairline rounded-md overflow-hidden flex flex-col hover:border-neutral-400 transition-colors"
-                >
-                  ${renderArticleVisualHTML(art, 'h-40', true)}
-                  <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-crimson">${art.category}</span>
-                        ${getStatusBadgeHTML(state.statuses[art.id], true)}
-                      </div>
-                      <h3 class="editorial-headline font-editorial font-bold text-base text-charcoal leading-snug transition-colors">
-                        ${art.title}
-                      </h3>
-                      <p class="text-xs text-muted line-clamp-2 leading-relaxed">${art.deck}</p>
-                    </div>
-                    <div class="pt-2.5 border-t border-hairline flex items-center justify-between text-[11px] text-muted">
-                      <span>${art.shortTime}</span>
-                      <span class="font-semibold text-crimson">Bexânid →</span>
-                    </div>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
-          ` : ''}
-        `
-        : `
-          <div class="bg-surface border border-hairline rounded-md p-8 text-center space-y-2">
-            <p class="font-editorial font-bold text-charcoal">Hic matlabi peydâ naŝod.</p>
-            <p class="text-xs text-muted">Vâĵe ye digari râ jostoju konid yâ baxŝ e "Hame" râ entexâb konid.</p>
-          </div>
-        `;
-
-      main.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Main Left Column -->
-          <div class="lg:col-span-8 space-y-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-charcoal pb-2.5">
-              <h2 class="text-sm font-extrabold uppercase tracking-wider text-charcoal">${sectionTitle}</h2>
-              <span class="text-xs text-muted">${categoryVideos.length} video • ${filtered.length} matâleb</span>
-            </div>
-
-            ${videoShowcaseHTML}
-
-            <div class="space-y-5">
-              ${articlesHTML}
-            </div>
-          </div>
-
-          <!-- Right Sidebar -->
-          <aside class="lg:col-span-4 space-y-6">
-            <!-- 1. Chief Editor Status Card -->
-            <section class="bg-surface border border-hairline rounded-md p-5 space-y-3">
-              <div class="flex items-center justify-between border-b border-hairline pb-2.5">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Miz e Sardabir</h3>
-                <span class="text-[11px] font-semibold text-crimson">Jalâl Maleki</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 text-center">
-                <div class="bg-white border border-hairline rounded p-2.5">
-                  <div class="text-xl font-black text-emerald-700">${approvedCount}</div>
-                  <div class="text-[10px] font-bold uppercase text-muted">Ta'yid-ŝode</div>
-                </div>
-                <div class="bg-white border border-hairline rounded p-2.5">
-                  <div class="text-xl font-black text-amber-600">${pendingCount}</div>
-                  <div class="text-[10px] font-bold uppercase text-muted">Dar Entezâr</div>
-                </div>
-              </div>
-              <p class="text-[11px] text-muted leading-relaxed">
-                Bar ruye har xabar kelik konid tâ dar panjere ye xândan ân râ ta'yid yâ virâyeŝ konid.
-              </p>
-            </section>
-
-            <!-- 2. Most Read -->
-            <section class="bg-white border border-hairline rounded-md p-5 space-y-3">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal border-b-2 border-crimson pb-2">
-                Porbâzdidtarin
-              </h3>
-              <ol class="divide-y divide-hairline">
-                ${mostRead.map((art, idx) => `
-                  <li class="py-2.5 first:pt-1 last:pb-0">
-                    <button
-                      type="button"
-                      data-article-id="${art.id}"
-                      class="article-card editorial-link w-full text-left flex items-start gap-3"
-                    >
-                      <span class="font-editorial font-black text-xl text-crimson/80 leading-none mt-0.5">${idx + 1}</span>
-                      <div>
-                        <div class="editorial-headline font-editorial font-bold text-xs sm:text-[13px] text-charcoal leading-snug">
-                          ${art.title}
-                        </div>
-                        <div class="text-[10px] text-muted mt-1">${art.category} • ${art.shortTime}</div>
-                      </div>
-                    </button>
-                  </li>
-                `).join('')}
-              </ol>
-            </section>
-
-            <!-- 3. Weekly Puzzles Quick Launch -->
-            <section class="bg-charcoal text-white rounded-md p-5 space-y-3">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Haftegi</span>
-              <h3 class="font-editorial font-bold text-base">Ŝatranj, Suduko o Moammâ</h3>
-              <p class="text-xs text-neutral-300 leading-relaxed">
-                Mât dar yek harekat dar ŝatranj, jadval e Suduko 6×6 o moammâ ye zabâni e in hafte râ emtehân konid.
-              </p>
-              <button
-                type="button"
-                id="sidebar-launch-puzzles"
-                class="w-full py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold transition-colors"
-              >
-                Vorud be Baxŝ e Moammâhâ →
-              </button>
-            </section>
-          </aside>
-        </div>
-      `;
-
-      // Attach video card listeners
-      document.querySelectorAll('.video-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          openVideoModal(card.getAttribute('data-vid'));
-        });
-      });
-
-      // Attach article card listeners
-      document.querySelectorAll('.article-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          openArticleModal(Number(card.getAttribute('data-article-id')));
-        });
-      });
-
-      // Sidebar puzzle button
-      document.getElementById('sidebar-launch-puzzles')?.addEventListener('click', () => {
-        state.activeCategory = 'Ŝatranj o Moammâ';
-        state.searchQuery = '';
-        const searchInput = document.getElementById('search-input');
-        if (searchInput) searchInput.value = '';
-        renderNavigation();
-        renderMainContent();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    // =========================================================================
-    // ARTICLE READER MODAL + CHIEF EDITOR CONTROLS
-    // =========================================================================
-    function updateModalStatusUI(articleId) {
-      const status = state.statuses[articleId] || 'pending';
-      const note = state.notes[articleId] || '';
-
-      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHTML(status, true);
-      document.getElementById('editor-status-badge').innerHTML = getStatusBadgeHTML(status, false);
-
-      const savedNoteBox = document.getElementById('saved-note-display');
-      const savedNoteText = document.getElementById('saved-note-text');
-      if (note) {
-        savedNoteText.textContent = note;
-        savedNoteBox.classList.remove('hidden');
-      } else {
-        savedNoteBox.classList.add('hidden');
-      }
+    function renderModalVisual(article) {
+      const container = document.getElementById('modal-visual');
+      if (!container) return;
+      container.innerHTML = renderArticleVisual(article, 'aspect-video');
     }
 
     function openArticleModal(articleId) {
       const article = ARTICLES.find((a) => a.id === articleId);
       if (!article) return;
-      state.activeArticleId = articleId;
+
+      state.activeModalArticleId = articleId;
+      const ed = getArticleEditorial(article);
 
       document.getElementById('modal-category').textContent = article.category;
+      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHtml(ed.status);
       document.getElementById('modal-headline').textContent = article.title;
       document.getElementById('modal-deck').textContent = article.deck;
       document.getElementById('modal-author').textContent = article.author;
       document.getElementById('modal-time').textContent = article.time;
-      document.getElementById('modal-visual').innerHTML = renderArticleVisualHTML(article, 'h-60 sm:h-72', true);
-      document.getElementById('modal-body').innerHTML = article.body.map((p) => `<p>${p}</p>`).join('');
-      document.getElementById('revision-box').classList.add('hidden');
-      document.getElementById('revision-textarea').value = state.notes[articleId] || '';
 
-      updateModalStatusUI(articleId);
+      renderModalVisual(article);
+
+      const bodyContainer = document.getElementById('modal-body');
+      bodyContainer.innerHTML = (article.body || [])
+        .map((para) => `<p>${para}</p>`)
+        .join('');
+
+      syncEditorPanel(article);
 
       const modal = document.getElementById('article-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.classList.add('overflow-hidden');
+    }
+
+    function syncEditorPanel(article) {
+      const ed = getArticleEditorial(article);
+      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHtml(ed.status);
+      document.getElementById('editor-status-badge').innerHTML = getStatusBadgeHtml(ed.status);
+
+      const noteDisplay = document.getElementById('saved-note-display');
+      const noteText = document.getElementById('saved-note-text');
+      if (ed.note) {
+        noteText.textContent = ed.note;
+        noteDisplay.classList.remove('hidden');
+      } else {
+        noteDisplay.classList.add('hidden');
+      }
+    }
+
+    function updateArticleStatus(status, note = null) {
+      const id = state.activeModalArticleId;
+      if (!id) return;
+      const existing = state.editorState[id] || {};
+      state.editorState[id] = {
+        status,
+        note: note !== null ? note : existing.note || '',
+      };
+      localStorage.setItem('radioiran_editor_v2', JSON.stringify(state.editorState));
+      const article = ARTICLES.find((a) => a.id === id);
+      if (article) syncEditorPanel(article);
+      renderApp();
     }
 
     function closeArticleModal() {
-      state.activeArticleId = null;
+      state.activeModalArticleId = null;
+      document.getElementById('revision-box').classList.add('hidden');
       const modal = document.getElementById('article-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      document.body.classList.remove('overflow-hidden');
     }
 
     // =========================================================================
-    // LIVE RADIO AUDIO PLAYER
+    // INTERACTIVE PUZZLES VIEW (ŜATRANJ O MOAMMÂ)
     // =========================================================================
-    function renderAudioChannels() {
-      const wrap = document.getElementById('audio-channels');
-      if (!wrap) return;
-      wrap.innerHTML = AUDIO_CHANNELS.map((ch, idx) => `
-        <button
-          type="button"
-          data-ch="${idx}"
-          class="px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
-            idx === state.audioChannelIndex
-              ? 'bg-crimson text-white'
-              : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
-          }"
-        >
-          ${ch.title.split(':')[0]}
-        </button>
-      `).join('');
+    function handleChessSquareClick(r, c) {
+      const puzzle = CHESS_PUZZLES[state.chessIndex];
+      if (state.chessSolved) return;
 
-      wrap.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.audioChannelIndex = Number(btn.getAttribute('data-ch'));
-          state.audioSeconds = 0;
-          updateAudioUI();
-          renderAudioChannels();
-          showToast(`Entexâb ŝod: ${AUDIO_CHANNELS[state.audioChannelIndex].title}`);
-        });
-      });
-    }
+      const piece = puzzle.board[r][c];
+      const isWhitePiece = piece && piece === piece.toUpperCase();
 
-    function updateAudioUI() {
-      const ch = AUDIO_CHANNELS[state.audioChannelIndex];
-      document.getElementById('audio-type-badge').textContent = ch.badge;
-      document.getElementById('audio-title').textContent = ch.title;
-      document.getElementById('audio-status-text').textContent = state.audioPlaying
-        ? 'Dar hâl e paxŝ...'
-        : 'Motevaqqef ŝode';
-      document.getElementById('audio-timer').textContent = formatTime(state.audioSeconds);
-      document.getElementById('icon-play').classList.toggle('hidden', state.audioPlaying);
-      document.getElementById('icon-pause').classList.toggle('hidden', !state.audioPlaying);
-      document.getElementById('audio-eq').classList.toggle('eq-playing', state.audioPlaying);
-    }
-
-    function toggleAudioPlayback() {
-      state.audioPlaying = !state.audioPlaying;
-      clearInterval(state.audioTimerId);
-      if (state.audioPlaying) {
-        state.audioTimerId = setInterval(() => {
-          state.audioSeconds += 1;
-          const tEl = document.getElementById('audio-timer');
-          if (tEl) tEl.textContent = formatTime(state.audioSeconds);
-        }, 1000);
+      if (!state.chessSelected) {
+        if (isWhitePiece) {
+          state.chessSelected = [r, c];
+          renderApp();
+        }
+        return;
       }
-      updateAudioUI();
+
+      const [sr, sc] = state.chessSelected;
+      if (sr === r && sc === c) {
+        state.chessSelected = null;
+        renderApp();
+        return;
+      }
+
+      if (
+        sr === puzzle.solutionFrom[0] &&
+        sc === puzzle.solutionFrom[1] &&
+        r === puzzle.solutionTo[0] &&
+        c === puzzle.solutionTo[1]
+      ) {
+        state.chessSolved = true;
+        state.chessSelected = null;
+        showToast(puzzle.solvedMessage);
+        renderApp();
+      } else if (isWhitePiece) {
+        state.chessSelected = [r, c];
+        renderApp();
+      } else {
+        state.chessSelected = null;
+        showToast('In harekat mât nemikonad — dobâre talâŝ konid!');
+        renderApp();
+      }
+    }
+
+    function renderPuzzlesView() {
+      const puzzle = CHESS_PUZZLES[state.chessIndex];
+      const displayBoard = puzzle.board.map((row) => [...row]);
+      if (state.chessSolved) {
+        const [fr, fc] = puzzle.solutionFrom;
+        const [tr, tc] = puzzle.solutionTo;
+        displayBoard[tr][tc] = displayBoard[fr][fc];
+        displayBoard[fr][fc] = '';
+      }
+
+      let boardHtml = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const isLight = (r + c) % 2 === 0;
+          const isSelected = state.chessSelected && state.chessSelected[0] === r && state.chessSelected[1] === c;
+          const piece = displayBoard[r][c];
+          const glyph = piece ? PIECE_GLYPHS[piece] : '';
+          const bgClass = isSelected
+            ? 'bg-amber-300 ring-2 ring-crimson'
+            : isLight
+            ? 'bg-[#f0d9b5] hover:bg-amber-200'
+            : 'bg-[#b58863] hover:bg-amber-600/80';
+
+          boardHtml += `
+            <div
+              onclick="handleChessSquareClick(${r}, ${c})"
+              class="chess-sq text-2xl sm:text-3xl ${bgClass}"
+            >
+              ${glyph}
+            </div>
+          `;
+        }
+      }
+
+      // 4x4 Sudoku
+      let sudokuComplete = true;
+      let sudokuAllCorrect = true;
+      let sudokuHtml = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const isGiven = SUDOKU_PUZZLE.given[r][c] !== 0;
+          const val = state.sudokuGrid[r][c];
+          if (val === 0) sudokuComplete = false;
+          if (val !== SUDOKU_PUZZLE.solution[r][c]) sudokuAllCorrect = false;
+          const borderRight = c === 1 ? 'border-r-2 border-r-charcoal' : 'border-r border-r-hairline';
+          const borderBottom = r === 1 ? 'border-b-2 border-b-charcoal' : 'border-b border-b-hairline';
+
+          sudokuHtml += `
+            <button
+              type="button"
+              ${isGiven ? 'disabled' : `onclick="cycleSudokuCell(${r}, ${c})"`}
+              class="aspect-square flex items-center justify-center text-lg font-extrabold ${borderRight} ${borderBottom} ${
+                isGiven
+                  ? 'bg-surface text-charcoal cursor-default'
+                  : val === 0
+                  ? 'bg-white text-muted hover:bg-amber-50'
+                  : val === SUDOKU_PUZZLE.solution[r][c]
+                  ? 'bg-emerald-50 text-emerald-800'
+                  : 'bg-red-50 text-crimson'
+              }"
+            >
+              ${val === 0 ? '·' : val}
+            </button>
+          `;
+        }
+      }
+
+      const riddle = LOGIC_RIDDLES[state.riddleIndex];
+
+      return `
+        <div class="space-y-8">
+          <div class="border-b-2 border-crimson pb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Sargarmi o Fekr</span>
+              <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">Ŝatranj o Moammâ ye Haftegi</h1>
+            </div>
+            <p class="text-xs text-muted">Tamrin e zehn bâ moammâhâ ye ŝatranj, suduko o cistânhâ ye Dabire</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Chess Column -->
+            <div class="lg:col-span-6 bg-surface border border-hairline rounded-md p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-editorial font-bold text-lg text-charcoal">${puzzle.title}</h2>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-charcoal text-white">
+                  ${state.chessIndex + 1} / ${CHESS_PUZZLES.length}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-muted">${puzzle.prompt}</p>
+
+              <div class="max-w-sm mx-auto grid grid-cols-8 border-2 border-charcoal rounded overflow-hidden shadow">
+                ${boardHtml}
+              </div>
+
+              ${
+                state.chessSolved
+                  ? `<div class="p-3 rounded bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">✓ ${puzzle.solvedMessage}</div>`
+                  : ''
+              }
+              ${
+                state.chessShowHint && !state.chessSolved
+                  ? `<div class="p-3 rounded bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>Râhnamâ:</strong> ${puzzle.hint}</div>`
+                  : ''
+              }
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onclick="state.chessShowHint = !state.chessShowHint; renderApp();"
+                  class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100"
+                >
+                  Râhnamâ
+                </button>
+                <button
+                  type="button"
+                  onclick="state.chessSolved = false; state.chessSelected = null; state.chessShowHint = false; renderApp();"
+                  class="px-3 py-1.5 rounded text-xs font-semibold bg-white border border-hairline hover:bg-neutral-100"
+                >
+                  Az Now
+                </button>
+                <button
+                  type="button"
+                  onclick="state.chessIndex = (state.chessIndex + 1) % CHESS_PUZZLES.length; state.chessSolved = false; state.chessSelected = null; state.chessShowHint = false; renderApp();"
+                  class="px-3 py-1.5 rounded text-xs font-bold bg-crimson text-white hover:bg-crimsonDark ml-auto"
+                >
+                  Moammâ ye Ba'di →
+                </button>
+              </div>
+            </div>
+
+            <!-- Sudoku & Logic Riddle Column -->
+            <div class="lg:col-span-6 space-y-6">
+              <!-- Mini Sudoku -->
+              <div class="bg-surface border border-hairline rounded-md p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-editorial font-bold text-lg text-charcoal">Suduko ye 4×4</h2>
+                  <button
+                    type="button"
+                    onclick="state.sudokuGrid = SUDOKU_PUZZLE.given.map(r => [...r]); renderApp();"
+                    class="text-xs font-semibold text-crimson hover:underline"
+                  >
+                    Pâk kardan
+                  </button>
+                </div>
+                <p class="text-xs text-muted">Ruye xânehâ ye xâli kelik konid tâ adadhâ ye 1 tâ 4 dar har satr, sotun o morabba' tekrâr naŝavand.</p>
+                <div class="max-w-[14rem] mx-auto grid grid-cols-4 border-2 border-charcoal rounded overflow-hidden">
+                  ${sudokuHtml}
+                </div>
+                ${
+                  sudokuComplete && sudokuAllCorrect
+                    ? `<div class="p-2.5 rounded bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 text-center">✓ Âfarin! Jadval e Suduko kâmel o dorost hal ŝod!</div>`
+                    : ''
+                }
+              </div>
+
+              <!-- Logic Riddle -->
+              <div class="bg-surface border border-hairline rounded-md p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-editorial font-bold text-lg text-charcoal">Cistân o Moammâ ye Manteqi</h2>
+                  <button
+                    type="button"
+                    onclick="state.riddleIndex = (state.riddleIndex + 1) % LOGIC_RIDDLES.length; state.riddleChoice = null; renderApp();"
+                    class="text-xs font-semibold text-crimson hover:underline"
+                  >
+                    Cistân e Ba'di →
+                  </button>
+                </div>
+                <p class="font-editorial text-sm text-charcoal leading-relaxed">${riddle.question}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  ${riddle.options
+                    .map((opt, idx) => {
+                      const picked = state.riddleChoice === idx;
+                      const isCorrect = idx === riddle.answerIndex;
+                      let cls = 'bg-white border-hairline hover:border-charcoal text-charcoal';
+                      if (picked && isCorrect) cls = 'bg-emerald-700 border-emerald-700 text-white';
+                      else if (picked && !isCorrect) cls = 'bg-crimson border-crimson text-white';
+                      return `
+                        <button
+                          type="button"
+                          onclick="state.riddleChoice = ${idx}; renderApp();"
+                          class="px-3 py-2 rounded border text-xs font-semibold text-left transition-colors ${cls}"
+                        >
+                          ${opt}
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+                ${
+                  state.riddleChoice !== null
+                    ? `<div class="p-3 rounded bg-white border border-hairline text-xs text-muted">${riddle.explanation}</div>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function cycleSudokuCell(r, c) {
+      state.sudokuGrid[r][c] = (state.sudokuGrid[r][c] + 1) % 5;
+      renderApp();
     }
 
     // =========================================================================
-    // INITIALIZE APPLICATION
+    // MAIN PAGE RENDERER
     // =========================================================================
-    function initApp() {
-      renderNavigation();
-      renderBreakingNews();
-      renderAudioChannels();
-      updateAudioUI();
-      renderMainContent();
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
 
-      // Auto-rotate breaking news every 6s
+      desktopNav.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat && !state.searchQuery;
+        return `
+          <li class="shrink-0">
+            <button
+              type="button"
+              onclick="selectCategory(${JSON.stringify(cat).replace(/"/g, '&quot;')})"
+              class="px-3 py-3 text-xs font-bold tracking-tight border-b-2 transition-colors whitespace-nowrap ${
+                active
+                  ? 'border-crimson text-crimson'
+                  : 'border-transparent text-charcoal hover:text-crimson'
+              }"
+            >
+              ${cat}
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.activeCategory === cat && !state.searchQuery;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory(${JSON.stringify(cat).replace(/"/g, '&quot;')}); document.getElementById('mobile-nav').classList.add('hidden');"
+            class="block w-full text-left px-3 py-2 rounded text-xs font-bold ${
+              active ? 'bg-crimson text-white' : 'text-charcoal hover:bg-surface'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const footerLinks = document.getElementById('footer-links');
+      footerLinks.innerHTML = CATEGORIES.filter((c) => c !== 'Hame')
+        .map(
+          (cat) => `
+          <li>
+            <button
+              type="button"
+              onclick="selectCategory(${JSON.stringify(cat).replace(/"/g, '&quot;')}); window.scrollTo({ top: 0, behavior: 'smooth' });"
+              class="hover:text-white transition-colors text-left"
+            >
+              ${cat}
+            </button>
+          </li>
+        `
+        )
+        .join('');
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      state.searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      if (searchInput) searchInput.value = '';
+      if (searchClear) searchClear.classList.add('hidden');
+      renderApp();
+    }
+
+    function renderArticleCard(article, compact = false) {
+      const ed = getArticleEditorial(article);
+      return `
+        <article
+          onclick="openArticleModal(${article.id})"
+          class="editorial-link cursor-pointer bg-white border border-hairline rounded-md overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between"
+        >
+          <div>
+            ${renderArticleVisual(article, 'aspect-video')}
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${article.category}</span>
+                ${getStatusBadgeHtml(ed.status)}
+              </div>
+              <h3 class="editorial-headline font-editorial font-bold ${compact ? 'text-sm' : 'text-base'} leading-snug text-charcoal transition-colors">
+                ${article.title}
+              </h3>
+              ${compact ? '' : `<p class="text-xs text-muted leading-relaxed line-clamp-2">${article.deck}</p>`}
+            </div>
+          </div>
+          <div class="px-4 py-2.5 bg-surface/60 border-t border-hairline flex items-center justify-between text-[11px] text-muted">
+            <span>${article.shortTime}</span>
+            <span>${article.views} bâzdid</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMainContent() {
+      const main = document.getElementById('main-content');
+
+      // 1. Search results view
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchedVideos = YOUTUBE_VIDEOS.filter(
+          (v) =>
+            v.title.toLowerCase().includes(q) ||
+            v.summary.toLowerCase().includes(q) ||
+            v.category.toLowerCase().includes(q) ||
+            (v.captions || []).some((c) => c.dabire.toLowerCase().includes(q))
+        );
+        const matchedArticles = ARTICLES.filter(
+          (a) =>
+            a.title.toLowerCase().includes(q) ||
+            a.deck.toLowerCase().includes(q) ||
+            a.category.toLowerCase().includes(q) ||
+            (a.body || []).some((p) => p.toLowerCase().includes(q))
+        );
+
+        main.innerHTML = `
+          <div class="space-y-8">
+            <div class="border-b border-hairline pb-3 flex items-center justify-between">
+              <h1 class="font-editorial font-bold text-xl sm:text-2xl text-charcoal">
+                Natâyej e Jostoju barâye: «${state.searchQuery}»
+              </h1>
+              <span class="text-xs text-muted">${matchedVideos.length + matchedArticles.length} natije</span>
+            </div>
+
+            ${
+              matchedVideos.length
+                ? `
+              <section class="space-y-4">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-crimson">Videohâ ye YouTube (${matchedVideos.length})</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${matchedVideos.map((v) => renderVideoCard(v)).join('')}
+                </div>
+              </section>`
+                : ''
+            }
+
+            ${
+              matchedArticles.length
+                ? `
+              <section class="space-y-4">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-crimson">Xabarhâ o Maqâlât (${matchedArticles.length})</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${matchedArticles.map((a) => renderArticleCard(a)).join('')}
+                </div>
+              </section>`
+                : ''
+            }
+
+            ${
+              !matchedVideos.length && !matchedArticles.length
+                ? `<div class="p-10 text-center bg-surface border border-hairline rounded-md text-sm text-muted">Hic matlaabi bâ in ebârat peydâ naŝod.</div>`
+                : ''
+            }
+          </div>
+        `;
+        return;
+      }
+
+      // 2. Interactive Chess & Puzzles tab
+      if (state.activeCategory === 'Ŝatranj o Moammâ') {
+        main.innerHTML = renderPuzzlesView();
+        return;
+      }
+
+      // 3. Specific Category View (Video-First default: 1-3 curated YouTube videos + category articles)
+      if (state.activeCategory !== 'Hame') {
+        const catVideos = YOUTUBE_VIDEOS.filter((v) => v.category === state.activeCategory).slice(0, 3);
+        const catArticles = ARTICLES.filter((a) => a.category === state.activeCategory);
+
+        main.innerHTML = `
+          <div class="space-y-8">
+            <div class="border-b-2 border-crimson pb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Baxŝ e Extesâsi</span>
+                <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">${state.activeCategory}</h1>
+              </div>
+              <span class="text-xs text-muted">${catVideos.length} video • ${catArticles.length} maqâle</span>
+            </div>
+
+            ${
+              catVideos.length
+                ? `
+              <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-xs font-extrabold uppercase tracking-wider text-charcoal flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                    Videohâ ye Bargozide bâ Zirnevis e Dabire
+                  </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-${Math.min(3, catVideos.length)} gap-6">
+                  ${catVideos.map((v) => renderVideoCard(v)).join('')}
+                </div>
+              </section>`
+                : ''
+            }
+
+            ${
+              catArticles.length
+                ? `
+              <section class="space-y-4">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Gozâreŝhâ o Matâleb</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  ${catArticles.map((a) => renderArticleCard(a)).join('')}
+                </div>
+              </section>`
+                : ''
+            }
+          </div>
+        `;
+        return;
+      }
+
+      // 4. Home Page ("Hame"): Lead Editorial Grid + YouTube Video-First Showcase + Section Spotlights
+      const leadArticle = ARTICLES[0];
+      const secondaryArticles = ARTICLES.slice(1, 5);
+      const remainingArticles = ARTICLES.slice(5);
+      const featuredVideos = YOUTUBE_VIDEOS.filter((v) => v.featured).slice(0, 3);
+      const mostRead = [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5);
+
+      const approvedCount = ARTICLES.filter((a) => getArticleEditorial(a).status === 'approved').length;
+      const pendingCount = ARTICLES.filter((a) => getArticleEditorial(a).status === 'pending').length;
+
+      main.innerHTML = `
+        <div class="space-y-10">
+          <!-- TOP EDITORIAL GRID -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-hairline">
+            <!-- Lead Story (7 cols) -->
+            <div class="lg:col-span-7">
+              <article
+                onclick="openArticleModal(${leadArticle.id})"
+                class="editorial-link cursor-pointer bg-white border border-hairline rounded-md overflow-hidden hover:shadow-md transition-shadow h-full flex flex-col justify-between"
+              >
+                <div>
+                  ${renderArticleVisual(leadArticle, 'aspect-video')}
+                  <div class="p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">${leadArticle.category}</span>
+                      ${getStatusBadgeHtml(getArticleEditorial(leadArticle).status)}
+                    </div>
+                    <h1 class="editorial-headline font-editorial font-black text-2xl sm:text-3xl leading-snug text-charcoal transition-colors">
+                      ${leadArticle.title}
+                    </h1>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                      ${leadArticle.deck}
+                    </p>
+                  </div>
+                </div>
+                <div class="px-5 sm:px-6 py-3 bg-surface border-t border-hairline flex items-center justify-between text-xs text-muted">
+                  <span class="font-semibold text-charcoal">${leadArticle.author}</span>
+                  <span>${leadArticle.shortTime}</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Secondary 2x2 Stories (5 cols) -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              ${secondaryArticles
+                .map((art) => {
+                  const ed = getArticleEditorial(art);
+                  return `
+                    <article
+                      onclick="openArticleModal(${art.id})"
+                      class="editorial-link cursor-pointer p-4 bg-white border border-hairline rounded-md hover:border-crimson/50 transition-colors flex flex-col justify-between gap-2"
+                    >
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${art.category}</span>
+                          ${getStatusBadgeHtml(ed.status)}
+                        </div>
+                        <h2 class="editorial-headline font-editorial font-bold text-sm sm:text-base leading-snug text-charcoal transition-colors">
+                          ${art.title}
+                        </h2>
+                        <p class="text-xs text-muted line-clamp-2 leading-relaxed">${art.deck}</p>
+                      </div>
+                      <div class="text-[11px] text-muted flex items-center justify-between pt-1">
+                        <span>${art.shortTime}</span>
+                        <span>${art.views} bâzdid</span>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          </section>
+
+          <!-- YOUTUBE VIDEO-FIRST SHOWCASE WITH DABIRE CAPTIONS -->
+          <section class="bg-neutral-950 text-white rounded-lg p-5 sm:p-7 border border-neutral-800 space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-3 border-b border-neutral-800 pb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-crimson live-dot"></span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Tamâŝâ o Yâdgiri bâ Dabire</span>
+                </div>
+                <h2 class="font-editorial font-bold text-xl sm:text-2xl text-white mt-1">
+                  Videohâ ye Bargozide bâ Zirnevis e Hamzamân e Dabire
+                </h2>
+              </div>
+              <p class="text-xs text-neutral-400 max-w-md">
+                Ruye har video kelik konid tâ hamzamân bâ ŝenidan e Fârsi, zirnevis e Dabire râ niz bexânid.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${featuredVideos.map((v) => renderVideoCard(v)).join('')}
+            </div>
+          </section>
+
+          <!-- LATEST ARTICLES + SIDEBAR -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 space-y-5">
+              <div class="border-b-2 border-charcoal pb-2 flex items-center justify-between">
+                <h2 class="font-editorial font-bold text-lg sm:text-xl text-charcoal">Tâzetarin Gozâreŝhâ o Maqâlât</h2>
+                <span class="text-xs text-muted">${ARTICLES.length} matlaab</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${remainingArticles.map((a) => renderArticleCard(a)).join('')}
+              </div>
+            </div>
+
+            <!-- Sidebar: Most Read + Editorial Queue + Puzzles Teaser -->
+            <aside class="lg:col-span-4 space-y-6">
+              <!-- Chief Editor Queue Status -->
+              <div class="p-5 bg-surface border border-hairline rounded-md space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal border-b border-hairline pb-2">
+                  Vaz'iyat e Tahririye (Sardabir)
+                </h3>
+                <div class="grid grid-cols-2 gap-3 text-center">
+                  <div class="p-3 bg-white rounded border border-hairline">
+                    <div class="text-xl font-black text-emerald-700">${approvedCount}</div>
+                    <div class="text-[11px] font-semibold text-muted mt-0.5">Ta'yidŝode</div>
+                  </div>
+                  <div class="p-3 bg-white rounded border border-hairline">
+                    <div class="text-xl font-black text-amber-600">${pendingCount}</div>
+                    <div class="text-[11px] font-semibold text-muted mt-0.5">Dar Entezâr</div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-muted leading-relaxed">
+                  Ruye har maqâle kelik konid tâ dar panjere ye Sardabir ân râ ta'yid yâ virâyeŝ konid.
+                </p>
+              </div>
+
+              <!-- Interactive Puzzles Teaser -->
+              <div class="p-5 bg-charcoal text-white rounded-md space-y-3">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-crimson text-white">
+                  Haftegi
+                </span>
+                <h3 class="font-editorial font-bold text-lg">Ŝatranj, Suduko o Cistân</h3>
+                <p class="text-xs text-neutral-300 leading-relaxed">
+                  Moammâ ye mât dar yek harekat, jadval e Suduko o cistân e in hafte râ emtehân konid.
+                </p>
+                <button
+                  type="button"
+                  onclick="selectCategory('Ŝatranj o Moammâ'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+                  class="w-full py-2 rounded bg-white hover:bg-amber-300 text-charcoal text-xs font-extrabold transition-colors"
+                >
+                  Vorud be Ŝatranj o Moammâ →
+                </button>
+              </div>
+
+              <!-- Most Read -->
+              <div class="p-5 bg-white border border-hairline rounded-md space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-crimson border-b border-hairline pb-2">
+                  Porxândetarin Xabarhâ
+                </h3>
+                <ol class="divide-y divide-hairline">
+                  ${mostRead
+                    .map(
+                      (item, i) => `
+                    <li class="py-2.5 first:pt-0 last:pb-0">
+                      <button
+                        type="button"
+                        onclick="openArticleModal(${item.id})"
+                        class="group flex items-start gap-3 text-left"
+                      >
+                        <span class="font-editorial font-black text-lg text-crimson/80 leading-none pt-0.5">${i + 1}</span>
+                        <span class="text-xs font-bold text-charcoal group-hover:text-crimson group-hover:underline leading-snug">
+                          ${item.title}
+                        </span>
+                      </button>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ol>
+              </div>
+            </aside>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      renderNavigation();
+      renderMainContent();
+    }
+
+    // =========================================================================
+    // BREAKING NEWS TICKER & AUDIO PLAYER CONTROLS
+    // =========================================================================
+    function renderBreakingTicker() {
+      if (!BREAKING_NEWS.length) return;
+      const item = BREAKING_NEWS[state.breakingIndex % BREAKING_NEWS.length];
+      const el = document.getElementById('breaking-headline');
+      if (el) {
+        el.textContent = item.text;
+        el.onclick = () => openArticleModal(item.articleId);
+      }
+    }
+
+    let audioInterval = null;
+    function renderAudioChannels() {
+      const container = document.getElementById('audio-channels');
+      container.innerHTML = AUDIO_CHANNELS.map((ch) => {
+        const active = state.activeChannelId === ch.id;
+        return `
+          <button
+            type="button"
+            onclick="switchAudioChannel('${ch.id}')"
+            class="px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
+              active
+                ? 'bg-crimson text-white'
+                : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white'
+            }"
+          >
+            ${ch.title}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchAudioChannel(channelId) {
+      state.activeChannelId = channelId;
+      const ch = AUDIO_CHANNELS.find((c) => c.id === channelId) || AUDIO_CHANNELS[0];
+      document.getElementById('audio-title').textContent = ch.title;
+      document.getElementById('audio-type-badge').textContent = ch.badge;
+      renderAudioChannels();
+    }
+
+    function toggleAudioPlay(forcePlay = null) {
+      state.audioPlaying = forcePlay !== null ? forcePlay : !state.audioPlaying;
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const eq = document.getElementById('audio-eq');
+      const statusText = document.getElementById('audio-status-text');
+
+      if (state.audioPlaying) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        eq.classList.add('eq-playing');
+        statusText.textContent = 'Dar hâl e paxŝ...';
+        if (!audioInterval) {
+          audioInterval = setInterval(() => {
+            state.audioSeconds += 1;
+            document.getElementById('audio-timer').textContent = formatTimeSec(state.audioSeconds);
+          }, 1000);
+        }
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        eq.classList.remove('eq-playing');
+        statusText.textContent = 'Motevaqqef ŝode';
+        if (audioInterval) {
+          clearInterval(audioInterval);
+          audioInterval = null;
+        }
+      }
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // CMS JSON DATA LOADER (CLOUDFLARE PAGES + PAGES CMS)
+    // =========================================================================
+    async function loadCmsData() {
+      try {
+        const [artRes, vidRes, brkRes] = await Promise.all([
+          fetch('./data/articles.json', { cache: 'no-store' }),
+          fetch('./data/videos.json', { cache: 'no-store' }),
+          fetch('./data/breaking.json', { cache: 'no-store' }),
+        ]);
+        if (artRes.ok) {
+          const data = await artRes.json();
+          if (Array.isArray(data) && data.length) ARTICLES = data;
+        }
+        if (vidRes.ok) {
+          const data = await vidRes.json();
+          if (Array.isArray(data) && data.length) YOUTUBE_VIDEOS = data;
+        }
+        if (brkRes.ok) {
+          const data = await brkRes.json();
+          if (Array.isArray(data) && data.length) BREAKING_NEWS = data;
+        }
+      } catch (e) {
+        // Fallback to embedded data when opened locally or in sandboxed preview
+      }
+      renderBreakingTicker();
+      renderApp();
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS & BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBreakingTicker();
+      renderAudioChannels();
+      renderApp();
+      loadCmsData();
+
+      // Rotate breaking news every 7s
       setInterval(() => {
         state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
-        renderBreakingNews();
-      }, 6000);
+        renderBreakingTicker();
+      }, 7000);
 
-      document.getElementById('breaking-prev')?.addEventListener('click', () => {
+      document.getElementById('breaking-prev').addEventListener('click', () => {
         state.breakingIndex = (state.breakingIndex - 1 + BREAKING_NEWS.length) % BREAKING_NEWS.length;
-        renderBreakingNews();
+        renderBreakingTicker();
       });
 
-      document.getElementById('breaking-next')?.addEventListener('click', () => {
+      document.getElementById('breaking-next').addEventListener('click', () => {
         state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
-        renderBreakingNews();
+        renderBreakingTicker();
       });
 
-      // Brand home reset
-      document.getElementById('brand-home')?.addEventListener('click', (e) => {
+      // Brand home click
+      document.getElementById('brand-home').addEventListener('click', (e) => {
         e.preventDefault();
-        state.activeCategory = 'Hame';
-        state.searchQuery = '';
-        const input = document.getElementById('search-input');
-        if (input) input.value = '';
-        document.getElementById('search-clear')?.classList.add('hidden');
-        renderNavigation();
-        renderMainContent();
+        selectCategory('Hame');
       });
 
       // Mobile menu toggle
-      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-        document.getElementById('mobile-nav')?.classList.toggle('hidden');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
       });
 
-      // Nano Banana batch generate
-      document.getElementById('btn-nano-batch')?.addEventListener('click', generateAllNanoBananaImages);
-
-      // Live search
+      // Search input
       const searchInput = document.getElementById('search-input');
       const searchClear = document.getElementById('search-clear');
-      searchInput?.addEventListener('input', (e) => {
+      searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
-        searchClear?.classList.toggle('hidden', !state.searchQuery);
-        renderMainContent();
+        if (state.searchQuery) searchClear.classList.remove('hidden');
+        else searchClear.classList.add('hidden');
+        renderApp();
       });
-      searchClear?.addEventListener('click', () => {
+      searchClear.addEventListener('click', () => {
         state.searchQuery = '';
-        if (searchInput) searchInput.value = '';
+        searchInput.value = '';
         searchClear.classList.add('hidden');
-        renderMainContent();
+        renderApp();
       });
 
-      // Live audio player bar
-      document.getElementById('live-audio-toggle')?.addEventListener('click', () => {
+      // Nano Banana batch button
+      document.getElementById('btn-nano-batch').addEventListener('click', generateBatchArt);
+
+      // Live audio bar controls
+      document.getElementById('live-audio-toggle').addEventListener('click', () => {
+        const bar = document.getElementById('audio-player-bar');
         state.audioOpen = !state.audioOpen;
-        document.getElementById('audio-player-bar')?.classList.toggle('hidden', !state.audioOpen);
-        if (state.audioOpen && !state.audioPlaying) {
-          toggleAudioPlayback();
+        if (state.audioOpen) {
+          bar.classList.remove('hidden');
+          toggleAudioPlay(true);
+        } else {
+          bar.classList.add('hidden');
+          toggleAudioPlay(false);
         }
       });
-      document.getElementById('audio-play-btn')?.addEventListener('click', toggleAudioPlayback);
-      document.getElementById('audio-close-btn')?.addEventListener('click', () => {
+
+      document.getElementById('audio-play-btn').addEventListener('click', () => toggleAudioPlay());
+      document.getElementById('audio-close-btn').addEventListener('click', () => {
         state.audioOpen = false;
-        if (state.audioPlaying) toggleAudioPlayback();
-        document.getElementById('audio-player-bar')?.classList.add('hidden');
+        document.getElementById('audio-player-bar').classList.add('hidden');
+        toggleAudioPlay(false);
       });
-      document.getElementById('audio-volume')?.addEventListener('input', (e) => {
-        const label = document.getElementById('audio-volume-label');
-        if (label) label.textContent = `${e.target.value}%`;
+
+      document.getElementById('audio-volume').addEventListener('input', (e) => {
+        state.audioVolume = Number(e.target.value);
+        document.getElementById('audio-volume-label').textContent = `${state.audioVolume}%`;
       });
 
       // Video modal controls
-      document.getElementById('video-modal-close')?.addEventListener('click', closeVideoModal);
-      document.getElementById('video-modal')?.addEventListener('click', (e) => {
+      document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
+      document.getElementById('video-modal').addEventListener('click', (e) => {
         if (e.target.id === 'video-modal') closeVideoModal();
       });
-      document.getElementById('btn-video-sound')?.addEventListener('click', () => {
+
+      document.getElementById('btn-video-sound').addEventListener('click', () => {
         if (state.ytPlayer && typeof state.ytPlayer.unMute === 'function') {
           try {
             state.ytPlayer.unMute();
             state.ytPlayer.setVolume(100);
-            state.ytPlayer.playVideo();
-            showToast('Sedâ ye video bar ruye 100% tanzim ŝod.');
-          } catch (_) {
-            showToast('Lotfan az dokme ye sedâ dar dâxel e video estefâde konid.');
-          }
+            showToast('Sedâ ye video roŝan ŝod (100%)');
+          } catch (e) {}
         }
-      });
-      document.getElementById('btn-toggle-gloss')?.addEventListener('click', (e) => {
-        state.captionShowGloss = !state.captionShowGloss;
-        e.currentTarget.textContent = state.captionShowGloss ? 'Tarjome: Roŝan' : 'Tarjome: Xâmuŝ';
-        document.getElementById('live-english-gloss')?.classList.toggle('hidden', !state.captionShowGloss);
-        if (state.activeVideoObj) renderVideoTranscript(state.activeVideoObj);
-      });
-      document.getElementById('btn-caption-size')?.addEventListener('click', (e) => {
-        state.captionLarge = !state.captionLarge;
-        const capEl = document.getElementById('live-dabire-caption');
-        if (capEl) {
-          capEl.classList.toggle('text-xl', state.captionLarge);
-          capEl.classList.toggle('sm:text-2xl', state.captionLarge);
-          capEl.classList.toggle('text-base', !state.captionLarge);
-          capEl.classList.toggle('sm:text-lg', !state.captionLarge);
-        }
-        e.currentTarget.textContent = state.captionLarge ? 'Andâze: A-' : 'Andâze: A+';
       });
 
-      // Article modal & Chief Editor controls
-      document.getElementById('modal-close-btn')?.addEventListener('click', closeArticleModal);
-      document.getElementById('article-modal')?.addEventListener('click', (e) => {
+      document.getElementById('btn-toggle-gloss').addEventListener('click', (e) => {
+        state.showEnglishGloss = !state.showEnglishGloss;
+        e.target.textContent = `Tarjome: ${state.showEnglishGloss ? 'Roŝan' : 'Xâmuŝ'}`;
+        if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
+          updateCaptionDisplay(state.ytPlayer.getCurrentTime());
+        } else {
+          updateCaptionDisplay(0);
+        }
+      });
+
+      document.getElementById('btn-caption-size').addEventListener('click', (e) => {
+        state.captionLarge = !state.captionLarge;
+        e.target.textContent = state.captionLarge ? 'Andâze: A-' : 'Andâze: A+';
+        if (state.ytPlayer && typeof state.ytPlayer.getCurrentTime === 'function') {
+          updateCaptionDisplay(state.ytPlayer.getCurrentTime());
+        } else {
+          updateCaptionDisplay(0);
+        }
+      });
+
+      // Article modal & Chief Editor workflow
+      document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
+      document.getElementById('article-modal').addEventListener('click', (e) => {
         if (e.target.id === 'article-modal') closeArticleModal();
       });
-      document.getElementById('btn-approve')?.addEventListener('click', () => {
-        if (state.activeArticleId === null) return;
-        state.statuses[state.activeArticleId] = 'approved';
-        document.getElementById('revision-box')?.classList.add('hidden');
-        updateModalStatusUI(state.activeArticleId);
-        renderMainContent();
-        showToast("Matlab ta'yid o montaŝer ŝod.");
+
+      document.getElementById('btn-approve').addEventListener('click', () => {
+        updateArticleStatus('approved');
+        showToast("Matlaab ta'yid o montaŝer ŝod!");
       });
-      document.getElementById('btn-request-edit')?.addEventListener('click', () => {
-        if (state.activeArticleId === null) return;
-        document.getElementById('revision-box')?.classList.remove('hidden');
-        document.getElementById('revision-textarea')?.focus();
+
+      document.getElementById('btn-request-edit').addEventListener('click', () => {
+        const box = document.getElementById('revision-box');
+        box.classList.toggle('hidden');
+        const id = state.activeModalArticleId;
+        if (id && state.editorState[id]?.note) {
+          document.getElementById('revision-textarea').value = state.editorState[id].note;
+        }
       });
-      document.getElementById('btn-save-note')?.addEventListener('click', () => {
-        if (state.activeArticleId === null) return;
-        const noteText = document.getElementById('revision-textarea').value.trim();
-        state.statuses[state.activeArticleId] = 'revision';
-        state.notes[state.activeArticleId] = noteText || 'Niyâz be bâzbini o virâyeŝ e tahririye.';
-        document.getElementById('revision-box')?.classList.add('hidden');
-        updateModalStatusUI(state.activeArticleId);
-        renderMainContent();
-        showToast('Darxâst e virâyeŝ sabt ŝod.');
+
+      document.getElementById('btn-save-note').addEventListener('click', () => {
+        const note = document.getElementById('revision-textarea').value.trim();
+        updateArticleStatus('revision', note);
+        document.getElementById('revision-box').classList.add('hidden');
+        showToast('Yâddâŝt e Sardabir sabt ŝod');
       });
-      document.getElementById('btn-reset-pending')?.addEventListener('click', () => {
-        if (state.activeArticleId === null) return;
-        state.statuses[state.activeArticleId] = 'pending';
-        document.getElementById('revision-box')?.classList.add('hidden');
-        updateModalStatusUI(state.activeArticleId);
-        renderMainContent();
-        showToast('Vaz\'iyat be "Dar Entezâr" bâzgaŝt.');
+
+      document.getElementById('btn-reset-pending').addEventListener('click', () => {
+        updateArticleStatus('pending');
+        showToast('Vaz\'iyat be Dar Entezâr bâzgaŝt');
       });
 
       // Escape key closes modals
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (state.activeVideoObj) closeVideoModal();
-          if (state.activeArticleId !== null) closeArticleModal();
+          closeArticleModal();
+          closeVideoModal();
         }
       });
-    }
-
-    window.addEventListener('DOMContentLoaded', initApp);
+    });
   </script>
 </body>
 </html>
