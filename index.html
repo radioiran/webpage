@@ -812,7 +812,7 @@
         title: 'Elhâm az Tarrâhi o Pârcehâ ye Târixi e Irân dar Mod e Emruz',
         summary: 'Barresi e naqŝ e ranghâ, naqŝhâ o pârcehâ ye sonnati e Irân dar tarrâhi e puŝâk e moâser.',
         captions: [
-          { start: 0, end: 25, dabire: 'Honar e pârcabâfi o rangrezi e Irân az qarnhâ piŝ alâqe ye tarrâhân e jahân râ bar-angixte ast.', gloss: 'Persian textile weaving and dyeing have inspired global designers for centuries.' },
+          { start: 0, end: 25, dabire: 'Honar e pârcebâfi o rangrezi e Irân az qarnhâ piŝ alâqe ye tarrâhân e jahân râ bar-angixte ast.', gloss: 'Persian textile weaving and dyeing have inspired global designers for centuries.' },
           { start: 25, end: 60, dabire: "Tarrâhân e emruz naqŝhâ ye hendesi o ranghâ ye tabi'i râ bâ borreŝhâ ye modern tarkib mikonand.", gloss: 'Modern designers pair geometric motifs and natural dyes with clean contemporary cuts.' },
         ],
       },
@@ -933,7 +933,7 @@
         body: [
           "Baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân bâ hadaf e peyvand dâdan e xânandegân bâ ganjine ye andiŝe, ŝe'r e kelâsik o adabiyât e moâser e Irân râh-andâzi ŝode ast. Dar in baxŝ, mesrâ'hâ ye ŝe'r bâ neŝâne ye ' / ' az ham jodâ miŝavand tâ ritm o âhang e ŝe'r dar xatt e Dabire be sâdegi xânde ŝavad.",
           "Barâye nemune, in beyt e maŝhur az Hâfez dar Ŝirâz: «Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim» — yâ âqâz e Masnavi e Mowlavi: «Beŝnow in ney con ŝekâyat mikonad / Az jodâihâ hekâyat mikonad».",
-          "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsoofân e Irâni o jahâni hamrâh bâ file-hâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod.",
+          "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsufân e Irâni o jahâni hamrâh bâ file-hâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod.",
         ],
       },
       {
@@ -1052,7 +1052,7 @@
         coverImage: '',
         body: [
           "Estefâde az gozarvâĵehâ ye yektâ, fa'âl kardan e ta'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo'assertarin râh barâye jelogiri az nofuz be hesâbhâ ye kârbari ast.",
-          'Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.',
+          "Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.",
         ],
       },
       {
@@ -1201,14 +1201,12 @@
       editorState: JSON.parse(localStorage.getItem('radioiran_editor_v2') || '{}'),
       generatedArt: JSON.parse(localStorage.getItem('radioiran_nano_art_v2') || '{}'),
       generatingIds: {},
-      // Video & Caption State
       activeVideo: null,
       showEnglishGloss: true,
       captionLarge: false,
       ytPlayer: null,
       ytReady: false,
       captionTimer: null,
-      // Puzzles State
       chessIndex: 0,
       chessSelected: null,
       chessSolved: false,
@@ -1267,7 +1265,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 960, 540);
 
-      // Subtle architectural / editorial grid
       ctx.strokeStyle = 'rgba(255,255,255,0.06)';
       ctx.lineWidth = 1;
       for (let x = 0; x <= 960; x += 60) {
@@ -1283,14 +1280,12 @@
         ctx.stroke();
       }
 
-      // Glowing radial highlight
       const glow = ctx.createRadialGradient(480, 250, 20, 480, 250, 320);
       glow.addColorStop(0, 'rgba(255,255,255,0.16)');
       glow.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, 960, 540);
 
-      // Topic geometric emblem
       ctx.save();
       ctx.translate(480, 235);
       ctx.strokeStyle = t.accent;
@@ -1370,7 +1365,6 @@
       }
       ctx.restore();
 
-      // Editorial Masthead Stamp
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
       ctx.fillRect(0, 468, 960, 72);
       ctx.fillStyle = '#B80000';
@@ -1400,9 +1394,7 @@
         delete state.generatingIds[articleId];
         try {
           localStorage.setItem('radioiran_nano_art_v2', JSON.stringify(state.generatedArt));
-        } catch (e) {
-          // Ignore storage quota warnings
-        }
+        } catch (e) {}
         renderApp();
         if (state.activeModalArticleId === articleId) {
           renderModalVisual(article);
@@ -1958,7 +1950,6 @@
         }
       }
 
-      // 4x4 Sudoku
       let sudokuComplete = true;
       let sudokuAllCorrect = true;
       let sudokuHtml = '';
@@ -2004,7 +1995,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Chess Column -->
             <div class="lg:col-span-6 bg-surface border border-hairline rounded-md p-5 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="font-editorial font-bold text-lg text-charcoal">${puzzle.title}</h2>
@@ -2054,9 +2044,7 @@
               </div>
             </div>
 
-            <!-- Sudoku & Logic Riddle Column -->
             <div class="lg:col-span-6 space-y-6">
-              <!-- Mini Sudoku -->
               <div class="bg-surface border border-hairline rounded-md p-5 space-y-4">
                 <div class="flex items-center justify-between">
                   <h2 class="font-editorial font-bold text-lg text-charcoal">Suduko ye 4×4</h2>
@@ -2079,7 +2067,6 @@
                 }
               </div>
 
-              <!-- Logic Riddle -->
               <div class="bg-surface border border-hairline rounded-md p-5 space-y-3">
                 <div class="flex items-center justify-between">
                   <h2 class="font-editorial font-bold text-lg text-charcoal">Cistân o Moammâ ye Manteqi</h2>
@@ -2229,7 +2216,6 @@
     function renderMainContent() {
       const main = document.getElementById('main-content');
 
-      // 1. Search results view
       if (state.searchQuery.trim()) {
         const q = state.searchQuery.trim().toLowerCase();
         const matchedVideos = YOUTUBE_VIDEOS.filter(
@@ -2282,7 +2268,7 @@
 
             ${
               !matchedVideos.length && !matchedArticles.length
-                ? `<div class="p-10 text-center bg-surface border border-hairline rounded-md text-sm text-muted">Hic matlaabi bâ in ebârat peydâ naŝod.</div>`
+                ? `<div class="p-10 text-center bg-surface border border-hairline rounded-md text-sm text-muted">Hic matlabi bâ in ebârat peydâ naŝod.</div>`
                 : ''
             }
           </div>
@@ -2290,13 +2276,11 @@
         return;
       }
 
-      // 2. Interactive Chess & Puzzles tab
       if (state.activeCategory === 'Ŝatranj o Moammâ') {
         main.innerHTML = renderPuzzlesView();
         return;
       }
 
-      // 3. Specific Category View (Video-First default: 1-3 curated YouTube videos + category articles)
       if (state.activeCategory !== 'Hame') {
         const catVideos = YOUTUBE_VIDEOS.filter((v) => v.category === state.activeCategory).slice(0, 3);
         const catArticles = ARTICLES.filter((a) => a.category === state.activeCategory);
@@ -2344,7 +2328,6 @@
         return;
       }
 
-      // 4. Home Page ("Hame"): Lead Editorial Grid + YouTube Video-First Showcase + Section Spotlights
       const leadArticle = ARTICLES[0];
       const secondaryArticles = ARTICLES.slice(1, 5);
       const remainingArticles = ARTICLES.slice(5);
@@ -2358,7 +2341,6 @@
         <div class="space-y-10">
           <!-- TOP EDITORIAL GRID -->
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-hairline">
-            <!-- Lead Story (7 cols) -->
             <div class="lg:col-span-7">
               <article
                 onclick="openArticleModal(${leadArticle.id})"
@@ -2386,7 +2368,6 @@
               </article>
             </div>
 
-            <!-- Secondary 2x2 Stories (5 cols) -->
             <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               ${secondaryArticles
                 .map((art) => {
@@ -2444,16 +2425,14 @@
             <div class="lg:col-span-8 space-y-5">
               <div class="border-b-2 border-charcoal pb-2 flex items-center justify-between">
                 <h2 class="font-editorial font-bold text-lg sm:text-xl text-charcoal">Tâzetarin Gozâreŝhâ o Maqâlât</h2>
-                <span class="text-xs text-muted">${ARTICLES.length} matlaab</span>
+                <span class="text-xs text-muted">${ARTICLES.length} matlab</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 ${remainingArticles.map((a) => renderArticleCard(a)).join('')}
               </div>
             </div>
 
-            <!-- Sidebar: Most Read + Editorial Queue + Puzzles Teaser -->
             <aside class="lg:col-span-4 space-y-6">
-              <!-- Chief Editor Queue Status -->
               <div class="p-5 bg-surface border border-hairline rounded-md space-y-3">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal border-b border-hairline pb-2">
                   Vaz'iyat e Tahririye (Sardabir)
@@ -2473,7 +2452,6 @@
                 </p>
               </div>
 
-              <!-- Interactive Puzzles Teaser -->
               <div class="p-5 bg-charcoal text-white rounded-md space-y-3">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-crimson text-white">
                   Haftegi
@@ -2491,7 +2469,6 @@
                 </button>
               </div>
 
-              <!-- Most Read -->
               <div class="p-5 bg-white border border-hairline rounded-md space-y-3">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-crimson border-b border-hairline pb-2">
                   Porxândetarin Xabarhâ
@@ -2639,9 +2616,7 @@
           const data = await brkRes.json();
           if (Array.isArray(data) && data.length) BREAKING_NEWS = data;
         }
-      } catch (e) {
-        // Fallback to embedded data when opened locally or in sandboxed preview
-      }
+      } catch (e) {}
       renderBreakingTicker();
       renderApp();
     }
@@ -2655,7 +2630,6 @@
       renderApp();
       loadCmsData();
 
-      // Rotate breaking news every 7s
       setInterval(() => {
         state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
         renderBreakingTicker();
@@ -2671,18 +2645,15 @@
         renderBreakingTicker();
       });
 
-      // Brand home click
       document.getElementById('brand-home').addEventListener('click', (e) => {
         e.preventDefault();
         selectCategory('Hame');
       });
 
-      // Mobile menu toggle
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
         document.getElementById('mobile-nav').classList.toggle('hidden');
       });
 
-      // Search input
       const searchInput = document.getElementById('search-input');
       const searchClear = document.getElementById('search-clear');
       searchInput.addEventListener('input', (e) => {
@@ -2698,10 +2669,8 @@
         renderApp();
       });
 
-      // Nano Banana batch button
       document.getElementById('btn-nano-batch').addEventListener('click', generateBatchArt);
 
-      // Live audio bar controls
       document.getElementById('live-audio-toggle').addEventListener('click', () => {
         const bar = document.getElementById('audio-player-bar');
         state.audioOpen = !state.audioOpen;
@@ -2726,7 +2695,6 @@
         document.getElementById('audio-volume-label').textContent = `${state.audioVolume}%`;
       });
 
-      // Video modal controls
       document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
       document.getElementById('video-modal').addEventListener('click', (e) => {
         if (e.target.id === 'video-modal') closeVideoModal();
@@ -2762,7 +2730,6 @@
         }
       });
 
-      // Article modal & Chief Editor workflow
       document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
       document.getElementById('article-modal').addEventListener('click', (e) => {
         if (e.target.id === 'article-modal') closeArticleModal();
@@ -2770,7 +2737,7 @@
 
       document.getElementById('btn-approve').addEventListener('click', () => {
         updateArticleStatus('approved');
-        showToast("Matlaab ta'yid o montaŝer ŝod!");
+        showToast("Matlab ta'yid o montaŝer ŝod!");
       });
 
       document.getElementById('btn-request-edit').addEventListener('click', () => {
@@ -2794,7 +2761,6 @@
         showToast('Vaz\'iyat be Dar Entezâr bâzgaŝt');
       });
 
-      // Escape key closes modals
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeArticleModal();

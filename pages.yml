@@ -1,0 +1,182 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: "Xabarhâ o Maqâlât (Articles)"
+    type: file
+    path: data/articles.json
+    list: true
+    fields:
+      - name: id
+        label: "ID (Unique Number)"
+        type: number
+        required: true
+      - name: status
+        label: "Vaz'iyat e Enteŝâr (Chief Editor Status)"
+        type: select
+        default: pending
+        required: true
+        options:
+          values:
+            - { value: approved, label: "Ta'yidŝode (Published)" }
+            - { value: pending, label: "Dar Entezâr (Staging)" }
+            - { value: revision, label: "Niyâz be Virâyeŝ (Needs Edit)" }
+      - name: category
+        label: "Baxŝ (Category)"
+        type: select
+        default: Xabarhâ
+        required: true
+        options:
+          values:
+            - Xabarhâ
+            - Musiqi
+            - Sabk e Zendegi
+            - Mod
+            - Âŝpazi
+            - Xarid
+            - Varzeŝ
+            - Dâneŝ
+            - Internet
+            - Honar o Sinemâ
+            - "Falsafe, Ŝe'r o Adabiyât"
+            - Mohandesi
+      - name: title
+        label: "Titr (Title Case Dabire)"
+        type: string
+        required: true
+      - name: deck
+        label: "Xolâse / Lid (Deck in Dabire)"
+        type: text
+        required: true
+      - name: author
+        label: "Nevisande / Manba'"
+        type: string
+        default: "Tahririye ye Râdio Irân — Estokholm"
+      - name: time
+        label: "Târix o Sâat"
+        type: string
+        default: "10 desâmbr 2026 — 12:00 CET"
+      - name: shortTime
+        label: "Zamân e Kutâh"
+        type: string
+        default: "Tâze"
+      - name: views
+        label: "Bâzdid"
+        type: number
+        default: 100
+      - name: visualTheme
+        label: "Tam e Tasvir (Fallback Icon)"
+        type: select
+        default: broadcast
+        options:
+          values:
+            - { value: broadcast, label: "Xabarhâ (Microphone)" }
+            - { value: science, label: "Dâneŝ (Atom)" }
+            - { value: music, label: "Musiqi (Notes)" }
+            - { value: fashion, label: "Mod (Design)" }
+            - { value: cooking, label: "Âŝpazi (Bowl)" }
+            - { value: shopping, label: "Xarid (Bag)" }
+            - { value: sports, label: "Varzeŝ (Football)" }
+            - { value: internet, label: "Internet (Shield)" }
+            - { value: lifestyle, label: "Sabk e Zendegi (Sun)" }
+            - { value: cinema, label: "Honar o Sinemâ (Film)" }
+            - { value: literature, label: "Falsafe, Ŝe'r o Adabiyât (Book)" }
+            - { value: engineering, label: "Mohandesi (Bridge)" }
+      - name: coverImage
+        label: "Tasvir e Extesâsi (Optional Upload)"
+        type: image
+      - name: body
+        label: "Matn e Maqâle (Paragraphs in Dabire)"
+        type: text
+        list: true
+
+  - name: videos
+    label: "Videohâ ye YouTube (Videos & Dabire Captions)"
+    type: file
+    path: data/videos.json
+    list: true
+    fields:
+      - name: id
+        label: "ID (Unique Key, e.g. yt-adabiyat-3)"
+        type: string
+        required: true
+      - name: videoId
+        label: "YouTube Video ID (11 chars after v=)"
+        type: string
+        required: true
+      - name: category
+        label: "Baxŝ (Category)"
+        type: select
+        default: Xabarhâ
+        required: true
+        options:
+          values:
+            - Xabarhâ
+            - Musiqi
+            - Sabk e Zendegi
+            - Mod
+            - Âŝpazi
+            - Xarid
+            - Varzeŝ
+            - Dâneŝ
+            - Internet
+            - Honar o Sinemâ
+            - "Falsafe, Ŝe'r o Adabiyât"
+            - Mohandesi
+      - name: featured
+        label: "Namâyeŝ dar Safhe ye Asli (Featured on Home)"
+        type: boolean
+        default: false
+      - name: duration
+        label: "Moddat (MM:SS)"
+        type: string
+        default: "03:00"
+      - name: channel
+        label: "Kânâl e YouTube"
+        type: string
+        required: true
+      - name: title
+        label: "Onvân e Video (Title Case Dabire)"
+        type: string
+        required: true
+      - name: summary
+        label: "Moarrefi e Kutâh (Dabire Summary)"
+        type: text
+        required: true
+      - name: captions
+        label: "Zirnevis e Hamzamân e Dabire (Synchronized Captions)"
+        type: object
+        list: true
+        fields:
+          - name: start
+            label: "Ŝoru' (Seconds)"
+            type: number
+            required: true
+          - name: end
+            label: "Pâyân (Seconds)"
+            type: number
+            required: true
+          - name: dabire
+            label: "Matn e Dabire"
+            type: string
+            required: true
+          - name: gloss
+            label: "Tarjome ye Engelisi (Optional Gloss)"
+            type: string
+
+  - name: breaking
+    label: "Xabarhâ ye Tâze (Breaking Ticker)"
+    type: file
+    path: data/breaking.json
+    list: true
+    fields:
+      - name: articleId
+        label: "ID e Maqâle ye Mortabet"
+        type: number
+        required: true
+      - name: text
+        label: "Matn e Navâr e Tâze (Dabire)"
+        type: string
+        required: true
