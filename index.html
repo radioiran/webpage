@@ -393,6 +393,14 @@
             </div>
             <div class="flex items-center gap-2">
               <button
+                id="btn-video-sound"
+                type="button"
+                class="px-2 py-0.5 rounded border border-amber-500/60 text-amber-300 hover:bg-amber-500/20 hover:text-white transition-colors font-semibold"
+                title="Fa'âl kardan e sedâ (100%)"
+              >
+                🔊 Sedâ: 100%
+              </button>
+              <button
                 id="btn-toggle-gloss"
                 type="button"
                 class="px-2 py-0.5 rounded border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-500 transition-colors"
@@ -1598,7 +1606,8 @@
         /^https?:\/\//.test(window.location.origin);
 
       const playerVars = {
-        autoplay: 1,
+        autoplay: 0,
+        mute: 0,
         rel: 0,
         enablejsapi: 1,
       };
@@ -1624,6 +1633,10 @@
               if (iframe) {
                 iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
               }
+              try {
+                ev.target.unMute();
+                ev.target.setVolume(100);
+              } catch (_) {}
               startCaptionSyncLoop();
             },
             onStateChange: () => startCaptionSyncLoop(),
@@ -1643,7 +1656,7 @@
         mount.innerHTML = `
           <iframe
             class="w-full h-full"
-            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+            src="https://www.youtube-nocookie.com/embed/${videoId}?rel=0"
             title="YouTube video player"
             frameborder="0"
             referrerpolicy="strict-origin-when-cross-origin"
@@ -2476,6 +2489,18 @@
       document.getElementById('video-modal-close')?.addEventListener('click', closeVideoModal);
       document.getElementById('video-modal')?.addEventListener('click', (e) => {
         if (e.target.id === 'video-modal') closeVideoModal();
+      });
+      document.getElementById('btn-video-sound')?.addEventListener('click', () => {
+        if (state.ytPlayer && typeof state.ytPlayer.unMute === 'function') {
+          try {
+            state.ytPlayer.unMute();
+            state.ytPlayer.setVolume(100);
+            state.ytPlayer.playVideo();
+            showToast('Sedâ ye video bar ruye 100% tanzim ŝod.');
+          } catch (_) {
+            showToast('Lotfan az dokme ye sedâ dar dâxel e video estefâde konid.');
+          }
+        }
       });
       document.getElementById('btn-toggle-gloss')?.addEventListener('click', (e) => {
         state.captionShowGloss = !state.captionShowGloss;
