@@ -1,0 +1,235 @@
+[
+  {
+    "id": "yt-musiqi-1",
+    "videoId": "cFSQGoL5Ko8",
+    "category": "Musiqi",
+    "featured": true,
+    "duration": "09:23",
+    "channel": "Kayhan Kalhor",
+    "title": "Hamnavâzi e Zende ye Kamânce o Setâr — Keyhân Kalhor o Kiâ Tabassiân",
+    "summary": "Ejrâ ye zende o ŝenidani az musiqi e asil e Irâni bâ kamânce o setâr hamrâh bâ zirnevis e hamzamân e Dabire.",
+    "captions": [
+      { "start": 0, "end": 12, "dabire": "Xoŝ âmadid be ejrâ ye zende ye kamânce o setâr dar Râdio Irân.", "gloss": "Welcome to the live kamancheh and setar session on Radio Iran." },
+      { "start": 12, "end": 28, "dabire": "Dar in qet'e, Keyhân Kalhor bâ kamânce o Kiâ Tabassiân bâ setâr hamnavâzi mikonand.", "gloss": "In this piece, Kayhan Kalhor (kamancheh) and Kiya Tabassian (setar) perform together." },
+      { "start": 28, "end": 50, "dabire": "Sedâ ye garm e kamânce dar kenâr e zaxmehâ ye zarif e setâr fazâi ârâm misâzad.", "gloss": "The warm voice of the kamancheh alongside delicate setar plucks creates a serene mood." },
+      { "start": 50, "end": 85, "dabire": "In goftogu ye musiqâi neŝân midahad ke musiqi e sonnati e Irâni hamcenân zende o puyâ ast.", "gloss": "This musical dialogue shows how vibrant and alive classical Persian music remains." },
+      { "start": 85, "end": 140, "dabire": "Ritm be ârâmi tondtar miŝavad o har do navâzande be surat e bedâhe pâsox e ham râ midahand.", "gloss": "The tempo gradually builds as both musicians improvise in call-and-response." }
+    ]
+  },
+  {
+    "id": "yt-musiqi-2",
+    "videoId": "SDWgY3ZFOZo",
+    "category": "Musiqi",
+    "featured": false,
+    "duration": "04:32",
+    "channel": "Rhythmitica",
+    "title": "Taknavâzi e Kamânce bâ Negâr Xârkân",
+    "summary": "Ejrâi kutâh o ŝenidani az sâz e kamânce barâye âŝnâi bâ rang e sedâ o hâl-o-havâ ye musiqi e Irâni.",
+    "captions": [
+      { "start": 0, "end": 18, "dabire": "Negâr Xârkân qet'ei bar ruye kamânce ejrâ mikonad.", "gloss": "Negar Kharkan performs a solo piece on the kamancheh." },
+      { "start": 18, "end": 45, "dabire": "Kamânce yeki az qadimitarin sâzhâ ye zehi-ârŝei dar farhang e Irân ast.", "gloss": "The kamancheh is one of the oldest bowed string instruments in Persian culture." },
+      { "start": 45, "end": 90, "dabire": "Be harakat e ârŝe o larzeŝ e angoŝthâ bar ruye simhâ tavajjoh konid.", "gloss": "Notice the bow phrasing and subtle vibrato along the strings." }
+    ]
+  },
+  {
+    "id": "yt-adabiyat-1",
+    "videoId": "U4rdRpQi56E",
+    "category": "Falsafe, Ŝe'r o Adabiyât",
+    "featured": true,
+    "duration": "63:39",
+    "channel": "EngineeringMath",
+    "title": "Qazaliyât e Hâfez bâ Sedâ ye Ahmad Ŝâmlu o Musiqi e Farhâd Faxroddini",
+    "summary": "Deklame ye mândegâr e qazaliyât e Hâfez bâ sedâ ye Ahmad Ŝâmlu hamrâh bâ zirnevis e Dabire o jomlehâ ye ŝe'ri.",
+    "captions": [
+      { "start": 0, "end": 20, "dabire": "Xoŝ âmadid be baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân.", "gloss": "Welcome to the Philosophy, Poetry & Literature section on Radio Iran." },
+      { "start": 20, "end": 48, "dabire": "Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim", "gloss": "Come, let us scatter roses and pour wine into the cup / Let us break the roof of heaven and design a new plan." },
+      { "start": 48, "end": 85, "dabire": "Qazaliyât e Hâfez peyvandi amiq miân e falsafe ye zendegi, eŝq o zabân e ŝâerâne ye Fârsi ast.", "gloss": "Hafez’s ghazals weave together philosophy of life, love, and poetic Persian." }
+    ]
+  },
+  {
+    "id": "yt-adabiyat-2",
+    "videoId": "tlezvUy0Pm0",
+    "category": "Falsafe, Ŝe'r o Adabiyât",
+    "featured": false,
+    "duration": "03:21",
+    "channel": "Jung Platform",
+    "title": "Hâfez — Ŝâer e Âref o Falsafe ye Eŝq dar Adabiyât e Irân",
+    "summary": "Barresi e kutâh darbâre ye jâygâh e falsafi o erfâni e Hâfez dar farhang e Irân o jahân.",
+    "captions": [
+      { "start": 0, "end": 25, "dabire": "Hâfez dar qarn e cahârdahom e milâdi dar Ŝirâz zendegi mikard o aŝ'âraŝ hamcenân zende ast.", "gloss": "Hafez lived in 14th-century Shiraz, and his poetry remains vibrant today." },
+      { "start": 25, "end": 60, "dabire": "Dar negâh e falsafi e Hâfez, ŝâdi, âzâdegi o eŝq bar riyâ o ta'assob piruz miŝavand.", "gloss": "In Hafez’s philosophy, joy, authenticity, and love triumph over hypocrisy." }
+    ]
+  },
+  {
+    "id": "yt-aspazi-1",
+    "videoId": "H6t0THecoG4",
+    "category": "Âŝpazi",
+    "featured": true,
+    "duration": "10:45",
+    "channel": "Cooking With Yousef",
+    "title": "Âmuzeŝ e Qadam-be-Qadam e Âŝ e Reŝte ye Asil e Irâni",
+    "summary": "Dastur e poxt e sâde o xoŝta'm barâye tahiye ye Âŝ e Reŝte bâ hobubât, sabzi e tâze o kaŝk.",
+    "captions": [
+      { "start": 0, "end": 15, "dabire": "Salâm! Emruz yâd migirim cegune Âŝ e Reŝte ye xoŝta'm o xânegi bepazim.", "gloss": "Hello! Today we learn how to cook delicious homemade Ash Reshteh." },
+      { "start": 15, "end": 35, "dabire": "Mavâdd e asli: noxod, lubiâ, adas, sabzi e âŝ, reŝte, piâzdâq, sirdâq o kaŝk.", "gloss": "Core ingredients: chickpeas, beans, lentils, herbs, noodles, fried onion/garlic, and kashk." },
+      { "start": 35, "end": 65, "dabire": "Avval hobubât râ az ŝab e qabl xis mikonim o bâ harârat e molâyem mipazim.", "gloss": "First soak the legumes overnight and simmer gently until tender." },
+      { "start": 65, "end": 105, "dabire": "Vaqti sabzi poxt, reŝte râ ezâfe mikonim tâ âŝ jâ bioftad o qaliz ŝavad.", "gloss": "Once the herbs cook, add the noodles so the soup thickens nicely." },
+      { "start": 105, "end": 150, "dabire": "Dar pâyân bâ kaŝk, na'nâdâq o piâzdâq tazyin mikonim. Nuŝ e jân!", "gloss": "Garnish with kashk, mint oil, and crispy onions. Enjoy!" }
+    ]
+  },
+  {
+    "id": "yt-aspazi-2",
+    "videoId": "NNNqWrsbSLM",
+    "category": "Âŝpazi",
+    "featured": false,
+    "duration": "12:32",
+    "channel": "Country Life Diary",
+    "title": "Poxt e Qorme Sabzi dar Fazâ ye Rustâi",
+    "summary": "Negâhi didani be tahiye ye maŝhurtarin xoreŝ e Irâni bâ sabzihâ ye tâze o âtaŝ e hizomi.",
+    "captions": [
+      { "start": 0, "end": 22, "dabire": "Qorme Sabzi yeki az mahbubtarin qazâhâ ye sonnati e Irân ast.", "gloss": "Ghormeh Sabzi is one of Iran's most beloved traditional dishes." },
+      { "start": 22, "end": 55, "dabire": "Sabzihâ ye xordŝode (ja'fari, tarre, geŝniz o ŝanbalile) be ârâmi sorx miŝavand.", "gloss": "Finely chopped herbs (parsley, chives, cilantro, fenugreek) are sautéed slowly." },
+      { "start": 55, "end": 95, "dabire": "Limu-amâni o lubiâqermez ta'm e viĵe o xoŝbu be xoreŝ midahand.", "gloss": "Dried limes and kidney beans give the stew its signature aroma." }
+    ]
+  },
+  {
+    "id": "yt-xabar-1",
+    "videoId": "IEu7QeNMubw",
+    "category": "Xabarhâ",
+    "featured": true,
+    "duration": "01:57",
+    "channel": "BBC Persian",
+    "title": "Xabarhâ ye Fanâvari: Tasâvir e Tâze ye Teleskop e NASA o Robâthâ ye Novin",
+    "summary": "Gozâreŝ e kutâh e Fârsi darbâre ye tâzetarin tasâvir e fazâi e NASA az ŝafaqhâ ye qotbi o piŝrafthâ ye robâtik.",
+    "captions": [
+      { "start": 0, "end": 16, "dabire": "Dar in gozâreŝ e kutâh, negâhi dârim be tâzetarin xabarhâ ye dâneŝ o fanâvari.", "gloss": "In this brief report, we look at the latest science and tech news." },
+      { "start": 16, "end": 38, "dabire": "Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.", "gloss": "NASA's space telescope has captured fresh images of planetary auroras." },
+      { "start": 38, "end": 68, "dabire": "Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo'di piŝraft karde-and.", "gloss": "Meanwhile, researchers have made strides in 3D-printed lightweight robots." },
+      { "start": 68, "end": 117, "dabire": "In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.", "gloss": "These technologies could serve medicine and space exploration in the future." }
+    ]
+  },
+  {
+    "id": "yt-danesh-1",
+    "videoId": "sboKbs3dhCU",
+    "category": "Dâneŝ",
+    "featured": false,
+    "duration": "00:59",
+    "channel": "OnTen",
+    "title": "Poroĵe ye DART e NASA: Cegune Masir e Yek Sayyârak Taqyir Dâde Ŝod?",
+    "summary": "Towzih e sâde o Fârsi darbâre ye ma'muriyat e NASA barâye defâ' az zamin dar barâbar e sayyârakhâ.",
+    "captions": [
+      { "start": 0, "end": 15, "dabire": "Poroĵe ye DART avvalin âzmâyeŝ e vâqei barâye taqyir e masir e yek sayyârak bud.", "gloss": "The DART mission was the first real test of deflecting an asteroid." },
+      { "start": 15, "end": 35, "dabire": "Fazâpeymâ bâ sor'at e bâlâ be sayyârak barxord kard tâ madâr e ân râ andaki taqyir dahad.", "gloss": "The spacecraft struck the asteroid at high speed to nudge its orbit." },
+      { "start": 35, "end": 59, "dabire": "Natije movaffaqiyat-âmiz bud o râh râ barâye hefâzat az zamin hamvâr kard.", "gloss": "The result succeeded, paving the way for planetary defense." }
+    ]
+  },
+  {
+    "id": "yt-sabk-1",
+    "videoId": "jdpmOxtUBqE",
+    "category": "Sabk e Zendegi",
+    "featured": false,
+    "duration": "31:02",
+    "channel": "PersianPod101",
+    "title": "Yâdgiri e Goftogu ye Ruzmarre ye Fârsi dar 30 Daqiqe",
+    "summary": "Tamrin e ŝenidâri o goftâri barâye Fârsi-zabânân o alâqemandâni ke mixâhand bedune niyâz be xatt e PersoArabic Fârsi râ tamrin konand.",
+    "captions": [
+      { "start": 0, "end": 20, "dabire": "Salâm! Hâl e ŝomâ cetowr ast? — Mamnun, man xubam.", "gloss": "Hello! How are you? — Thank you, I am well." },
+      { "start": 20, "end": 50, "dabire": "Bâ tamrin e jomlehâ ye ruzmarre mitavânid be sor'at dar goftogu e'temâd-be-nafs peydâ konid.", "gloss": "Practicing everyday phrases quickly builds speaking confidence." }
+    ]
+  },
+  {
+    "id": "yt-mod-1",
+    "videoId": "Qgp6ermIdXI",
+    "category": "Mod",
+    "featured": false,
+    "duration": "58:13",
+    "channel": "Smithsonian Asian Art",
+    "title": "Elhâm az Tarrâhi o Pârcehâ ye Târixi e Irân dar Mod e Emruz",
+    "summary": "Barresi e naqŝ e ranghâ, naqŝhâ o pârcehâ ye sonnati e Irân dar tarrâhi e puŝâk e moâser.",
+    "captions": [
+      { "start": 0, "end": 25, "dabire": "Honar e pârcebâfi o rangrezi e Irân az qarnhâ piŝ alâqe ye tarrâhân e jahân râ bar-angixte ast.", "gloss": "Persian textile weaving and dyeing have inspired global designers for centuries." },
+      { "start": 25, "end": 60, "dabire": "Tarrâhân e emruz naqŝhâ ye hendesi o ranghâ ye tabi'i râ bâ borreŝhâ ye modern tarkib mikonand.", "gloss": "Modern designers pair geometric motifs and natural dyes with clean contemporary cuts." }
+    ]
+  },
+  {
+    "id": "yt-xarid-1",
+    "videoId": "XNOAOQktG6U",
+    "category": "Xarid",
+    "featured": false,
+    "duration": "06:14",
+    "channel": "All Things Secured",
+    "title": "Râhnamâ ye Entexâb e Abzârhâ ye Diĵitâl e Amen o Bâdavâm",
+    "summary": "Noktehâ ye mohemm qabl az xarid e lavâzem e elektronik o abzârhâ ye amniyati barâye estefâde ye ruzmarre.",
+    "captions": [
+      { "start": 0, "end": 20, "dabire": "Qabl az xarid e har abzâr e diĵitâl, be poŝtibâni e narmafzâri o amniyat e ân tavajjoh konid.", "gloss": "Before buying any digital device, check its software support and security." }
+    ]
+  },
+  {
+    "id": "yt-varzesh-1",
+    "videoId": "Mt405VM8Tfg",
+    "category": "Varzeŝ",
+    "featured": false,
+    "duration": "00:52",
+    "channel": "FootBall Diaries",
+    "title": "Gozide ye Lahazât e Hassâs e Didâr e Tim e Melli e Futbâl e Irân",
+    "summary": "Moruri bar lahazât e barjaste ye bâzi o vâkoneŝhâ ye tamâŝâgarân dar meydânhâ ye beynolmelali.",
+    "captions": [
+      { "start": 0, "end": 20, "dabire": "Negâhi be lahazât e porhayajân e tim e melli e futbâl e Irân dar Jâm e Jahâni.", "gloss": "A look back at exciting moments from Team Melli at the World Cup." }
+    ]
+  },
+  {
+    "id": "yt-internet-1",
+    "videoId": "Uy60wy20ADE",
+    "category": "Internet",
+    "featured": false,
+    "duration": "13:49",
+    "channel": "All Things Secured",
+    "title": "7 Nokte ye Sâde o Hayâti barâye Amniyat e Sâyberi dar Fazâ ye Majâzi",
+    "summary": "Râhkârhâ ye amali ke har kârbar mitavânad dar kamtar az 10 daqiqe barâye mohâfezat az harim e xosusi anjâm dahad.",
+    "captions": [
+      { "start": 0, "end": 22, "dabire": "Amniyat e internet niyâz be dâneŝ e picide nadârad; cand âdat e sâde kâfi ast.", "gloss": "Online security does not require complex knowledge; a few simple habits go far." },
+      { "start": 22, "end": 55, "dabire": "Gozarvâĵehâ ye xod râ tekrâr nakonid o be-ruz-resâni e narmafzârhâ râ jeddi begirid.", "gloss": "Never reuse passwords and keep your software updated." }
+    ]
+  },
+  {
+    "id": "yt-honar-1",
+    "videoId": "sREEwz0vfV4",
+    "category": "Honar o Sinemâ",
+    "featured": false,
+    "duration": "37:46",
+    "channel": "Film History",
+    "title": "Âŝnâi bâ Mowj e Now dar Sinemâ ye Irân",
+    "summary": "Negâhi be târixce, sabk e ravâyatgari o jâygâh e jahâni e sinemâ ye Irân dar jaŝnvârehâ ye beynolmelali.",
+    "captions": [
+      { "start": 0, "end": 25, "dabire": "Sinemâ ye Irân bâ zabân e ŝâerâne o dâstângui e sâde dar sarâsar e jahân ŝenâxte miŝavad.", "gloss": "Iranian cinema is renowned worldwide for its poetic language and humanist storytelling." }
+    ]
+  },
+  {
+    "id": "yt-mohandesi-1",
+    "videoId": "aARLB7C0Les",
+    "category": "Mohandesi",
+    "featured": false,
+    "duration": "02:39",
+    "channel": "Archi notes",
+    "title": "Mohandesi e Bâdgir: Cegune Me'mâri e Irâni Bedune Barq Xânehâ râ Xonak Mikard?",
+    "summary": "Barresi e sâzokâr e fizik o jarayân e havâ dar bâdgirhâ ye Yazd o kavir e Irân — darsi barâye me'mâri e pâydâr e emruz.",
+    "captions": [
+      { "start": 0, "end": 20, "dabire": "Bâdgir yeki az ŝâhkârhâ ye mohandesi e pâydâr dar târix e me'mâri e Irân ast.", "gloss": "The windcatcher (badgir) is a masterpiece of sustainable Persian engineering." },
+      { "start": 20, "end": 48, "dabire": "In borjhâ bâd e birun râ be dâxel hedâyat mikonand o havâ ye garm râ xârej mikonand.", "gloss": "These towers channel outside breezes downward while exhausting warm indoor air." },
+      { "start": 48, "end": 85, "dabire": "Dar tarkib bâ qanât e zirzamini, bâdgir bedune masraf e enerĵi sarmâyeŝ e tabii misâzad.", "gloss": "Paired with an underground qanat, a windcatcher provides zero-energy natural cooling." }
+    ]
+  },
+  {
+    "id": "yt-mohandesi-2",
+    "videoId": "_P4Qn_Ulrok",
+    "category": "Mohandesi",
+    "featured": false,
+    "duration": "13:11",
+    "channel": "Engineering the Ancients",
+    "title": "Cerâ Me'mâri e Kohan e Irâni Hanuz az Kolerhâ ye Modern Huŝmandtar Ast?",
+    "summary": "Tahlil e mohandesi e yaxcâlhâ, qanâthâ o bâdgirhâ ye Irân barâye sâxt-o-sâz e kam-masraf dar qarn e 21.",
+    "captions": [
+      { "start": 0, "end": 25, "dabire": "Mohandesân e emruz barâye kâheŝ e masraf e barq dobâre be sorâq e râhhalhâ ye kohan e Irâni miravand.", "gloss": "Modern engineers are revisiting ancient Persian cooling methods to cut energy use." }
+    ]
+  }
+]
