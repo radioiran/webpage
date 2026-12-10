@@ -110,11 +110,15 @@
         <span class="hidden sm:inline text-hairline">|</span>
         <span class="hidden sm:inline font-semibold tracking-wide text-muted">WWW.RADIOIRAN.COM</span>
         <span class="hidden md:inline text-hairline">|</span>
-        <span class="hidden md:inline font-medium text-charcoal">Sardabir: Jalâl Maleki</span>
+        <span class="hidden md:inline font-medium text-charcoal">
+          Sardabir:
+          <a href="mailto:editor@radioiran.com" class="text-crimson hover:underline font-semibold">
+            editor@radioiran.com
+          </a>
+        </span>
       </div>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <!-- Upcoming YouTube Channel Link -->
         <a
           href="https://www.youtube.com/@speakpersian"
           target="_blank"
@@ -131,7 +135,6 @@
           </span>
         </a>
 
-        <!-- Prominent Red Live Audio Button -->
         <button
           id="live-audio-toggle"
           type="button"
@@ -162,7 +165,6 @@
           </span>
         </a>
 
-        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -175,7 +177,6 @@
         </button>
       </div>
 
-      <!-- Live Search Input & Nano Banana Batch Generator -->
       <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <button
           id="btn-nano-batch"
@@ -280,10 +281,12 @@
             <span id="audio-type-badge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-crimson text-white">ZENDE</span>
             <span id="audio-title" class="text-xs sm:text-sm font-bold text-white">Kânâl e 1: Xabarhâ ye Tâze</span>
           </div>
-          <div class="flex items-center gap-2 text-[11px] text-neutral-400 mt-0.5">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-neutral-400 mt-0.5">
             <span id="audio-status-text">Âmâde ye paxŝ</span>
             <span>•</span>
             <span id="audio-timer" class="font-mono text-neutral-300">00:00</span>
+            <span class="hidden sm:inline">•</span>
+            <span class="hidden sm:inline text-amber-300/90">Paxŝ e zende dar hâl e âmâdesâzi ast</span>
           </div>
         </div>
       </div>
@@ -429,7 +432,7 @@
     </div>
   </div>
 
-  <!-- ==================== 8. ARTICLE READER MODAL + CHIEF EDITOR WORKFLOW ==================== -->
+  <!-- ==================== 8. ARTICLE READER MODAL + AUDIO PLAYER + CHIEF EDITOR WORKFLOW ==================== -->
   <div
     id="article-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-[1px] p-3 sm:p-6 overflow-y-auto"
@@ -468,6 +471,7 @@
         </div>
 
         <div id="modal-visual" class="w-full rounded overflow-hidden border border-hairline"></div>
+        <div id="modal-audio-box" class="hidden"></div>
         <div id="modal-body" class="font-editorial text-[15px] sm:text-base leading-8 text-charcoal space-y-4"></div>
 
         <!-- CHIEF EDITOR APPROVAL PANEL -->
@@ -475,7 +479,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
             <div>
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
-                Baxŝ e Sardabir — Jalâl Maleki
+                Baxŝ e Sardabir — editor@radioiran.com
               </h3>
               <p class="text-xs text-muted mt-0.5">Barresi o ta'yid e nahâi qabl az enteŝâr dar Râdio Irân</p>
             </div>
@@ -548,7 +552,6 @@
   <footer class="bg-footerBg text-neutral-300 mt-12 border-t-4 border-crimson">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-neutral-800">
-        <!-- Brand & Mission -->
         <div class="md:col-span-5 space-y-3">
           <div class="font-editorial font-black text-2xl text-white tracking-tight">RÂDIO IRÂN</div>
           <p class="text-sm text-neutral-400 leading-relaxed">
@@ -562,13 +565,11 @@
           </p>
         </div>
 
-        <!-- Section Links -->
         <div class="md:col-span-3 space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-white">Baxŝhâ</h4>
           <ul id="footer-links" class="grid grid-cols-2 gap-y-2 gap-x-4 text-xs text-neutral-400"></ul>
         </div>
 
-        <!-- Channels & Editorial Info -->
         <div class="md:col-span-4 space-y-4">
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-white">Ŝabakehâ o Kânâlhâ</h4>
@@ -585,15 +586,16 @@
             </a>
           </div>
           <div class="space-y-1.5 pt-2 border-t border-neutral-800">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Tahririye</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-white">Piŝnahâd e Ŝomâ</h4>
             <p class="text-xs text-neutral-400 leading-relaxed">
-              Tamâm e matâleb o gozâreŝhâ ye piŝnahâdi pas az barresi o ta'yid e Sardabir montaŝer miŝavand.
+              Maqâle, ŝe'r, zabt e sedâi yâ video ye piŝnahâdi e xod râ be
+              <a href="mailto:editor@radioiran.com" class="text-amber-400 hover:underline font-semibold">editor@radioiran.com</a>
+              befrestid.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Credits -->
       <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-neutral-500">
         <div>© 2026 Râdio Irân — WWW.RADIOIRAN.COM</div>
         <div>
@@ -632,6 +634,7 @@
       'Honar o Sinemâ',
       "Falsafe, Ŝe'r o Adabiyât",
       'Mohandesi',
+      'Piŝnahâd e Ŝomâ',
     ];
 
     const AUDIO_CHANNELS = [
@@ -646,6 +649,10 @@
         text: "Âqâz e marhale ye tâze ye Râdio Irân bâ baxŝhâ ye Video-Mehvar, Zirnevis e Dabire o Moammâhâ ye Haftegi.",
       },
       {
+        articleId: 16,
+        text: "Piŝnahâd e Ŝomâ: Maqâle, ŝe'r, deklame ye sedâi yâ video ye piŝnahâdi e xod râ be editor@radioiran.com befrestid.",
+      },
+      {
         articleId: 15,
         text: "Falsafe, Ŝe'r o Adabiyât: Qazaliyât e Hâfez o Masnavi e Mowlavi bâ xatt e Dabire o zirnevis e hamzamân.",
       },
@@ -656,10 +663,6 @@
       {
         articleId: 12,
         text: "Varzeŝ: Raqâbathâ ye futbâl e Orupâ o dastâvardhâ ye tâze ye ŝatranjbâzân e javân dar Estokholm.",
-      },
-      {
-        articleId: 6,
-        text: "Mohandesi: Sâxt e polhâ ye sabok bâ masâleh e bâzyâfti dar ŝomâl e Orupâ.",
       },
     ];
 
@@ -770,7 +773,7 @@
           { start: 0, end: 16, dabire: 'Dar in gozâreŝ e kutâh, negâhi dârim be tâzetarin xabarhâ ye dâneŝ o fanâvari.', gloss: 'In this brief report, we look at the latest science and tech news.' },
           { start: 16, end: 38, dabire: 'Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.', gloss: "NASA's space telescope has captured fresh images of planetary auroras." },
           { start: 38, end: 68, dabire: "Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo'di piŝraft karde-and.", gloss: 'Meanwhile, researchers have made strides in 3D-printed lightweight robots.' },
-          { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' },
+          { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' }
         ],
       },
       {
@@ -912,10 +915,32 @@
         views: 1480,
         visualTheme: 'broadcast',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa'âliyat e xod, sâxtâr e xabari o farhangi e jâme'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e'temâd dar zaminehâ ye xabarhâ ye ruz, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.",
           "Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.",
           "Bar asâs e sâxtâr e tahririye ye Râdio Irân, tamâm e piŝnahâdhâ ye xabari o gozâreŝhâ ye tahiyeŝode pas az barresi o ta'yid e nahâi e Sardabir, Jalâl Maleki dar Sued, bar ruye sâyt montaŝer miŝavand.",
+        ],
+      },
+      {
+        id: 16,
+        status: 'approved',
+        category: 'Piŝnahâd e Ŝomâ',
+        title: "Piŝnahâd e Ŝomâ: Maqâle, Ŝe'r, Deklame ye Sedâi o Videohâ ye Xod râ bâ Râdio Irân be Eŝterâk Bogozârid",
+        deck: "Baxŝ e tâze ye Piŝnahâd e Ŝomâ jâi barâye nevisandegân, ŝâerân, paĵuheŝgarân o xânandegân e Râdio Irân dar sarâsar e jahân ast.",
+        author: 'Tahririye ye Râdio Irân — editor@radioiran.com',
+        time: '10 desâmbr 2026 — 14:00 CET',
+        shortTime: 'Tâze',
+        views: 860,
+        visualTheme: 'community',
+        coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
+        body: [
+          "Râdio Irân barâye goftogu o hamkâri bâ xânandegân, ŝâerân, nevisandegân o alâqemandân e farhang o zabân e Fârsi sâxte ŝode ast. Agar maqâlei dar zaminehâ ye dâneŝ, adabiyât, sinemâ, musiqi, sabk e zendegi yâ tajrobehâ ye zendegi dar sarâsar e jahân neveŝte-id, xoŝhâl miŝavim ân râ barâye mâ befrestid.",
+          "Hamcenin agar ŝe'ri sorude-id yâ deklamei az aŝ'âr e Fârsi râ zabt karde-id, mitavânid zabt e sedâi e xod (.mp3 yâ .m4a) râ be hamrâh e matn e ŝe'r befrestid tâ pas az barresi o bar-gardân be xatt e Dabire, hamrâh bâ paxŝ e sedâ dar in baxŝ montaŝer ŝavad.",
+          "Matâleb e xod râ — ce be xatt e PersoArabic o ce be xatt e Dabire — be neŝâni e editor@radioiran.com ersâl konid. Tamâm e piŝnahâdhâ pas az barresi e tahririye o ta'yid e Sardabir bâ nâm e nevisande yâ guyande montaŝer miŝavand.",
         ],
       },
       {
@@ -930,10 +955,12 @@
         views: 940,
         visualTheme: 'literature',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân bâ hadaf e peyvand dâdan e xânandegân bâ ganjine ye andiŝe, ŝe'r e kelâsik o adabiyât e moâser e Irân râh-andâzi ŝode ast. Dar in baxŝ, mesrâ'hâ ye ŝe'r bâ neŝâne ye ' / ' az ham jodâ miŝavand tâ ritm o âhang e ŝe'r dar xatt e Dabire be sâdegi xânde ŝavad.",
           "Barâye nemune, in beyt e maŝhur az Hâfez dar Ŝirâz: «Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim» — yâ âqâz e Masnavi e Mowlavi: «Beŝnow in ney con ŝekâyat mikonad / Az jodâihâ hekâyat mikonad».",
-          "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsufân e Irâni o jahâni hamrâh bâ file-hâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod.",
+          "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsufân e Irâni o jahâni hamrâh bâ zabthâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod.",
         ],
       },
       {
@@ -948,6 +975,8 @@
         views: 1120,
         visualTheme: 'science',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Paĵuheŝgarân e dâneŝgâhi dar Estokholm o Gotenborg dar gozâreŝi tâze e'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.",
           "In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya'ni ta'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad.",
@@ -965,6 +994,8 @@
         views: 980,
         visualTheme: 'music',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           'Dar mâhhâ ye axir, guruhhâ ye javân e musiqi e Irâni dar dâxel o xârej az keŝvar bâ tarkib e sâzhâ ye asil mânand e setâr, târ o kamânce bâ ritmhâ ye emruzi o elektronik, tavajjoh e hezârân ŝenavande râ dar YouTube be xod jalb karde-and.',
           'Dar baxŝ e Musiqi e Râdio Irân, har hafte 1 tâ 3 video ye tâze o porbinande ye YouTube râ bâ moarrefi e kutâh o ravân be xatt e Dabire entexâb mikonim.',
@@ -982,6 +1013,8 @@
         views: 890,
         visualTheme: 'fashion',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye towlidât e kutâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi'i tamarkoz karde-and.",
           "Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and.",
@@ -999,6 +1032,8 @@
         views: 1040,
         visualTheme: 'cooking',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Dar ruzhâ ye sard e desâmbr, hic qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na'nâdâq o piâzdâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.",
           "Tarkib e esfenâj e tâze, ja'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâciti o adas, natijei besyâr nazdik be ta'm e asil ijâd mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast.",
@@ -1016,6 +1051,8 @@
         views: 760,
         visualTheme: 'shopping',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Dar âstâne ye ta'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsiye mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.",
           "Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju'i e qâbel e tavajjohi ijâd konad.",
@@ -1033,6 +1070,8 @@
         views: 920,
         visualTheme: 'sports',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Hafte ye gozaŝte bâ bâzihâ ye porhayajân dar lig-hâ ye mo'tabar e Orupâ hamrâh bud o candin bâzikon e javân e Irâni dar timhâ ye Orupâi amalkard e qâbel e tavajjohi az xod neŝân dâdand.",
           "Dar kenâr e futbâl, mosâbeqât e beynolmelali e ŝatranj e zemestâni dar Estokholm niz bâ hozur e ostâdân e bozorg o javânân e mosta'edd bargozâr ŝod.",
@@ -1050,6 +1089,8 @@
         views: 870,
         visualTheme: 'internet',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Estefâde az gozarvâĵehâ ye yektâ, fa'âl kardan e ta'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo'assertarin râh barâye jelogiri az nofuz be hesâbhâ ye kârbari ast.",
           "Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod.",
@@ -1067,6 +1108,8 @@
         views: 740,
         visualTheme: 'lifestyle',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar sâat e bioloĵiki e badan asar bogozârad. Motaxassesân towsiye mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxŝ e âqâzin e ruz anjâm ŝavad.",
           "Tarkib e piâderavi e sabok, taqziye ye mota'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast.",
@@ -1084,6 +1127,8 @@
         views: 810,
         visualTheme: 'cinema',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           'Dar jaŝnvârehâ ye pâizi o zemestâni e Orupâ, sinemâ ye mostaqel hamcenân sahm e bozorgi dar goftoguhâ ye farhangi dârad. Filmhâi bâ budje ye mahdud ammâ filmnâmehâ ye qavi, esteqbâl e garm e tamâŝâgarân râ be hamrâh dâŝte-and.',
           'Dar Râdio Irân, naqd o barresi e âsâr e barjaste ye sinemâ, musiqi o honarhâ ye tajassomi be zabân e sâde o dar xatt e Dabire erâe miŝavad.',
@@ -1101,6 +1146,8 @@
         views: 685,
         visualTheme: 'engineering',
         coverImage: '',
+        audioUrl: '',
+        audioCaption: '',
         body: [
           "San'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bâzyâfti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.",
           'Âzmâyeŝhâ ye meydâni neŝân midahad ke in masâleh az nazar e estehkâm o tul e omr bâ nomunehâ ye sonnati barâbari mikonand.',
@@ -1108,9 +1155,6 @@
       },
     ];
 
-    // =========================================================================
-    // INTERACTIVE PUZZLE DATA (ŜATRANJ O MOAMMÂ)
-    // =========================================================================
     const CHESS_PUZZLES = [
       {
         title: 'Moammâ ye Ŝatranj #1 — Mât dar Yek Harekat',
@@ -1185,9 +1229,6 @@
       },
     ];
 
-    // =========================================================================
-    // APPLICATION STATE
-    // =========================================================================
     const state = {
       activeCategory: 'Hame',
       searchQuery: '',
@@ -1216,9 +1257,6 @@
       riddleChoice: null,
     };
 
-    // =========================================================================
-    // TOPIC VISUALS & NANO BANANA ARTWORK GENERATOR
-    // =========================================================================
     const TOPIC_THEMES = {
       broadcast: { bg1: '#1a1a1a', bg2: '#7f1d1d', accent: '#f59e0b', label: 'XABARHÂ' },
       science: { bg1: '#0f172a', bg2: '#0e7490', accent: '#38bdf8', label: 'DÂNEŜ' },
@@ -1232,6 +1270,7 @@
       cinema: { bg1: '#18181b', bg2: '#581c87', accent: '#fbbf24', label: 'HONAR O SINEMÂ' },
       literature: { bg1: '#231815', bg2: '#7c2d12', accent: '#fcd34d', label: "FALSAFE, ŜE'R O ADABIYÂT" },
       engineering: { bg1: '#0f172a', bg2: '#0369a1', accent: '#fb923c', label: 'MOHANDESI' },
+      community: { bg1: '#1f1916', bg2: '#991b1b', accent: '#fcd34d', label: 'PIŜNAHÂD E ŜOMÂ' },
     };
 
     function getTopicSvgIcon(theme) {
@@ -1248,6 +1287,7 @@
         cinema: '<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><polygon points="10,9 16,12 10,15" fill="currentColor"/>',
         literature: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
         engineering: '<path d="M3 18h18M4 18c2-8 14-8 16 0M8 18v-5m4 5v-7m4 7v-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+        community: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.8" fill="none"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.8" fill="none"/>',
       };
       return icons[theme] || icons.broadcast;
     }
@@ -1334,59 +1374,55 @@
           ctx.lineTo(0, 75);
           ctx.stroke();
           break;
+        case 'community':
+          ctx.strokeRect(-130, -75, 260, 150);
+          ctx.beginPath();
+          ctx.moveTo(-130, -75);
+          ctx.lineTo(0, 15);
+          ctx.lineTo(130, -75);
+          ctx.stroke();
+          break;
         case 'engineering':
           ctx.beginPath();
           ctx.moveTo(-170, 55);
           ctx.lineTo(170, 55);
+          ctx.moveTo(-150, 55);
+          ctx.quadraticCurveTo(0, -75, 150, 55);
           ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(0, 55, 130, Math.PI, 0);
-          ctx.stroke();
-          for (let x = -90; x <= 90; x += 45) {
-            ctx.beginPath();
-            ctx.moveTo(x, 55);
-            ctx.lineTo(x, -45);
-            ctx.stroke();
-          }
           break;
         default:
           ctx.beginPath();
-          ctx.arc(0, 0, 75, 0, Math.PI * 2);
+          ctx.arc(0, 0, 72, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(0, 0, 115, -0.45, 0.45);
+          ctx.arc(0, 0, 112, -Math.PI * 0.3, Math.PI * 0.3);
           ctx.stroke();
           ctx.beginPath();
-          ctx.arc(0, 0, 115, Math.PI - 0.45, Math.PI + 0.45);
+          ctx.arc(0, 0, 112, Math.PI * 0.7, Math.PI * 1.3);
           ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(0, 0, 18, 0, Math.PI * 2);
-          ctx.fill();
+          break;
       }
       ctx.restore();
 
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.fillRect(0, 468, 960, 72);
-      ctx.fillStyle = '#B80000';
-      ctx.fillRect(36, 486, 8, 36);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 18px Inter, sans-serif';
-      ctx.fillText(`RÂDIO IRÂN  •  ${t.label}`, 58, 508);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.72)';
-      ctx.font = '500 14px Inter, sans-serif';
-      ctx.fillText('WWW.RADIOIRAN.COM  —  Nano Banana Editorial Illustration', 58, 528);
+      ctx.fillRect(0, 476, 960, 64);
+      ctx.fillStyle = t.accent;
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText(`RÂDIO IRÂN  •  ${t.label}`, 36, 514);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.font = '14px Inter, sans-serif';
+      ctx.fillText('WWW.RADIOIRAN.COM', 745, 514);
 
       return canvas.toDataURL('image/png');
     }
 
-    function generateArticleArt(articleId, silent = false) {
+    function generateArticleArt(articleId) {
       const article = ARTICLES.find((a) => a.id === articleId);
       if (!article) return;
 
       state.generatingIds[articleId] = true;
       renderApp();
+      if (state.activeModalArticleId === articleId) renderModalVisual(article);
 
       setTimeout(() => {
         const dataUrl = createNanoBananaCanvasArt(article);
@@ -1396,27 +1432,37 @@
           localStorage.setItem('radioiran_nano_art_v2', JSON.stringify(state.generatedArt));
         } catch (e) {}
         renderApp();
-        if (state.activeModalArticleId === articleId) {
-          renderModalVisual(article);
-        }
-        if (!silent) {
-          showToast('Tasvir bâ Nano Banana âmâde ŝod');
-        }
-      }, 380);
+        if (state.activeModalArticleId === articleId) renderModalVisual(article);
+        showToast('Tasvir e PNG bâ Nano Banana sâxte ŝod');
+      }, 450);
     }
 
     function generateBatchArt() {
-      const btnLabel = document.getElementById('btn-nano-batch-label');
-      if (btnLabel) btnLabel.textContent = 'Dar hâl e sâxt...';
-      ARTICLES.forEach((article, idx) => {
-        setTimeout(() => {
-          generateArticleArt(article.id, true);
-          if (idx === ARTICLES.length - 1) {
-            if (btnLabel) btnLabel.textContent = 'Tasâvir bâ Nano Banana';
-            showToast('Tamâm e tasâvir e xabari bâ Nano Banana towlid ŝodand!');
-          }
-        }, idx * 90);
+      const pending = ARTICLES.filter((a) => !a.coverImage && !state.generatedArt[a.id]);
+      if (!pending.length) {
+        showToast('Hame ye maqâlât tasvir dârand');
+        return;
+      }
+      const labelEl = document.getElementById('btn-nano-batch-label');
+      if (labelEl) labelEl.textContent = 'Dar hâl e sâxt...';
+
+      pending.forEach((article) => {
+        state.generatingIds[article.id] = true;
       });
+      renderApp();
+
+      setTimeout(() => {
+        pending.forEach((article) => {
+          state.generatedArt[article.id] = createNanoBananaCanvasArt(article);
+          delete state.generatingIds[article.id];
+        });
+        try {
+          localStorage.setItem('radioiran_nano_art_v2', JSON.stringify(state.generatedArt));
+        } catch (e) {}
+        if (labelEl) labelEl.textContent = 'Tasâvir bâ Nano Banana';
+        renderApp();
+        showToast(`${pending.length} tasvir e PNG sâxte ŝod`);
+      }, 650);
     }
 
     function downloadPng(articleId) {
@@ -1428,7 +1474,7 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast('File e PNG zaxire ŝod');
+      showToast('Tasvir e PNG zaxire ŝod');
     }
 
     function renderArticleVisual(article, aspectClass = 'aspect-video') {
@@ -1499,9 +1545,6 @@
       `;
     }
 
-    // =========================================================================
-    // EDITORIAL STATUS HELPERS
-    // =========================================================================
     function getArticleEditorial(article) {
       const override = state.editorState[article.id];
       return {
@@ -1520,9 +1563,6 @@
       return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-neutral-100 text-neutral-700 border border-neutral-300">⏳ Dar Entezâr</span>`;
     }
 
-    // =========================================================================
-    // YOUTUBE VIDEO CARD & SYNCHRONIZED DABIRE CAPTION PLAYER
-    // =========================================================================
     function renderVideoCard(video, compact = false) {
       const thumbUrl = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
       return `
@@ -1605,7 +1645,7 @@
       return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     }
 
-    function mountYouTubePlayer(video) {
+    function mountYouTubePlayer(video, retryCount = 0) {
       const mount = document.getElementById('yt-player-mount');
       if (!mount) return;
 
@@ -1616,6 +1656,22 @@
         state.ytPlayer = null;
       }
 
+      if (!(window.YT && window.YT.Player)) {
+        mount.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center bg-black text-neutral-300 text-xs">
+            Dar hâl e bârgiri e paxŝkonande ye YouTube...
+          </div>
+        `;
+        if (retryCount < 20) {
+          setTimeout(() => {
+            if (state.activeVideo && state.activeVideo.id === video.id) {
+              mountYouTubePlayer(video, retryCount + 1);
+            }
+          }, 250);
+        }
+        return;
+      }
+
       mount.innerHTML = `<div id="yt-player-target" class="w-full h-full"></div>`;
 
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -1623,6 +1679,7 @@
         autoplay: 0,
         mute: 0,
         rel: 0,
+        enablejsapi: 1,
         modestbranding: 1,
         playsinline: 1,
       };
@@ -1630,50 +1687,44 @@
         playerVars.origin = window.location.origin;
       }
 
-      if (window.YT && window.YT.Player) {
-        state.ytPlayer = new window.YT.Player('yt-player-target', {
-          videoId: video.videoId,
-          width: '100%',
-          height: '100%',
-          playerVars,
-          events: {
-            onReady: (event) => {
-              const iframe = event.target.getIframe();
-              if (iframe) {
-                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-              }
-              try {
-                event.target.unMute();
-                event.target.setVolume(100);
-              } catch (e) {}
-            },
-            onError: () => {
-              mount.innerHTML = `
-                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-neutral-900 text-white space-y-3">
-                  <p class="text-sm font-bold text-amber-400">Paxŝ e mostaqim dar in panjare mahdud ast.</p>
-                  <p class="text-xs text-neutral-300 max-w-md">Barâye tamâŝâ ye video be surat e kâmel, ruye dokme ye zir kelik konid:</p>
-                  <a href="https://www.youtube.com/watch?v=${video.videoId}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold">
-                    Tamâŝâ dar YouTube ↗
-                  </a>
-                </div>
-              `;
-            },
+      state.ytPlayer = new window.YT.Player('yt-player-target', {
+        videoId: video.videoId,
+        width: '100%',
+        height: '100%',
+        playerVars,
+        events: {
+          onReady: (event) => {
+            const iframe = event.target.getIframe();
+            if (iframe) {
+              iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            }
+            try {
+              event.target.unMute();
+              event.target.setVolume(100);
+            } catch (e) {}
           },
-        });
-      } else {
-        const originParam = isHttp && window.location.origin !== 'null' ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
-        mount.innerHTML = `
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1${originParam}"
-            title="${video.title}"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
-        `;
-      }
+          onStateChange: (event) => {
+            if (window.YT && event.data === window.YT.PlayerState.PLAYING) {
+              try {
+                if (event.target.isMuted()) event.target.unMute();
+                if (event.target.getVolume() === 0) event.target.setVolume(100);
+              } catch (e) {}
+            }
+          },
+          onError: () => {
+            mount.innerHTML = `
+              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-neutral-900 text-white space-y-3">
+                <p class="text-sm font-bold text-amber-400">Paxŝ e mostaqim dar in panjare mahdud ast.</p>
+                <p class="text-xs text-neutral-300 max-w-md">Barâye tamâŝâ ye video be surat e kâmel, ruye dokme ye zir kelik konid:</p>
+                <a href="https://www.youtube.com/watch?v=${video.videoId}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-bold">
+                  Tamâŝâ dar YouTube ↗
+                </a>
+              </div>
+            `;
+          },
+        },
+      });
     }
 
     function updateCaptionDisplay(currentTime) {
@@ -1719,6 +1770,8 @@
     function openVideoModal(videoIdKey) {
       const video = YOUTUBE_VIDEOS.find((v) => v.id === videoIdKey);
       if (!video) return;
+
+      if (state.audioPlaying) toggleAudioPlay(false);
 
       state.activeVideo = video;
       loadYouTubeIframeAPI();
@@ -1797,13 +1850,52 @@
       modal.classList.remove('flex');
     }
 
-    // =========================================================================
-    // ARTICLE MODAL & CHIEF EDITOR WORKFLOW
-    // =========================================================================
     function renderModalVisual(article) {
       const container = document.getElementById('modal-visual');
       if (!container) return;
       container.innerHTML = renderArticleVisual(article, 'aspect-video');
+    }
+
+    function renderModalAudio(article) {
+      const box = document.getElementById('modal-audio-box');
+      if (!box) return;
+      if (article.audioUrl) {
+        box.innerHTML = `
+          <div class="p-4 rounded-md bg-neutral-900 text-white border border-neutral-800 space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">
+                  SEDÂ / DEKLAME
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-amber-300">
+                  ${article.audioCaption || 'Ŝenidan e Zabt e Sedâi'}
+                </span>
+              </div>
+              <a
+                href="${article.audioUrl}"
+                download
+                class="text-[11px] text-neutral-400 hover:text-white underline"
+              >
+                Dânlod e Sedâ
+              </a>
+            </div>
+            <audio
+              id="modal-audio-element"
+              controls
+              preload="metadata"
+              onplay="if (state.audioPlaying) toggleAudioPlay(false);"
+              class="w-full h-10"
+            >
+              <source src="${article.audioUrl}" />
+              Morurgar e ŝomâ az paxŝ e sedâ poŝtibâni nemikonad.
+            </audio>
+          </div>
+        `;
+        box.classList.remove('hidden');
+      } else {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+      }
     }
 
     function openArticleModal(articleId) {
@@ -1821,6 +1913,7 @@
       document.getElementById('modal-time').textContent = article.time;
 
       renderModalVisual(article);
+      renderModalAudio(article);
 
       const bodyContainer = document.getElementById('modal-body');
       bodyContainer.innerHTML = (article.body || [])
@@ -1864,6 +1957,13 @@
     }
 
     function closeArticleModal() {
+      const audioEl = document.getElementById('modal-audio-element');
+      if (audioEl) {
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch (e) {}
+      }
       state.activeModalArticleId = null;
       document.getElementById('revision-box').classList.add('hidden');
       const modal = document.getElementById('article-modal');
@@ -1871,9 +1971,6 @@
       modal.classList.remove('flex');
     }
 
-    // =========================================================================
-    // INTERACTIVE PUZZLES VIEW (ŜATRANJ O MOAMMÂ)
-    // =========================================================================
     function handleChessSquareClick(r, c) {
       const puzzle = CHESS_PUZZLES[state.chessIndex];
       if (state.chessSolved) return;
@@ -2116,9 +2213,6 @@
       renderApp();
     }
 
-    // =========================================================================
-    // MAIN PAGE RENDERER
-    // =========================================================================
     function renderNavigation() {
       const desktopNav = document.getElementById('desktop-nav');
       const mobileNav = document.getElementById('mobile-nav');
@@ -2195,8 +2289,15 @@
           <div>
             ${renderArticleVisual(article, 'aspect-video')}
             <div class="p-4 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${article.category}</span>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${article.category}</span>
+                  ${
+                    article.audioUrl
+                      ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-charcoal text-amber-300 text-[10px] font-bold">🎧 Sedâ</span>`
+                      : ''
+                  }
+                </div>
                 ${getStatusBadgeHtml(ed.status)}
               </div>
               <h3 class="editorial-headline font-editorial font-bold ${compact ? 'text-sm' : 'text-base'} leading-snug text-charcoal transition-colors">
@@ -2210,6 +2311,53 @@
             <span>${article.views} bâzdid</span>
           </div>
         </article>
+      `;
+    }
+
+    function renderContributorCallout() {
+      return `
+        <section class="bg-surface border border-hairline rounded-lg p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-hairline pb-5">
+            <div class="space-y-1.5 max-w-2xl">
+              <span class="inline-block px-2 py-0.5 rounded bg-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">
+                Hamkâri bâ Râdio Irân
+              </span>
+              <h2 class="font-editorial font-bold text-xl sm:text-2xl text-charcoal">
+                Maqâle, Ŝe'r, Zabt e Sedâi yâ Video ye Piŝnahâdi e Xod râ Befrestid
+              </h2>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Xânandegân, nevisandegân, ŝâerân o paĵuheŝgarân mitavânand matâleb e xod râ — ce be xatt e PersoArabic o ce be xatt e Dabire — barâye barresi o enteŝâr dar Râdio Irân ersâl konand.
+              </p>
+            </div>
+            <a
+              href="mailto:editor@radioiran.com?subject=Pi%C5%9Dnah%C3%A2d%20be%20R%C3%A2dio%20Ir%C3%A2n"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-crimson hover:bg-crimsonDark text-white text-xs sm:text-sm font-bold transition-colors shadow-sm shrink-0"
+            >
+              <span>✉ Ersâl be editor@radioiran.com</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 bg-white rounded border border-hairline space-y-1.5">
+              <div class="font-extrabold text-charcoal">1. Maqâle, Gozâreŝ yâ Ŝe'r</div>
+              <p class="text-muted leading-relaxed">
+                Yâddâŝt, naqd e ketâb o film, yâ aŝ'âr e xod râ befrestid. Tahririye matn râ be xatt e Dabire bar-migardânad.
+              </p>
+            </div>
+            <div class="p-4 bg-white rounded border border-hairline space-y-1.5">
+              <div class="font-extrabold text-charcoal">2. Deklame o Zabt e Sedâi</div>
+              <p class="text-muted leading-relaxed">
+                Zabt e sedâi (.mp3 yâ .m4a) az xândan e ŝe'r yâ goftâr râ hamrâh bâ matn befrestid tâ bâ paxŝ e sedâ montaŝer ŝavad.
+              </p>
+            </div>
+            <div class="p-4 bg-white rounded border border-hairline space-y-1.5">
+              <div class="font-extrabold text-charcoal">3. Videohâ ye YouTube</div>
+              <p class="text-muted leading-relaxed">
+                Neŝâni e videohâ ye âmuzeŝi, honari yâ elmi e Fârsi râ barâye afzudan e zirnevis e Dabire piŝnahâd dahid.
+              </p>
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -2284,16 +2432,21 @@
       if (state.activeCategory !== 'Hame') {
         const catVideos = YOUTUBE_VIDEOS.filter((v) => v.category === state.activeCategory).slice(0, 3);
         const catArticles = ARTICLES.filter((a) => a.category === state.activeCategory);
+        const isContributorSection = state.activeCategory === 'Piŝnahâd e Ŝomâ';
 
         main.innerHTML = `
           <div class="space-y-8">
             <div class="border-b-2 border-crimson pb-3 flex flex-wrap items-end justify-between gap-2">
               <div>
-                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">Baxŝ e Extesâsi</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">
+                  ${isContributorSection ? 'Baxŝ e Xânandegân o Hamkârân' : 'Baxŝ e Extesâsi'}
+                </span>
                 <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">${state.activeCategory}</h1>
               </div>
               <span class="text-xs text-muted">${catVideos.length} video • ${catArticles.length} maqâle</span>
             </div>
+
+            ${isContributorSection ? renderContributorCallout() : ''}
 
             ${
               catVideos.length
@@ -2316,7 +2469,9 @@
               catArticles.length
                 ? `
               <section class="space-y-4">
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">Gozâreŝhâ o Matâleb</h2>
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+                  ${isContributorSection ? 'Âsâr o Piŝnahâdhâ ye Montaŝer-Ŝode' : 'Gozâreŝhâ o Matâleb'}
+                </h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                   ${catArticles.map((a) => renderArticleCard(a)).join('')}
                 </div>
@@ -2350,7 +2505,14 @@
                   ${renderArticleVisual(leadArticle, 'aspect-video')}
                   <div class="p-5 sm:p-6 space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">${leadArticle.category}</span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-crimson">${leadArticle.category}</span>
+                        ${
+                          leadArticle.audioUrl
+                            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-charcoal text-amber-300 text-[10px] font-bold">🎧 Sedâ</span>`
+                            : ''
+                        }
+                      </div>
                       ${getStatusBadgeHtml(getArticleEditorial(leadArticle).status)}
                     </div>
                     <h1 class="editorial-headline font-editorial font-black text-2xl sm:text-3xl leading-snug text-charcoal transition-colors">
@@ -2379,7 +2541,14 @@
                     >
                       <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${art.category}</span>
+                          <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson">${art.category}</span>
+                            ${
+                              art.audioUrl
+                                ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-charcoal text-amber-300 text-[10px] font-bold">🎧 Sedâ</span>`
+                                : ''
+                            }
+                          </div>
                           ${getStatusBadgeHtml(ed.status)}
                         </div>
                         <h2 class="editorial-headline font-editorial font-bold text-sm sm:text-base leading-snug text-charcoal transition-colors">
@@ -2452,6 +2621,31 @@
                 </p>
               </div>
 
+              <div class="p-5 bg-white border-2 border-crimson/80 rounded-md space-y-3 shadow-sm">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-crimson text-white">
+                  Hamkâri
+                </span>
+                <h3 class="font-editorial font-bold text-lg text-charcoal">Piŝnahâd e Ŝomâ</h3>
+                <p class="text-xs text-muted leading-relaxed">
+                  Maqâle, ŝe'r, deklame ye sedâi yâ video ye piŝnahâdi e xod râ barâye enteŝâr dar Râdio Irân befrestid.
+                </p>
+                <div class="flex flex-col gap-2 pt-1">
+                  <button
+                    type="button"
+                    onclick="selectCategory('Piŝnahâd e Ŝomâ'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+                    class="w-full py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-extrabold transition-colors"
+                  >
+                    Baxŝ e Piŝnahâd e Ŝomâ →
+                  </button>
+                  <a
+                    href="mailto:editor@radioiran.com?subject=Pi%C5%9Dnah%C3%A2d%20be%20R%C3%A2dio%20Ir%C3%A2n"
+                    class="w-full py-1.5 rounded bg-surface hover:bg-neutral-200 text-charcoal border border-hairline text-[11px] font-bold text-center transition-colors"
+                  >
+                    ✉ editor@radioiran.com
+                  </a>
+                </div>
+              </div>
+
               <div class="p-5 bg-charcoal text-white rounded-md space-y-3">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-crimson text-white">
                   Haftegi
@@ -2505,9 +2699,6 @@
       renderMainContent();
     }
 
-    // =========================================================================
-    // BREAKING NEWS TICKER & AUDIO PLAYER CONTROLS
-    // =========================================================================
     function renderBreakingTicker() {
       if (!BREAKING_NEWS.length) return;
       const item = BREAKING_NEWS[state.breakingIndex % BREAKING_NEWS.length];
@@ -2519,6 +2710,28 @@
     }
 
     let audioInterval = null;
+    function playStudioChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const gain = ctx.createGain();
+        const level = Math.max(0.02, (state.audioVolume / 100) * 0.12);
+        gain.gain.setValueAtTime(level, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+        gain.connect(ctx.destination);
+
+        [440, 554.37, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+          osc.connect(gain);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + 0.65);
+        });
+      } catch (e) {}
+    }
+
     function renderAudioChannels() {
       const container = document.getElementById('audio-channels');
       container.innerHTML = AUDIO_CHANNELS.map((ch) => {
@@ -2558,7 +2771,8 @@
         iconPlay.classList.add('hidden');
         iconPause.classList.remove('hidden');
         eq.classList.add('eq-playing');
-        statusText.textContent = 'Dar hâl e paxŝ...';
+        statusText.textContent = 'Dar hâl e paxŝ (Neŝâne ye Âzmâyeŝi)...';
+        playStudioChime();
         if (!audioInterval) {
           audioInterval = setInterval(() => {
             state.audioSeconds += 1;
@@ -2577,9 +2791,6 @@
       }
     }
 
-    // =========================================================================
-    // TOAST NOTIFICATION
-    // =========================================================================
     let toastTimeout = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -2594,9 +2805,6 @@
       }, 3200);
     }
 
-    // =========================================================================
-    // CMS JSON DATA LOADER (CLOUDFLARE PAGES + PAGES CMS)
-    // =========================================================================
     async function loadCmsData() {
       try {
         const [artRes, vidRes, brkRes] = await Promise.all([
@@ -2621,9 +2829,6 @@
       renderApp();
     }
 
-    // =========================================================================
-    // EVENT LISTENERS & BOOTSTRAP
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       renderBreakingTicker();
       renderAudioChannels();
@@ -2758,7 +2963,7 @@
 
       document.getElementById('btn-reset-pending').addEventListener('click', () => {
         updateArticleStatus('pending');
-        showToast('Vaz\'iyat be Dar Entezâr bâzgaŝt');
+        showToast("Vaz'iyat be Dar Entezâr bâzgaŝt");
       });
 
       document.addEventListener('keydown', (e) => {
