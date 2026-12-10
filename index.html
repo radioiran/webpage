@@ -744,6 +744,28 @@
         ],
       },
       {
+        id: 'yt-sabk-sleep',
+        videoId: '5MuIMqhT8DM',
+        startSeconds: 95,
+        category: 'Sabk e Zendegi',
+        featured: true,
+        duration: '19:19',
+        channel: 'TED — Dr. Matt Walker',
+        title: 'Xâb Niruy-e Xâreqolâde ye Ŝomâ Ast — Ta\'sir e Xâb bar Maqz, Hâfeze o Salâmati',
+        summary: 'Soxenrâni e Dr. Mat Vâker (Matt Walker) dar TED darbâre ye inke cerâ xâb e kâfi barâye yâdgiri, hâfeze, sâmâne ye imeni o salâmat e badan zaruri ast — bâ do towsiye ye sâde barâye behbud e xâb.',
+        captions: [
+          { start: 0, end: 65, dabire: 'Moqaddame ye soxanrâni e Dr. Mat Vâker darbâre ye naqŝ e hayâti e xâb dar salâmat e badan.', gloss: 'Introduction by Dr. Matt Walker on the vital role of sleep in physical health.' },
+          { start: 65, end: 83, dabire: 'Dar edâme, u darbâre ye ta\'sir e xâb bar maqz o salâmat e jesmi soxan miguyad.', gloss: 'Next, he explores what happens to both brain and body when we sleep—or lack sleep.' },
+          { start: 83, end: 124, dabire: 'Bâ maqz o kârkard e yâdgiri o hâfeze âqâz mikonim: ŝomâ ham ba\'d az yâdgiri barâye sabt e xâterehâ ye tâze o ham qabl az yâdgiri barâye âmâde kardan e maqz be xâb niyâz dârid.', gloss: 'You need sleep both after learning to hit save on new memories and before learning to prepare the brain like a dry sponge.' },
+          { start: 124, end: 193, dabire: 'Dar yek âzmâyeŝ, goruhi ke ŝab bidâr mânde budand dar mogâyese bâ goruhi ke 8 sâat xâbide budand, 40 darsad kâheŝ dar tavânâi e sâxt e hâfeze ye tâze neŝân dâdand.', gloss: 'In a study comparing an 8-hour sleep group with an all-nighter group, sleep deprivation caused a 40% deficit in making new memories.' },
+          { start: 193, end: 270, dabire: 'Baxŝ e hipokâmp dar maqz mânand e sanduq e daryâft e ettelâât amal mikonad; bi-xâbi in sanduq râ mibandad tâ dâdehâ ye tâze sabt naŝavand.', gloss: 'The hippocampus acts like the brain’s informational inbox; sleep deprivation shuts down that inbox.' },
+          { start: 270, end: 348, dabire: 'Mowjhâ ye amiq e maqz dar xâb e sangin (sleep spindles) xâterehâ râ az hâfeze ye kutâh-moddat be anbâr e boland-moddat e maqz montaqel mikonand.', gloss: 'Deep-sleep brainwaves and sleep spindles shift memories from short-term storage to permanent long-term memory.' },
+          { start: 521, end: 709, dabire: 'Kam-xâbi sâmâne ye imeni e badan râ za\'if mikonad o xatar e bimârihâ ye qalbi râ afzâyeŝ midahad.', gloss: 'Sleep loss weakens the immune system and increases cardiovascular risk.' },
+          { start: 861, end: 934, dabire: 'Do towsiye ye asli barâye xâb e behtar: avval, nazm (har ruz dar sâat e sâbet be xâb beravid o bidâr ŝavid); dovvom, xonak negah dâŝtan e otâq e xâb (hodud e 18 daraje ye sântigerâd).', gloss: 'Two key tips for better sleep: first, regularity (same bedtime and wake time every day); second, keep the bedroom cool (~18°C).' },
+          { start: 934, end: 1030, dabire: 'Xâb yek tajammol nist, balke yek zarurat e hayâti o behtarin râh e tabi\'at barâye salâmati o tul e omr ast.', gloss: 'Sleep is not an optional luxury—it is a non-negotiable biological necessity and Mother Nature’s life-support system.' },
+        ],
+      },
+      {
         id: 'yt-sabk-1',
         videoId: 'jdpmOxtUBqE',
         category: 'Sabk e Zendegi',
@@ -1554,7 +1576,7 @@
                 </span>
               </div>
               <span class="absolute bottom-2.5 right-2.5 px-1.5 py-0.5 rounded bg-black/85 text-white font-mono text-[11px] font-semibold">
-                ${video.duration}
+                ${video.startSeconds ? `${formatTimeSec(video.startSeconds)} • ` : ''}${video.duration}
               </span>
               <div class="absolute inset-0 flex items-center justify-center">
                 <div class="w-12 h-12 rounded-full bg-crimson/95 group-hover:bg-crimson group-hover:scale-110 transition-all flex items-center justify-center shadow-lg">
@@ -1649,6 +1671,9 @@
         modestbranding: 1,
         playsinline: 1,
       };
+      if (video.startSeconds) {
+        playerVars.start = Number(video.startSeconds);
+      }
       if (isHttp && window.location.origin && window.location.origin !== 'null') {
         playerVars.origin = window.location.origin;
       }
@@ -1746,7 +1771,8 @@
       document.getElementById('video-modal-channel').textContent = `${video.channel} • ${video.duration}`;
       document.getElementById('video-modal-title').textContent = video.title;
       document.getElementById('video-modal-summary').textContent = video.summary;
-      document.getElementById('video-yt-external').href = `https://www.youtube.com/watch?v=${video.videoId}`;
+      const startParam = video.startSeconds ? `&t=${video.startSeconds}s` : '';
+      document.getElementById('video-yt-external').href = `https://www.youtube.com/watch?v=${video.videoId}${startParam}`;
 
       const listEl = document.getElementById('video-transcript-list');
       listEl.innerHTML = (video.captions || [])
@@ -1768,7 +1794,7 @@
         )
         .join('');
 
-      updateCaptionDisplay(0);
+      updateCaptionDisplay(video.startSeconds || 0);
       mountYouTubePlayer(video);
 
       if (state.captionTimer) clearInterval(state.captionTimer);
@@ -2830,7 +2856,11 @@
         }
         if (vidRes.ok) {
           const data = await vidRes.json();
-          if (Array.isArray(data) && data.length) YOUTUBE_VIDEOS = data;
+          if (Array.isArray(data) && data.length) {
+            const cmsIds = new Set(data.map((v) => v.id));
+            const extraLocalVideos = YOUTUBE_VIDEOS.filter((v) => !cmsIds.has(v.id));
+            YOUTUBE_VIDEOS = [...extraLocalVideos, ...data];
+          }
         }
         if (brkRes.ok) {
           const data = await brkRes.json();
