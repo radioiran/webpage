@@ -432,7 +432,7 @@
     </div>
   </div>
 
-  <!-- ==================== 8. ARTICLE READER MODAL + AUDIO PLAYER + CHIEF EDITOR WORKFLOW ==================== -->
+  <!-- ==================== 8. ARTICLE READER MODAL + AUDIO PLAYER + PAGES CMS LINK ==================== -->
   <div
     id="article-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-[1px] p-3 sm:p-6 overflow-y-auto"
@@ -474,75 +474,27 @@
         <div id="modal-audio-box" class="hidden"></div>
         <div id="modal-body" class="font-editorial text-[15px] sm:text-base leading-8 text-charcoal space-y-4"></div>
 
-        <!-- CHIEF EDITOR APPROVAL PANEL -->
-        <div class="mt-8 p-4 sm:p-5 bg-surface border border-hairline rounded-md space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
-            <div>
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
-                Baxŝ e Sardabir — editor@radioiran.com
-              </h3>
-              <p class="text-xs text-muted mt-0.5">Barresi o ta'yid e nahâi qabl az enteŝâr dar Râdio Irân</p>
+        <!-- PAGES CMS EDITORIAL STATUS & DIRECT LINK -->
+        <div class="mt-8 p-4 sm:p-5 bg-surface border border-hairline rounded-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-charcoal">
+                Vaz'iyat dar Pages CMS:
+              </span>
+              <span id="editor-status-badge"></span>
             </div>
-            <span id="editor-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold"></span>
+            <p class="text-xs text-muted">
+              Barâye virâyeŝ, ta'yid yâ taqyir e vaz'iyat e enteŝâr, az Pages CMS estefâde konid.
+            </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              id="btn-approve"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              Ta'yid o Enteŝâr
-            </button>
-
-            <button
-              id="btn-request-edit"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              Darxâst e Virâyeŝ
-            </button>
-
-            <button
-              id="btn-reset-pending"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-semibold bg-white hover:bg-neutral-100 text-charcoal border border-hairline transition-colors"
-            >
-              Bâzgaŝt be Entezâr
-            </button>
-          </div>
-
-          <div id="revision-box" class="hidden space-y-2 pt-2">
-            <label for="revision-textarea" class="block text-xs font-semibold text-charcoal">
-              Yâddâŝt e Sardabir barâye Virâyeŝ:
-            </label>
-            <textarea
-              id="revision-textarea"
-              rows="3"
-              placeholder="Towsiyehâ ye virâyeŝi râ injâ benevisid..."
-              class="w-full p-2.5 text-xs sm:text-sm border border-hairline rounded bg-white focus:outline-none focus:border-crimson"
-            ></textarea>
-            <div class="flex justify-end">
-              <button
-                id="btn-save-note"
-                type="button"
-                class="px-4 py-1.5 rounded text-xs font-bold bg-crimson hover:bg-crimsonDark text-white transition-colors"
-              >
-                Sabt e Yâddâŝt
-              </button>
-            </div>
-          </div>
-
-          <div id="saved-note-display" class="hidden p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">
-            <strong class="block mb-1">Yâddâŝt e Sardabir:</strong>
-            <span id="saved-note-text"></span>
-          </div>
+          <a
+            href="https://app.pagescms.org/github/radioiran/webpage/main/file/articles"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded text-xs font-bold bg-charcoal hover:bg-crimson text-white transition-colors shrink-0"
+          >
+            <span>Virâyeŝ dar Pages CMS ↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -773,7 +725,7 @@
           { start: 0, end: 16, dabire: 'Dar in gozâreŝ e kutâh, negâhi dârim be tâzetarin xabarhâ ye dâneŝ o fanâvari.', gloss: 'In this brief report, we look at the latest science and tech news.' },
           { start: 16, end: 38, dabire: 'Teleskop e fazâi e NASA tasâvir e tâzei az ŝafaqhâ ye qotbi e sayyârehâ zabt karde ast.', gloss: "NASA's space telescope has captured fresh images of planetary auroras." },
           { start: 38, end: 68, dabire: "Hamzamân, paĵuheŝgarân dar sâxt e robâthâ ye sabok bâ câp e se-bo'di piŝraft karde-and.", gloss: 'Meanwhile, researchers have made strides in 3D-printed lightweight robots.' },
-          { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' }
+          { start: 68, end: 117, dabire: 'In fanâvarihâ mitavânand dar âyande dar pezeŝki o kâvoŝhâ ye fazâi be kâr beravand.', gloss: 'These technologies could serve medicine and space exploration in the future.' },
         ],
       },
       {
@@ -1229,9 +1181,12 @@
       },
     ];
 
+    const urlParams = new URLSearchParams(window.location.search);
+
     const state = {
       activeCategory: 'Hame',
       searchQuery: '',
+      showDrafts: urlParams.get('preview') === '1',
       breakingIndex: 0,
       audioOpen: false,
       audioPlaying: false,
@@ -1239,7 +1194,6 @@
       audioSeconds: 0,
       audioVolume: 80,
       activeModalArticleId: null,
-      editorState: JSON.parse(localStorage.getItem('radioiran_editor_v2') || '{}'),
       generatedArt: JSON.parse(localStorage.getItem('radioiran_nano_art_v2') || '{}'),
       generatingIds: {},
       activeVideo: null,
@@ -1545,12 +1499,24 @@
       `;
     }
 
-    function getArticleEditorial(article) {
-      const override = state.editorState[article.id];
-      return {
-        status: override?.status || article.status || 'pending',
-        note: override?.note || '',
-      };
+    function getArticleStatus(article) {
+      return article.status || 'pending';
+    }
+
+    function getVisibleArticles() {
+      if (state.showDrafts) return ARTICLES;
+      return ARTICLES.filter((a) => getArticleStatus(a) === 'approved');
+    }
+
+    function toggleDraftPreview() {
+      state.showDrafts = !state.showDrafts;
+      renderBreakingTicker();
+      renderApp();
+      showToast(
+        state.showDrafts
+          ? "Namâyeŝ e piŝnevis-hâ (Dar Entezâr) fa'âl ŝod"
+          : 'Faqat matâleb e ta\'yidŝode namâyeŝ dâde miŝavand'
+      );
     }
 
     function getStatusBadgeHtml(status) {
@@ -1903,10 +1869,11 @@
       if (!article) return;
 
       state.activeModalArticleId = articleId;
-      const ed = getArticleEditorial(article);
+      const status = getArticleStatus(article);
 
       document.getElementById('modal-category').textContent = article.category;
-      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHtml(ed.status);
+      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHtml(status);
+      document.getElementById('editor-status-badge').innerHTML = getStatusBadgeHtml(status);
       document.getElementById('modal-headline').textContent = article.title;
       document.getElementById('modal-deck').textContent = article.deck;
       document.getElementById('modal-author').textContent = article.author;
@@ -1920,40 +1887,9 @@
         .map((para) => `<p>${para}</p>`)
         .join('');
 
-      syncEditorPanel(article);
-
       const modal = document.getElementById('article-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-    }
-
-    function syncEditorPanel(article) {
-      const ed = getArticleEditorial(article);
-      document.getElementById('modal-top-status').innerHTML = getStatusBadgeHtml(ed.status);
-      document.getElementById('editor-status-badge').innerHTML = getStatusBadgeHtml(ed.status);
-
-      const noteDisplay = document.getElementById('saved-note-display');
-      const noteText = document.getElementById('saved-note-text');
-      if (ed.note) {
-        noteText.textContent = ed.note;
-        noteDisplay.classList.remove('hidden');
-      } else {
-        noteDisplay.classList.add('hidden');
-      }
-    }
-
-    function updateArticleStatus(status, note = null) {
-      const id = state.activeModalArticleId;
-      if (!id) return;
-      const existing = state.editorState[id] || {};
-      state.editorState[id] = {
-        status,
-        note: note !== null ? note : existing.note || '',
-      };
-      localStorage.setItem('radioiran_editor_v2', JSON.stringify(state.editorState));
-      const article = ARTICLES.find((a) => a.id === id);
-      if (article) syncEditorPanel(article);
-      renderApp();
     }
 
     function closeArticleModal() {
@@ -1965,7 +1901,6 @@
         } catch (e) {}
       }
       state.activeModalArticleId = null;
-      document.getElementById('revision-box').classList.add('hidden');
       const modal = document.getElementById('article-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -2280,7 +2215,7 @@
     }
 
     function renderArticleCard(article, compact = false) {
-      const ed = getArticleEditorial(article);
+      const status = getArticleStatus(article);
       return `
         <article
           onclick="openArticleModal(${article.id})"
@@ -2298,7 +2233,7 @@
                       : ''
                   }
                 </div>
-                ${getStatusBadgeHtml(ed.status)}
+                ${state.showDrafts ? getStatusBadgeHtml(status) : ''}
               </div>
               <h3 class="editorial-headline font-editorial font-bold ${compact ? 'text-sm' : 'text-base'} leading-snug text-charcoal transition-colors">
                 ${article.title}
@@ -2363,6 +2298,7 @@
 
     function renderMainContent() {
       const main = document.getElementById('main-content');
+      const visibleArticles = getVisibleArticles();
 
       if (state.searchQuery.trim()) {
         const q = state.searchQuery.trim().toLowerCase();
@@ -2373,7 +2309,7 @@
             v.category.toLowerCase().includes(q) ||
             (v.captions || []).some((c) => c.dabire.toLowerCase().includes(q))
         );
-        const matchedArticles = ARTICLES.filter(
+        const matchedArticles = visibleArticles.filter(
           (a) =>
             a.title.toLowerCase().includes(q) ||
             a.deck.toLowerCase().includes(q) ||
@@ -2431,7 +2367,10 @@
 
       if (state.activeCategory !== 'Hame') {
         const catVideos = YOUTUBE_VIDEOS.filter((v) => v.category === state.activeCategory).slice(0, 3);
-        const catArticles = ARTICLES.filter((a) => a.category === state.activeCategory);
+        const catArticles = visibleArticles.filter((a) => a.category === state.activeCategory);
+        const hiddenDraftsCount = ARTICLES.filter(
+          (a) => a.category === state.activeCategory && getArticleStatus(a) !== 'approved'
+        ).length;
         const isContributorSection = state.activeCategory === 'Piŝnahâd e Ŝomâ';
 
         main.innerHTML = `
@@ -2443,7 +2382,16 @@
                 </span>
                 <h1 class="font-editorial font-black text-2xl sm:text-3xl text-charcoal mt-1">${state.activeCategory}</h1>
               </div>
-              <span class="text-xs text-muted">${catVideos.length} video • ${catArticles.length} maqâle</span>
+              <div class="flex items-center gap-3 text-xs text-muted">
+                <span>${catVideos.length} video • ${catArticles.length} maqâle</span>
+                ${
+                  !state.showDrafts && hiddenDraftsCount > 0
+                    ? `<button type="button" onclick="toggleDraftPreview()" class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold hover:bg-amber-200 transition-colors">
+                        + ${hiddenDraftsCount} piŝnevis (Dar Entezâr)
+                      </button>`
+                    : ''
+                }
+              </div>
             </div>
 
             ${isContributorSection ? renderContributorCallout() : ''}
@@ -2476,24 +2424,52 @@
                   ${catArticles.map((a) => renderArticleCard(a)).join('')}
                 </div>
               </section>`
-                : ''
+                : `
+              <div class="p-6 bg-surface border border-hairline rounded-md text-xs text-muted flex flex-wrap items-center justify-between gap-3">
+                <span>Dar hâl e hâzer maqâle ye ta'yidŝodei dar in baxŝ nist.</span>
+                ${
+                  hiddenDraftsCount > 0
+                    ? `<button type="button" onclick="toggleDraftPreview()" class="px-3 py-1.5 rounded bg-charcoal text-white font-bold hover:bg-crimson transition-colors">
+                        Namâyeŝ e ${hiddenDraftsCount} Piŝnevis (Dar Entezâr)
+                      </button>`
+                    : ''
+                }
+              </div>`
             }
           </div>
         `;
         return;
       }
 
-      const leadArticle = ARTICLES[0];
-      const secondaryArticles = ARTICLES.slice(1, 5);
-      const remainingArticles = ARTICLES.slice(5);
+      const leadArticle = visibleArticles[0] || ARTICLES[0];
+      const secondaryArticles = visibleArticles.slice(1, 5);
+      const remainingArticles = visibleArticles.slice(5);
       const featuredVideos = YOUTUBE_VIDEOS.filter((v) => v.featured).slice(0, 3);
-      const mostRead = [...ARTICLES].sort((a, b) => b.views - a.views).slice(0, 5);
+      const mostRead = [...visibleArticles].sort((a, b) => b.views - a.views).slice(0, 5);
 
-      const approvedCount = ARTICLES.filter((a) => getArticleEditorial(a).status === 'approved').length;
-      const pendingCount = ARTICLES.filter((a) => getArticleEditorial(a).status === 'pending').length;
+      const approvedCount = ARTICLES.filter((a) => getArticleStatus(a) === 'approved').length;
+      const pendingCount = ARTICLES.filter((a) => getArticleStatus(a) !== 'approved').length;
 
       main.innerHTML = `
         <div class="space-y-10">
+          ${
+            state.showDrafts
+              ? `
+            <div class="p-3.5 rounded-md bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span class="font-bold text-amber-950">
+                👁 Hâlat e Piŝnamâyeŝ e Sardabir: Matâleb e «Dar Entezâr» niz namâyeŝ dâde miŝavand.
+              </span>
+              <button
+                type="button"
+                onclick="toggleDraftPreview()"
+                class="px-3 py-1 rounded bg-amber-900 text-white font-bold hover:bg-charcoal transition-colors"
+              >
+                Xoruĵ az Piŝnamâyeŝ
+              </button>
+            </div>`
+              : ''
+          }
+
           <!-- TOP EDITORIAL GRID -->
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-hairline">
             <div class="lg:col-span-7">
@@ -2513,7 +2489,7 @@
                             : ''
                         }
                       </div>
-                      ${getStatusBadgeHtml(getArticleEditorial(leadArticle).status)}
+                      ${state.showDrafts ? getStatusBadgeHtml(getArticleStatus(leadArticle)) : ''}
                     </div>
                     <h1 class="editorial-headline font-editorial font-black text-2xl sm:text-3xl leading-snug text-charcoal transition-colors">
                       ${leadArticle.title}
@@ -2533,7 +2509,7 @@
             <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               ${secondaryArticles
                 .map((art) => {
-                  const ed = getArticleEditorial(art);
+                  const status = getArticleStatus(art);
                   return `
                     <article
                       onclick="openArticleModal(${art.id})"
@@ -2549,7 +2525,7 @@
                                 : ''
                             }
                           </div>
-                          ${getStatusBadgeHtml(ed.status)}
+                          ${state.showDrafts ? getStatusBadgeHtml(status) : ''}
                         </div>
                         <h2 class="editorial-headline font-editorial font-bold text-sm sm:text-base leading-snug text-charcoal transition-colors">
                           ${art.title}
@@ -2594,17 +2570,25 @@
             <div class="lg:col-span-8 space-y-5">
               <div class="border-b-2 border-charcoal pb-2 flex items-center justify-between">
                 <h2 class="font-editorial font-bold text-lg sm:text-xl text-charcoal">Tâzetarin Gozâreŝhâ o Maqâlât</h2>
-                <span class="text-xs text-muted">${ARTICLES.length} matlab</span>
+                <span class="text-xs text-muted">${visibleArticles.length} matlab</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                ${remainingArticles.map((a) => renderArticleCard(a)).join('')}
-              </div>
+              ${
+                remainingArticles.length
+                  ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  ${remainingArticles.map((a) => renderArticleCard(a)).join('')}
+                </div>`
+                  : `
+                <div class="p-6 bg-surface border border-hairline rounded-md text-xs text-muted">
+                  Hame ye matâleb e ta'yidŝode dar baxŝ e bâlâ namâyeŝ dâde ŝode-and.
+                </div>`
+              }
             </div>
 
             <aside class="lg:col-span-4 space-y-6">
               <div class="p-5 bg-surface border border-hairline rounded-md space-y-3">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-charcoal border-b border-hairline pb-2">
-                  Vaz'iyat e Tahririye (Sardabir)
+                  Vaz'iyat e Tahririye (Pages CMS)
                 </h3>
                 <div class="grid grid-cols-2 gap-3 text-center">
                   <div class="p-3 bg-white rounded border border-hairline">
@@ -2616,9 +2600,27 @@
                     <div class="text-[11px] font-semibold text-muted mt-0.5">Dar Entezâr</div>
                   </div>
                 </div>
-                <p class="text-[11px] text-muted leading-relaxed">
-                  Ruye har maqâle kelik konid tâ dar panjere ye Sardabir ân râ ta'yid yâ virâyeŝ konid.
-                </p>
+                <div class="flex flex-col gap-2 pt-1">
+                  <button
+                    type="button"
+                    onclick="toggleDraftPreview()"
+                    class="w-full py-2 rounded border text-xs font-bold transition-colors ${
+                      state.showDrafts
+                        ? 'bg-amber-600 border-amber-600 text-white hover:bg-amber-700'
+                        : 'bg-white border-hairline text-charcoal hover:bg-neutral-100'
+                    }"
+                  >
+                    ${state.showDrafts ? '✓ Piŝnevis-hâ Roŝan Ast (Xâmuŝ Kardan)' : `Namâyeŝ e Piŝnevis-hâ (${pendingCount})`}
+                  </button>
+                  <a
+                    href="https://app.pagescms.org/github/radioiran/webpage/main/file/articles"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-2 rounded bg-charcoal hover:bg-crimson text-white text-xs font-bold text-center transition-colors"
+                  >
+                    Modiriyat dar Pages CMS ↗
+                  </a>
+                </div>
               </div>
 
               <div class="p-5 bg-white border-2 border-crimson/80 rounded-md space-y-3 shadow-sm">
@@ -2699,9 +2701,19 @@
       renderMainContent();
     }
 
+    function getVisibleBreakingNews() {
+      if (state.showDrafts) return BREAKING_NEWS;
+      const approvedIds = new Set(
+        ARTICLES.filter((a) => getArticleStatus(a) === 'approved').map((a) => a.id)
+      );
+      const filtered = BREAKING_NEWS.filter((b) => !b.articleId || approvedIds.has(b.articleId));
+      return filtered.length ? filtered : BREAKING_NEWS;
+    }
+
     function renderBreakingTicker() {
-      if (!BREAKING_NEWS.length) return;
-      const item = BREAKING_NEWS[state.breakingIndex % BREAKING_NEWS.length];
+      const list = getVisibleBreakingNews();
+      if (!list.length) return;
+      const item = list[state.breakingIndex % list.length];
       const el = document.getElementById('breaking-headline');
       if (el) {
         el.textContent = item.text;
@@ -2836,18 +2848,27 @@
       loadCmsData();
 
       setInterval(() => {
-        state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
-        renderBreakingTicker();
+        const list = getVisibleBreakingNews();
+        if (list.length) {
+          state.breakingIndex = (state.breakingIndex + 1) % list.length;
+          renderBreakingTicker();
+        }
       }, 7000);
 
       document.getElementById('breaking-prev').addEventListener('click', () => {
-        state.breakingIndex = (state.breakingIndex - 1 + BREAKING_NEWS.length) % BREAKING_NEWS.length;
-        renderBreakingTicker();
+        const list = getVisibleBreakingNews();
+        if (list.length) {
+          state.breakingIndex = (state.breakingIndex - 1 + list.length) % list.length;
+          renderBreakingTicker();
+        }
       });
 
       document.getElementById('breaking-next').addEventListener('click', () => {
-        state.breakingIndex = (state.breakingIndex + 1) % BREAKING_NEWS.length;
-        renderBreakingTicker();
+        const list = getVisibleBreakingNews();
+        if (list.length) {
+          state.breakingIndex = (state.breakingIndex + 1) % list.length;
+          renderBreakingTicker();
+        }
       });
 
       document.getElementById('brand-home').addEventListener('click', (e) => {
@@ -2938,32 +2959,6 @@
       document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
       document.getElementById('article-modal').addEventListener('click', (e) => {
         if (e.target.id === 'article-modal') closeArticleModal();
-      });
-
-      document.getElementById('btn-approve').addEventListener('click', () => {
-        updateArticleStatus('approved');
-        showToast("Matlab ta'yid o montaŝer ŝod!");
-      });
-
-      document.getElementById('btn-request-edit').addEventListener('click', () => {
-        const box = document.getElementById('revision-box');
-        box.classList.toggle('hidden');
-        const id = state.activeModalArticleId;
-        if (id && state.editorState[id]?.note) {
-          document.getElementById('revision-textarea').value = state.editorState[id].note;
-        }
-      });
-
-      document.getElementById('btn-save-note').addEventListener('click', () => {
-        const note = document.getElementById('revision-textarea').value.trim();
-        updateArticleStatus('revision', note);
-        document.getElementById('revision-box').classList.add('hidden');
-        showToast('Yâddâŝt e Sardabir sabt ŝod');
-      });
-
-      document.getElementById('btn-reset-pending').addEventListener('click', () => {
-        updateArticleStatus('pending');
-        showToast("Vaz'iyat be Dar Entezâr bâzgaŝt");
       });
 
       document.addEventListener('keydown', (e) => {
