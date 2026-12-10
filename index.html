@@ -766,17 +766,26 @@
         ],
       },
       {
-        id: 'yt-sabk-1',
-        videoId: 'jdpmOxtUBqE',
+        id: 'yt-sabk-2',
+        videoId: 'gedoSfZvBgE',
+        startSeconds: 72,
         category: 'Sabk e Zendegi',
         featured: false,
-        duration: '31:02',
-        channel: 'PersianPod101',
-        title: 'Yâdgiri e Goftogu ye Ruzmarre ye Fârsi dar 30 Daqiqe',
-        summary: 'Tamrin e ŝenidâri o goftâri barâye Fârsi-zabânân o alâqemandâni ke mixâhand bedune niyâz be xatt e PersoArabic Fârsi râ tamrin konand.',
+        duration: '05:45',
+        channel: 'TED-Ed — Shai Marcu',
+        title: 'Fâydehâ ye Xâb e Xub e Ŝabâne — Xâb Cegune Hâfeze râ Taqwiyat Mikonad?',
+        summary: 'Âmuzeŝ e kutâh e TED-Ed bâ ravâyat e Ŝây Mârku (Shai Marcu) darbâre ye inke dar hengâm e xâb ce ettefâqi dar maqz mioftad o cegune xâb e kâfi yâdgiri o hâfeze ye boland-moddat râ sâzmândehi mikonad.',
         captions: [
-          { start: 0, end: 20, dabire: 'Salâm! Hâl e ŝomâ cetowr ast? — Mamnun, man xubam.', gloss: 'Hello! How are you? — Thank you, I am well.' },
-          { start: 20, end: 50, dabire: "Bâ tamrin e jomlehâ ye ruzmarre mitavânid be sor'at dar goftogu e'temâd-be-nafs peydâ konid.", gloss: 'Practicing everyday phrases quickly builds speaking confidence.' },
+          { start: 0, end: 35, dabire: "Sâat e 4 e sobh ast o emtehân e bozorg haŝt sâat e digar ŝoru' miŝavad; âyâ bidâr bemânid yâ bexâbid?", gloss: "It's 4 a.m. and the big test is in eight hours—should you stay up cramming or go to sleep?" },
+          { start: 35, end: 72, dabire: 'Xâb nazdik be yek-sevvom e omr e mâ râ por mikonad o barâye tanzim e tanaffos, gardeŝ e xun o sâmâne ye imeni hayâti ast.', gloss: 'Sleep occupies nearly a third of our lives and regulates respiration, circulation, and immune response.' },
+          { start: 72, end: 89, dabire: "Xâb barâye maqz niz hayâti ast: hengâm e xâb, yek-panjom e xun e gardeŝi e badan be samt e maqz hedâyat miŝavad o bâzsâzi e fa'âl e hâfeze âqâz miŝavad.", gloss: 'Sleep is crucial for your brain: a fifth of your circulatory blood is channeled to it for active restructuring.' },
+          { start: 89, end: 107, dabire: "Ravânŝenâs Herman Ebinghâus neŝân dâd ke mâ be towr e ma'mul 40 darsad az matâleb e tâze râ dar 20 daqiqe ye avval farâmuŝ mikonim (monhani e farâmuŝi).", gloss: 'Psychologist Hermann Ebbinghaus showed we normally forget 40% of new material within the first 20 minutes.' },
+          { start: 107, end: 134, dabire: 'Bâ tasbit e hâfeze dar xâb, ettelâât az hâfeze ye kutâh-moddat be hâfeze ye pâydâr o boland-moddat montaqel miŝavand — bâ komak e baxŝ e hipokâmp dar maqz.', gloss: 'Memory consolidation moves information from short-term to durable long-term memory with the help of the hippocampus.' },
+          { start: 134, end: 171, dabire: 'Paĵuheŝhâ ye Brendâ Milner dar dahe ye 1950 neŝân dâd ke hipokâmp barâye sâxt e hâfeze ye bayâni (mânand e dânehâ o mafâhim e emtehân) zaruri ast.', gloss: "Brenda Milner's 1950s research revealed the hippocampus is essential for declarative memory like facts and concepts." },
+          { start: 171, end: 205, dabire: "Dar farâyand e an'etâfpaziri e asabi, peyvandhâ ye sinâpsi e tâze miân e noronhâ sâxte miŝavand o ŝabake ye asabi râ taqwiyat mikonand.", gloss: 'Through neuroplasticity, new synaptic buds form connections between neurons and strengthen the neural network.' },
+          { start: 205, end: 231, dabire: 'Xâterehâi ke bâ ehsâsât e qavi hamrâhand behtar sabt miŝavand, ammâ yeki az mohemmtarin avâmel e tasbit e hâfeze, yek xâb e xub e ŝabâne ast.', gloss: "Emotionally heightened memories are recorded better, and a good night's sleep is a major driver of consolidation." },
+          { start: 231, end: 288, dabire: 'Xâb az cahâr marhale taŝkil ŝode ast: dar xâb e amiq e mowj-e âheste, hâfeze ye bayâni dar qeshr e maqz tasbit miŝavad; va dar xâb e REM, hâfeze ye mahârati (mânand e navâxtan e piâno) taqwiyat miŝavad.', gloss: 'Sleep has four stages: slow-wave sleep consolidates declarative memory into the cortex, while REM sleep consolidates procedural skills.' },
+          { start: 288, end: 345, dabire: 'Pas kam-xâbi na tanhâ be salâmati âsib mizanad, balke bâes miŝavad dars o tamrin e ŝab e qabl râ niz farâmuŝ konid — bâ xâb e kâfi, har sobh bâ maqzi tâzetar o puyâtar bidâr miŝavid.', gloss: 'Skimping on sleep harms your health and makes you lose what you studied—proper sleep wakes you up with an improved brain.' },
         ],
       },
       {
@@ -2857,9 +2866,10 @@
         if (vidRes.ok) {
           const data = await vidRes.json();
           if (Array.isArray(data) && data.length) {
-            const cmsIds = new Set(data.map((v) => v.id));
+            const filteredCms = data.filter((v) => v.videoId !== 'jdpmOxtUBqE');
+            const cmsIds = new Set(filteredCms.map((v) => v.id));
             const extraLocalVideos = YOUTUBE_VIDEOS.filter((v) => !cmsIds.has(v.id));
-            YOUTUBE_VIDEOS = [...extraLocalVideos, ...data];
+            YOUTUBE_VIDEOS = [...extraLocalVideos, ...filteredCms];
           }
         }
         if (brkRes.ok) {
