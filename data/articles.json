@@ -1,0 +1,208 @@
+[
+  {
+    "id": 1,
+    "status": "approved",
+    "category": "Xabarhâ",
+    "title": "Râdio Irân bâ Tarrâhi e Tâze o Xatt e Dabire Âqâz be Kâr Mikonad",
+    "deck": "Paygâh e xabari o farhangi e WWW.RADIOIRAN.COM bâ hadaf e enteŝâr e gozâreŝhâ ye daqiq, bi-taraf o be-ruz dar hâl e âmâdesâzi barâye xânandegân e sarâsar e jahân ast.",
+    "author": "Tahririye ye Râdio Irân — Estokholm",
+    "time": "10 desâmbr 2026 — 09:15 CET",
+    "shortTime": "45 daqiqe piŝ",
+    "views": 1480,
+    "visualTheme": "broadcast",
+    "coverImage": "",
+    "body": [
+      "Paygâh e WWW.RADIOIRAN.COM dar dowre ye tâze ye fa'âliyat e xod, sâxtâr e xabari o farhangi e jâme'i râ bar asâs e meyârhâ ye ruznâmenegâri e beynolmelali tarrâhi karde ast. Hadaf e asli e in resâne, erâe ye gozâreŝhâ ye roŝan o qâbel e e'temâd dar zaminehâ ye xabarhâ ye ruz, dâneŝ, internet, mohandesi, honar, varzeŝ, mod, âŝpazi o sabk e zendegi ast.",
+      "Yeki az viĵegihâ ye mohemm e Râdio Irân, estefâde ye yekdast az neveŝtâr e Dabire barâye zabân e Fârsi ast. In ruykard bâes miŝavad xânandegân dar har guŝe ye jahân — az dâneŝjuyân o paĵuheŝgarân tâ naslhâ ye tâze ye Fârsi-zabân — betavânand matâleb râ be sâdegi o bâ deqqat e âvâi bexânand.",
+      "Bar asâs e sâxtâr e tahririye ye Râdio Irân, tamâm e piŝnahâdhâ ye xabari o gozâreŝhâ ye tahiyeŝode pas az barresi o ta'yid e nahâi e Sardabir, Jalâl Maleki dar Sued, bar ruye sâyt montaŝer miŝavand."
+    ]
+  },
+  {
+    "id": 15,
+    "status": "approved",
+    "category": "Falsafe, Ŝe'r o Adabiyât",
+    "title": "Baxŝ e Tâze ye Râdio Irân: Falsafe, Ŝe'r o Adabiyât bâ Xatt e Dabire",
+    "deck": "Az qazaliyât e Hâfez o Masnavi e Mowlavi tâ andiŝmandân o nevisandegân e moâser — xândan o ŝenidan e ŝe'r o falsafe ye Irâni barâye hame.",
+    "author": "Baxŝ e Falsafe, Ŝe'r o Adabiyât — Râdio Irân",
+    "time": "10 desâmbr 2026 — 11:30 CET",
+    "shortTime": "Tâze",
+    "views": 940,
+    "visualTheme": "literature",
+    "coverImage": "",
+    "body": [
+      "Baxŝ e Falsafe, Ŝe'r o Adabiyât dar Râdio Irân bâ hadaf e peyvand dâdan e xânandegân bâ ganjine ye andiŝe, ŝe'r e kelâsik o adabiyât e moâser e Irân râh-andâzi ŝode ast. Dar in baxŝ, mesrâ'hâ ye ŝe'r bâ neŝâne ye ' / ' az ham jodâ miŝavand tâ ritm o âhang e ŝe'r dar xatt e Dabire be sâdegi xânde ŝavad.",
+      "Barâye nemune, in beyt e maŝhur az Hâfez dar Ŝirâz: «Biâ tâ gol barafŝânim o mey dar sâqar andâzim / Falak râ saqf beŝkâfim o tarhi now darandâzim» — yâ âqâz e Masnavi e Mowlavi: «Beŝnow in ney con ŝekâyat mikonad / Az jodâihâ hekâyat mikonad».",
+      "Dar haftehâ ye âyande, moarrefi e ŝâerân, nevisandegân o filsufân e Irâni o jahâni hamrâh bâ file-hâ ye sedâi o videohâ ye deklame dar in baxŝ montaŝer xâhad ŝod."
+    ]
+  },
+  {
+    "id": 2,
+    "status": "pending",
+    "category": "Dâneŝ",
+    "title": "Dastâvard e Tâze dar Zaxiresâzi e Enerĵi e Xorŝidi barâye Ŝabakehâ ye Ŝahri",
+    "deck": "Guruhi az paĵuheŝgarân dar Sued o Âlmân sâxtâr e tâzei barâye bâtirihâ ye sâzgâr bâ mohit e zist moarrefi kardand ke hazine ye negahdâri râ be ŝekl e ceŝmgiri kâheŝ midahad.",
+    "author": "Baxŝ e Dâneŝ — Râdio Irân",
+    "time": "10 desâmbr 2026 — 08:40 CET",
+    "shortTime": "2 sâat piŝ",
+    "views": 1120,
+    "visualTheme": "science",
+    "coverImage": "",
+    "body": [
+      "Paĵuheŝgarân e dâneŝgâhi dar Estokholm o Gotenborg dar gozâreŝi tâze e'lâm kardand ke bâ tarkib e mavâdd e qeyr e nâder, tavâneste-and sâmâne ye zaxiresâzi e barqi besâzand ke dar damâhâ ye besyâr pâin niz kârâi e xod râ hefz mikonad.",
+      "In fanâvari mitavânad yeki az bozorgtarin câleŝhâ ye enerĵihâ ye tajdidpazir — ya'ni ta'min e barq dar ruzhâ ye abri o ŝabhâ ye tulâni e zemestân — râ be surat e amali hal konad."
+    ]
+  },
+  {
+    "id": 14,
+    "status": "pending",
+    "category": "Musiqi",
+    "title": "Mowj e Tâze ye Musiqi e Talfiqi e Irâni: Az Setâr o Kamânce tâ Sâzhâ ye Elektronik",
+    "deck": "Gozidei az porbinandetarin videohâ ye tâze ye YouTube dar howze ye musiqi e Irâni ke sonnat o novâvari râ be ham peyvand dâde-and.",
+    "author": "Baxŝ e Musiqi — Râdio Irân",
+    "time": "10 desâmbr 2026 — 08:10 CET",
+    "shortTime": "2 sâat piŝ",
+    "views": 980,
+    "visualTheme": "music",
+    "coverImage": "",
+    "body": [
+      "Dar mâhhâ ye axir, guruhhâ ye javân e musiqi e Irâni dar dâxel o xârej az keŝvar bâ tarkib e sâzhâ ye asil mânand e setâr, târ o kamânce bâ ritmhâ ye emruzi o elektronik, tavajjoh e hezârân ŝenavande râ dar YouTube be xod jalb karde-and.",
+      "Dar baxŝ e Musiqi e Râdio Irân, har hafte 1 tâ 3 video ye tâze o porbinande ye YouTube râ bâ moarrefi e kutâh o ravân be xatt e Dabire entexâb mikonim."
+    ]
+  },
+  {
+    "id": 9,
+    "status": "pending",
+    "category": "Mod",
+    "title": "Peyvand e Tarrâhi e Minimal e Skandinâvi bâ Pârcehâ ye Sonnati e Irâni",
+    "deck": "Tarrâhân e javân e puŝâk dar Estokholm o Milân dar majmuehâ ye zemestâni e xod az ranghâ ye tabi'i, pârcehâ ye bâdavâm o naqŝhâ ye sâde ye Irâni elhâm gerefte-and.",
+    "author": "Baxŝ e Mod — Râdio Irân",
+    "time": "9 desâmbr 2026 — 15:50 CET",
+    "shortTime": "3 sâat piŝ",
+    "views": 890,
+    "visualTheme": "fashion",
+    "coverImage": "",
+    "body": [
+      "Dar namâyeŝgâhhâ ye axir e mod dar ŝomâl e Orupâ, gerâyeŝ be mod e pâydâr o puŝâk e bâ-keyfiyat be surat e ceŝmgiri afzâyeŝ yâfte ast. Besyâri az tarrâhân be jâ ye towlidât e kutâh-moddat, bar ruye pârcehâ ye paŝmi, katân o abriŝam e tabi'i tamarkoz karde-and.",
+      "Candin tarrâh e Irâni-tabâr dar Orupâ niz bâ tarkib e borreŝhâ ye sâde ye Skandinâvi o rangbandihâ ye garm e Irâni (mânand e lâjvardi, anâri o za'ferâni), tavajjoh e montaqedân râ be xod jalb karde-and."
+    ]
+  },
+  {
+    "id": 10,
+    "status": "approved",
+    "category": "Âŝpazi",
+    "title": "Âŝ e Reŝte ye Zemestâni bâ Sabzihâ ye Dastresi-Pazir dar Orupâ",
+    "deck": "Râhnamâ ye sâde o qadam-be-qadam barâye poxt e yek âŝ e garm o xoŝta'm bâ mavâddi ke dar har foruŝgâh e mahalli peydâ miŝavad.",
+    "author": "Baxŝ e Âŝpazi — Râdio Irân",
+    "time": "9 desâmbr 2026 — 14:30 CET",
+    "shortTime": "4 sâat piŝ",
+    "views": 1040,
+    "visualTheme": "cooking",
+    "coverImage": "",
+    "body": [
+      "Dar ruzhâ ye sard e desâmbr, hic qazâi be andâze ye yek kâse âŝ e reŝte ye garm bâ na'nâdâq o piâzdâq delcasb nist. Barâye xânandegân e Râdio Irân dar xârej az keŝvar, peydâ kardan e sabzihâ ye daqiq e âŝ gâhi doŝvâr ast.",
+      "Tarkib e esfenâj e tâze, ja'fari, geŝniz o tarre-farangi (leek) be hamrâh e noxod, lubiâciti o adas, natijei besyâr nazdik be ta'm e asil ijâd mikonad. Nokte ye kelidi, poxt e ârâm e hobubât o ezâfe kardan e reŝte dar 15 daqiqe ye pâyâni ast."
+    ]
+  },
+  {
+    "id": 11,
+    "status": "pending",
+    "category": "Xarid",
+    "title": "Râhnamâ ye Xarid e Huŝmandâne ye Lavâzem e Elektronik dar Zamân e Taxfifhâ ye Sâl e Now",
+    "deck": "Cegune qeymathâ ye vâqei râ barresi konim, az taxfifhâ ye sâxtegi duri konim o mahsulâti bâ omr e tulânitar entexâb konim?",
+    "author": "Baxŝ e Xarid — Râdio Irân",
+    "time": "9 desâmbr 2026 — 13:15 CET",
+    "shortTime": "5 sâat piŝ",
+    "views": 760,
+    "visualTheme": "shopping",
+    "coverImage": "",
+    "body": [
+      "Dar âstâne ye ta'tilât e pâyân e sâl, foruŝgâhhâ ye onlâyn taxfifhâ ye rangârang e'lâm mikonand. Kârŝenâsân e hoquq e masrafkonandegân dar Sued o Orupâ towsiye mikonand ke qabl az xarid, târixce ye qeymat e kâlâ râ dar 3 mâh e gozaŝte barresi konid.",
+      "Hamcenin tavajjoh be barcasb e masraf e enerĵi e Orupâ, gârânti e do-sâle o qâbeliyat e ta'mir e dastgâhhâ ye elektronik mitavânad dar boland-moddat sarfeju'i e qâbel e tavajjohi ijâd konad."
+    ]
+  },
+  {
+    "id": 12,
+    "status": "approved",
+    "category": "Varzeŝ",
+    "title": "Raqâbathâ ye Futbâl e Orupâ o Deraxŝeŝ e Ŝatranjbâzân e Javân dar Estokholm",
+    "deck": "Moruri bar natâyej e hassâs e in hafte dar lig-hâ ye futbâl e Orupâ o gozâreŝi az mosâbeqât e zemestâni e ŝatranj dar Sued.",
+    "author": "Baxŝ e Varzeŝ — Râdio Irân",
+    "time": "9 desâmbr 2026 — 12:05 CET",
+    "shortTime": "6 sâat piŝ",
+    "views": 920,
+    "visualTheme": "sports",
+    "coverImage": "",
+    "body": [
+      "Hafte ye gozaŝte bâ bâzihâ ye porhayajân dar lig-hâ ye mo'tabar e Orupâ hamrâh bud o candin bâzikon e javân e Irâni dar timhâ ye Orupâi amalkard e qâbel e tavajjohi az xod neŝân dâdand.",
+      "Dar kenâr e futbâl, mosâbeqât e beynolmelali e ŝatranj e zemestâni dar Estokholm niz bâ hozur e ostâdân e bozorg o javânân e mosta'edd bargozâr ŝod."
+    ]
+  },
+  {
+    "id": 3,
+    "status": "pending",
+    "category": "Internet",
+    "title": "Râhnamâ ye Amali barâye Hefz e Harim e Xosusi dar Fazâ ye Majâzi",
+    "deck": "Bâ gostareŝ e xadamât e abri o huŝ e masnui, kârŝenâsân e amniyat e sâyberi panj gâm e sâde barâye mohâfezat az dâdehâ ye ŝaxsi piŝnahâd mikonand.",
+    "author": "Baxŝ e Internet — Râdio Irân",
+    "time": "9 desâmbr 2026 — 11:20 CET",
+    "shortTime": "7 sâat piŝ",
+    "views": 870,
+    "visualTheme": "internet",
+    "coverImage": "",
+    "body": [
+      "Estefâde az gozarvâĵehâ ye yektâ, fa'âl kardan e ta'yid e do-marhalei o be-ruz-resâni e monazzam e morurgarhâ hamcenân mo'assertarin râh barâye jelogiri az nofuz be hesâbhâ ye kârbari ast.",
+      "Dar baxŝ e Internet e Râdio Irân, har hafte râhnamâhâ ye sâde o bi-takallof barâye estefâde ye amen az abzârhâ ye ruzmarre ye diĵitâl montaŝer xâhad ŝod."
+    ]
+  },
+  {
+    "id": 4,
+    "status": "pending",
+    "category": "Sabk e Zendegi",
+    "title": "Ta'sir e Piâderavi e Ruzâne dar Ruzhâ ye Kutâh e Zemestân bar Salâmat e Ravân",
+    "deck": "Paĵuheŝhâ ye tâze dar keŝvarhâ ye Skandinâvi neŝân midahad ke 30 daqiqe piâderavi dar nur e tabi'i e sobh enerĵi o xâb e ŝabâne râ behbud mibaxŝad.",
+    "author": "Baxŝ e Sabk e Zendegi — Râdio Irân",
+    "time": "9 desâmbr 2026 — 10:15 CET",
+    "shortTime": "8 sâat piŝ",
+    "views": 740,
+    "visualTheme": "lifestyle",
+    "coverImage": "",
+    "body": [
+      "Kâheŝ e sâathâ ye nur e xorŝid dar mâhhâ ye pâiz o zemestân mitavânad bar sâat e bioloĵiki e badan asar bogozârad. Motaxassesân towsiye mikonand ke hattâ dar ruzhâ ye sard o abri, 20 tâ 30 daqiqe harakat dar fazâ ye bâz dar baxŝ e âqâzin e ruz anjâm ŝavad.",
+      "Tarkib e piâderavi e sabok, taqziye ye mota'âdel o goftogu bâ dustân yeki az sâdetarin râhhâ barâye hefz e neŝât dar fasl e sarmâ ast."
+    ]
+  },
+  {
+    "id": 5,
+    "status": "approved",
+    "category": "Honar o Sinemâ",
+    "title": "Negâhi be Jaŝnvâre ye Filmhâ ye Mostaqel o Jâygâh e Sinemâ ye Irân dar Orupâ",
+    "deck": "Âsâr e kârgardânân e javân bâ tamarkoz bar dâstângui e sâde o tasvirbardâri e minimâl tavajjoh e montaqedân râ jalb karde-and.",
+    "author": "Baxŝ e Honar o Sinemâ — Râdio Irân",
+    "time": "8 desâmbr 2026 — 20:10 CET",
+    "shortTime": "Diruz",
+    "views": 810,
+    "visualTheme": "cinema",
+    "coverImage": "",
+    "body": [
+      "Dar jaŝnvârehâ ye pâizi o zemestâni e Orupâ, sinemâ ye mostaqel hamcenân sahm e bozorgi dar goftoguhâ ye farhangi dârad. Filmhâi bâ budje ye mahdud ammâ filmnâmehâ ye qavi, esteqbâl e garm e tamâŝâgarân râ be hamrâh dâŝte-and.",
+      "Dar Râdio Irân, naqd o barresi e âsâr e barjaste ye sinemâ, musiqi o honarhâ ye tajassomi be zabân e sâde o dar xatt e Dabire erâe miŝavad."
+    ]
+  },
+  {
+    "id": 6,
+    "status": "pending",
+    "category": "Mohandesi",
+    "title": "Sâxt e Polhâ ye Sabok bâ Masâleh e Bâzyâfti dar Ŝomâl e Orupâ",
+    "deck": "Mohandesân e omrân az tarkibât e tâze barâye kâheŝ e enteŝâr e karbon dar poroĵehâ ye zirsâxti estefâde mikonand.",
+    "author": "Baxŝ e Mohandesi — Râdio Irân",
+    "time": "8 desâmbr 2026 — 18:30 CET",
+    "shortTime": "Diruz",
+    "views": 685,
+    "visualTheme": "engineering",
+    "coverImage": "",
+    "body": [
+      "San'at e sâxt-o-sâz sahm e bozorgi dar towlid e gâzhâ ye golxânei dârad. Sâxt e betonhâ ye kam-karbon o estefâde ye dobâre az fulâd e bâzyâfti az jomle râhhalhâ ye amali e mohandesân dar Sued o Norveĵ ast.",
+      "Âzmâyeŝhâ ye meydâni neŝân midahad ke in masâleh az nazar e estehkâm o tul e omr bâ nomunehâ ye sonnati barâbari mikonand."
+    ]
+  }
+]
